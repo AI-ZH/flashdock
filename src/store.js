@@ -110,6 +110,7 @@ class Store {
       text: value,
       from: meta.from === 'pc' ? 'pc' : 'phone',
       device: String(meta.device || '').slice(0, 60),
+      senderId: String(meta.senderId || '').slice(0, 40),
       createdAt: Date.now(),
     };
     this.items.unshift(item);
@@ -158,6 +159,7 @@ class Store {
       mime: String(meta.mime || 'application/octet-stream').slice(0, 120),
       from: meta.from === 'pc' ? 'pc' : 'phone',
       device: String(meta.device || '').slice(0, 60),
+      senderId: String(meta.senderId || '').slice(0, 40),
       createdAt: Date.now(),
     };
     return { relPath, absPath, item };

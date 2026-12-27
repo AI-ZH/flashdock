@@ -167,9 +167,9 @@ function createFlashDock(options = {}) {
   }
 
   // ---------- SSE clients / presence ----------
-  const sseClients = new Map(); // id -> { res, role, device, since }
+  const sseClients = new Map(); // id -> { res, role, device, cid, since }
   function presenceList() {
-    return [...sseClients.values()].map((c) => ({ role: c.role, device: c.device, since: c.since }));
+    return [...sseClients.values()].map((c) => ({ id: c.cid, role: c.role, device: c.device, since: c.since }));
   }
   function broadcast(event, data, { except } = {}) {
     const payload = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
@@ -217,6 +217,8 @@ function createFlashDock(options = {}) {
     };
   }
 
+  const CID_RE = /^[A-Za-z0-9_-]{4,40}$/;
+
   function clientMeta(req, url) {
     const roleHdr = String(req.headers['x-fd-role'] || '');
     const role = roleHdr === 'pc' || (url && url.searchParams.get('role') === 'pc') ? 'pc' : 'phone';
@@ -229,7 +231,11 @@ function createFlashDock(options = {}) {
     // EventSource cannot send custom headers, so SSE passes the device in the query string.
     if (!dev && url) dev = String(url.searchParams.get('device') || '').trim();
     if (!dev) dev = guessDevice(req.headers['user-agent']);
-    return { role, device: dev.slice(0, 60) };
+    // Stable per-device id chosen by the browser so a phone can recognise its own
+    // messages and be distinguished from another phone with the same default name.
+    const rawCid = String(req.headers['x-fd-cid'] || (url && url.searchParams.get('cid')) || '').trim();
+    const cid = CID_RE.test(rawCid) ? rawCid : '';
+    return { role, device: dev.slice(0, 60), cid };
   }
 
   function authorized(req, url) {
@@ -254,7 +260,17 @@ function createFlashDock(options = {}) {
     });
     res.write('retry: 1500\n\n');
     const id = randomId();
-    const client = { res, role: meta.role, device: meta.device, since: Date.now() };
+    // The same device may reconnect (network blip, renamed device): replace its old
+    // stream instead of piling up duplicate entries in the presence list.
+    if (meta.cid) {
+      for (const [oldId, old] of sseClients) {
+        if (old.cid === meta.cid) {
+          sseClients.delete(oldId);
+          try { old.res.end(); } catch { /* ignore */ }
+        }
+      }
+    }
+    const client = { res, role: meta.role, device: meta.device, cid: meta.cid || id, since: Date.now() };
     sseClients.set(id, client);
     // Snapshot first, then presence (so the freshly connected device sees itself in the list)
     res.write(`event: sync\ndata: ${JSON.stringify(infoPayload())}\n\n`);
@@ -285,7 +301,7 @@ function createFlashDock(options = {}) {
 
     let prepared;
     try {
-      prepared = store.prepareFile(name, { mime, from: meta.role === 'pc' ? 'pc' : 'phone', device: meta.device });
+      prepared = store.prepareFile(name, { mime, from: meta.role === 'pc' ? 'pc' : 'phone', device: meta.device, senderId: meta.cid });
     } catch (err) {
       return sendJson(res, 400, { error: err.message || 'bad filename' });
     }
@@ -361,7 +377,7 @@ function createFlashDock(options = {}) {
     }
     try {
       const text = String(body.text == null ? '' : body.text);
-      const item = store.addText(text, { from: meta.role === 'pc' ? 'pc' : 'phone', device: meta.device });
+      const item = store.addText(text, { from: meta.role === 'pc' ? 'pc' : 'phone', device: meta.device, senderId: meta.cid });
       broadcast('item', item);
       sendJson(res, 200, { item });
     } catch (err) {

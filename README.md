@@ -1,29 +1,30 @@
 # 闪渡 FlashDock
 
-**手机扫码，文件和文字秒到电脑。** 一个零依赖、不经过云端、不装手机 App 的局域网互传工具。
+**手机扫码，文件和文字秒到电脑；两台手机扫同一个码，也能直接互传。** 一个零依赖、不经过云端、不装手机 App 的局域网互传工具。
 
 [![release](https://img.shields.io/github/v/release/AI-ZH/flashdock?style=flat-square&color=4f46e5)](https://github.com/AI-ZH/flashdock/releases)
 [![test](https://img.shields.io/github/actions/workflow/status/AI-ZH/flashdock/test.yml?style=flat-square&label=tests)](https://github.com/AI-ZH/flashdock/actions)
 [![license](https://img.shields.io/badge/license-MIT-0891b2?style=flat-square)](LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A518-3c873a?style=flat-square)](package.json)
 
-在电脑上运行 `flashdock`，浏览器会打开一个带二维码的面板；手机连同一个 Wi‑Fi 扫一下，就能**双向**传文件、发文字。不用数据线，不用登录，不用装 App，流量不出局域网。
+在电脑上运行 `flashdock`，浏览器会打开一个带二维码的面板；手机连同一个 Wi‑Fi 扫一下，就能传文件、发文字。**第二台手机再扫同一个码（或让第一台手机点「邀请」把二维码/链接发给它），两台手机之间也能立刻互传**——不用数据线，不用登录，不用装 App，流量不出局域网。
 
 <p align="center">
-  <img src="docs/screenshots/pc-after-all.png" width="820" alt="电脑端面板" />
+  <img src="docs/screenshots/pc-after-all.png" width="860" alt="电脑端面板：三台设备在线，记录来自不同手机" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/phone-with-zip.png" width="250" alt="手机端：接收电脑发来的文件" />
+  <img src="docs/screenshots/phone-invite.png" width="250" alt="手机端：邀请另一台手机" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/phone-after-send.png" width="250" alt="手机端：发送文件到电脑" />
+  <img src="docs/screenshots/phone-from-peer.png" width="250" alt="手机端：收到另一台手机发来的图片" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/phone-dark.png" width="250" alt="手机端深色模式" />
+  <img src="docs/screenshots/phone-after-send.png" width="250" alt="手机端：自己发送的记录与电脑发来的文件" />
 </p>
 
 ## 为什么是它
 
-- **扫码即连**：二维码里带着一次性配对链接，手机相机 / 微信 / 浏览器扫一下就能用，没有任何学习成本。
-- **双向都顺手**：手机发给电脑的文件直接落进电脑的 `下载/FlashDock`；电脑发给手机的文件在手机上点「保存到手机」即可，图片还能直接看大图。
+- **扫码即连，手机之间也能互传**：二维码里带着一次性配对链接。手机 A 连上后，在顶部点「邀请」会出现自己的邀请二维码和链接，手机 B 一扫（或打开分享过去的链接）就进入同一个传输空间：A 发的照片、文字、压缩包，B 立刻收到，点「保存到手机」就行，反过来也一样。
+- **每台设备都有名字，不搞混**：默认自动识别 iPhone / Android 手机；点「邀请 → 本机名称」可以改成「小明的 iPhone」，之后所有设备看到的发送者都会同步更新，两台同名手机也能区分开（每台设备有独立身份 ID，在线列表不会重复或串号）。
+- **双向都顺手**：手机发的文件和文字会广播给所有其他已连接设备；电脑同时归档到 `下载/FlashDock`；电脑发给手机的，手机点「保存到手机」即可，图片能直接看大图。
 - **真正的日常细节**：多选、整个文件夹（保留目录结构）、拖拽、`Ctrl+V` 粘贴截图、实时进度/速度、取消/重试、同名文件自动加序号不覆盖、长文本折叠、一键复制、传输记录刷新不丢。
 - **零依赖**：整台工具只用 Node.js 内置模块写成（连二维码编码器都是自己实现的，并和 ISO 18004 参考实现逐模块比对过）。`npx` 一行就能跑，不需要装一堆包。
 - **隐私干净**：不注册、不联网、无遥测；数据只在你的电脑和手机之间直连；每次启动换一把随机配对钥匙，可随时「刷新二维码」踢掉旧设备。
@@ -58,26 +59,43 @@ flashdock
 1. 在电脑上运行 `flashdock`（会自动打开电脑端面板；终端里也会打印二维码和链接）。
 2. 让手机连上和电脑**同一个 Wi‑Fi**，用相机或微信「扫一扫」扫描屏幕上的二维码。
 3. 手机上出现「已连接至 你的电脑」后，直接互发文件或文字。
+4. **想和另一台手机互传？** 拿起第一台手机，点顶部「邀请」，让第二台手机扫屏幕上的邀请码；或者把链接复制 / 分享给对方在浏览器打开。两台手机就能互相收发。
 
 电脑端收到的东西默认保存在 `~/Downloads/FlashDock`（Windows 为「下载\FlashDock」），文件名和手机上的完全一样；重名自动变成 `文件名 (1)`，不会覆盖旧文件。
+
+> 同一个二维码对应**同一个传输空间**：所有已连接设备（电脑 + 每台手机）共享一份传输记录，彼此发送的内容会实时出现在所有设备的列表里，并标明发送者。别把二维码或邀请链接给不相干的人；不放心时在电脑端点「刷新二维码」即可让所有旧连接失效。
 
 ### 手机端能做什么
 
 | 操作 | 说明 |
 | --- | --- |
 | 发送文件 / 相册 / 拍照 | 顶部三个大按钮，手机本地文件、照片视频、现场拍照都行，支持多选 |
-| 发文字 | 输入框回车或点发送，电脑立刻弹出记录，一键「复制」 |
-| 收电脑的文件 | 点「保存到手机」；图片点缩略图直接看大图，视频 / 音频 / PDF 还能「预览」 |
+| 发文字 | 输入框回车或点发送，其他设备立刻弹出记录，一键「复制」 |
+| 收他人发来的文件 | 无论来自电脑还是另一台手机，都带有「保存到手机」按钮；图片点缩略图直接看大图，视频 / 音频 / PDF 还能「预览」 |
+| 邀请另一台手机 | 顶部「邀请」：显示本机的邀请二维码与链接，可复制链接或调用系统分享（微信 / 隔空投送等） |
+| 本机改名 | 「邀请」弹层底部可改本机名称（最多 24 字），改完其他设备立刻显示新名字 |
 | 管理记录 | 删除单条、清空列表；刷新页面后记录还在 |
+
+<p align="center">
+  <img src="docs/screenshots/phone-with-text.png" width="245" alt="手机端：收到另一台手机发来的文字并一键复制" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/phone-with-zip.png" width="245" alt="手机端：接收文件与文字" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/phone-dark.png" width="245" alt="手机端深色模式" />
+</p>
 
 ### 电脑端能做什么
 
 | 操作 | 说明 |
 | --- | --- |
-| 收手机文件 | 自动保存到保存目录，每条记录带「打开位置」按钮直达文件夹 |
+| 收手机文件 | 自动保存到保存目录，每条记录带「打开位置」按钮直达文件夹，并标明来自哪台手机 |
 | 发文件给手机 | 拖拽文件 / 文件夹到窗口，或点击选择、`Ctrl+V` 粘贴截图 |
 | 发文字 | 输入后按 `Enter` 发送（`Shift+Enter` 换行），手机上点「复制」即可用 |
-| 管理连接 | 多网卡可切换网络；「刷新二维码」让旧手机立刻失效；在线设备一目了然 |
+| 管理连接 | 在线设备列出电脑和每台手机（按独立设备 ID 去重）；多网卡可切换网络；「刷新二维码」让所有手机立刻失效；可在本机页面切换中 / 英文与深色模式 |
+
+<p align="center">
+  <img src="docs/screenshots/pc-dark.png" width="640" alt="电脑端深色模式" />
+</p>
 
 ## 命令选项
 
@@ -103,17 +121,21 @@ flashdock [选项]
 
 ```text
 ┌──────────────┐   同一 Wi‑Fi 局域网   ┌─────────────────────────────┐
-│ 手机浏览器    │ ⇄  HTTP 上传 / 下载   │ 电脑上的 FlashDock 进程      │
+│ 手机 A 浏览器 │ ⇄  HTTP 上传 / 下载   │ 电脑上的 FlashDock 进程      │
 │ （扫码打开）  │ ⇄  SSE 实时推送       │  ├─ 网页界面 public/         │
-└──────────────┘                      │  ├─ 文件 → ~/Downloads/FlashDock
-                                      │  └─ 记录 → ~/.flashdock/db.json
-                                      └─────────────────────────────┘
+└──────────────┘        ⇅              │  ├─ 文件 → ~/Downloads/FlashDock
+┌──────────────┐   同一传输空间、即时   │  └─ 记录 → ~/.flashdock/db.json
+│ 手机 B 浏览器 │ ⇄  中转与同步         └─────────────────────────────┘
+│ （扫邀请码）  │
+└──────────────┘
 ```
 
-- 电脑上跑的是一个单进程 Node 服务：静态页面 + JSON API + 一条 SSE 长连接负责「谁上线了 / 收到了什么 / 传输进度」。
-- 文件采用流式上传（`POST /api/upload`，边收边写盘），不经过内存整体缓冲，大文件也稳；下载支持 `Range`（视频拖动进度条、iOS 预览都靠它）。
+- 电脑上跑的是一个单进程 Node 服务：静态页面 + JSON API + 一条 SSE 长连接负责「谁上线了 / 收到了什么 / 传输进度」。手机之间互传时，数据在电脑进程内即时中转与同步，**全程仍在局域网内，不经过任何云端服务器**。
+- 每台设备（电脑、手机 A、手机 B…）在浏览器里生成一个稳定的设备 ID，随请求带给电脑；消息和文件记录会带上发送者 ID 与设备名，其他设备据此区分「我发出的」和「来自某某」。
+- 同一台设备重连（网络抖动、改名）时会替换掉旧的长连接，在线列表不会重复堆叠；设备改名即时同步给所有在线设备。
+- 文件采用流式上传（`POST /api/upload`，边收边写盘），不经过内存整体缓冲，大文件也稳；下载支持 `Range`（视频拖动进度条、iOS 预览都靠它）。手机 → 手机的文件同样经由电脑落盘归档，再由对方的浏览器下载。
 - 配对码每次启动随机生成（32 位十六进制），所有 API、SSE、下载链接都要校验；电脑端页面把配对码放在 URL `#` 后面，不会出现在服务端访问日志里。
-- 历史记录保存在 `~/.flashdock/db.json`（最多保留最近 300 条）；在界面里删除文件记录时，保存目录里的对应文件也会一起删掉，「清空记录」则只清列表、文件保留。
+- 历史记录保存在 `~/.flashdock/db.json`（最多保留最近 300 条）；在界面里删除文件记录时，保存目录里的对应文件也会一起删掉，「清空记录」则只清列表、文件保留。任意一台设备的删除 / 清空都会实时同步到所有设备。
 
 ## 常见问题
 
@@ -123,6 +145,15 @@ flashdock [选项]
 3. Windows 第一次运行时防火墙会询问，请勾选「专用网络」并允许；如果已经点过取消，到「Windows 安全中心 → 防火墙和网络保护 → 允许应用通过防火墙」里把 Node.js（或 flashdock）勾上。
 4. 电脑有多块网卡（Docker、虚拟机、VPN 虚拟网卡）时，在电脑端面板的「网络」下拉框里换一个 `192.168.x.x` / `10.x.x.x` 地址，二维码会立刻跟着变。
 5. 路由器开了「AP 隔离 / 访客隔离」时，同一 Wi‑Fi 下设备也不能互访，需要关掉该功能。
+
+**第二台手机怎么加入？两台手机怎么互传？**
+在同一个 Wi‑Fi 下，直接扫电脑屏幕上的二维码也行；或者在第一台手机顶部点「邀请」，把弹层里的二维码给第二台手机扫，或点「复制链接」/「分享…」发给对方用浏览器打开。加入后，任意一台手机发送文件或文字，另一台手机的记录里立刻出现，点「保存到手机」或「复制」即可。
+
+**两台手机名字一样怎么办？**
+点「邀请」→「本机名称」改成不同的名字（比如「小明的 iPhone」「小红的手机」），点保存后所有设备的列表和发送者标注都会立刻更新。
+
+**手机之间传文件，电脑上会留存吗？**
+会。电脑是这次传输的中枢，所有收到的文件都会归档到保存目录，方便你之后在电脑上继续用；传输记录里能看到每一份文件来自哪台设备。如果不希望留存，随时可以在任意设备上删除该条记录（电脑磁盘上的文件会一并删除）。
 
 **文件保存在哪里？可以改吗？**
 默认 `~/Downloads/FlashDock`，启动时加 `--dir` 即可修改，例如 `flashdock --dir ~/Desktop/收件箱`。
@@ -134,34 +165,42 @@ flashdock [选项]
 Safari 里点「保存到手机」后会存到「文件」App 的「下载项」；图片也可以在缩略图上点开大图后长按保存到相册。
 
 **电脑重启 / 重新运行后，手机页面还能用吗？**
-配对码每次启动都会变，旧手机会自动提示「配对已失效」，重新扫一下屏幕上的新二维码就行。
+配对码每次启动都会变，旧手机会自动提示「配对已失效」，重新扫一下屏幕上的新二维码（或新的邀请码）就行。
 
 **在公共 Wi‑Fi 下安全吗？**
-传输只在局域网内，不经过任何服务器。如果不放心，用完后在电脑端面板点「刷新二维码」，旧链接立即作废；也可以直接 `Ctrl+C` 退出程序。请注意它面向「可信任的局域网」，没有做传输层加密（HTTPS）。
+传输只在局域网内，不经过任何服务器；但同一个二维码对应同一个传输空间，所有连入的设备都能看到彼此发送的内容。别把二维码或邀请链接给不相干的人；用完后在电脑端面板点「刷新二维码」，所有旧链接立即作废，也可以直接 `Ctrl+C` 退出程序。请注意它面向「可信任的局域网」，没有做传输层加密（HTTPS）。
 
 **会不会上传到外网 / 需要流量？**
 不会。页面资源全部由你电脑上的进程提供，没有任何外网请求、统计或账号体系。
 
-## 常见问题（English）
+## Frequently Asked Questions (English)
 
-**FlashDock** lets your phone scan a QR code shown on your computer and transfer files & text both ways over the local Wi‑Fi network — no app install, no cloud, no account.
+**FlashDock** lets your phone scan a QR code shown on your computer and transfer files & text over the local Wi‑Fi network — no app install, no cloud, no account. **Several phones can join the same room** (scan the same QR, or tap **Invite** on the first phone to show an invite QR / copy link / share) and exchange files and text directly with each other, with the computer relaying and archiving everything locally.
 
 ```bash
 npx github:AI-ZH/flashdock      # or: npm i -g github:AI-ZH/flashdock && flashdock
 ```
 
 - The PC panel opens at `http://localhost:4321`; scan the QR with your phone (same Wi‑Fi).
-- Received files are saved to `~/Downloads/FlashDock` (change with `--dir`).
-- The UI is bilingual (中文 / English) — use the `EN` button in the corner.
+- Tap **Invite** on a phone to show its invite QR / link and to rename the device (e.g. “Ming’s iPhone”) so other devices see who sent what.
+- Everything a device sends appears on every other connected device, labelled with the sender; received files can be saved to the phone with one tap.
+- Received files are archived on the computer in `~/Downloads/FlashDock` (change with `--dir`).
+- The UI is bilingual (中文 / English) — use the `EN` / `中文` button in the corner.
 - Inside WeChat, tap `···` → “Open in Browser” to download files.
 - Windows Firewall may ask for permission on first launch — allow it on private networks.
+- All devices that scanned the same code share one transfer room. Refresh the QR code on the computer to revoke every old link at once.
+
+## 更新日志
+
+- **v1.1.0** — 多设备互传：两台（多台）手机扫同一个码即可互相收发文件与文字；每台设备有独立身份与名称，可一键改名并实时同步；手机端新增「邀请另一台手机」二维码 / 链接 / 系统分享；在线设备按设备 ID 去重，重连不重复；发送者标注区分「我发出的 / 来自某某」；修复手机端把其他手机发来的文件误判为“自己发的”而看不到保存按钮的问题。
+- **v1.0.0** — 首发：扫码即连的电脑 ↔ 手机 LAN 传输、自研零依赖二维码编码器、SSE 实时同步、进度/取消/重试、预览与灯箱、中英双语与深浅色主题、5 平台单文件可执行程序。
 
 ## 开发与测试
 
 ```bash
 git clone https://github.com/AI-ZH/flashdock.git
 cd flashdock
-npm test          # 14 个测试：二维码矩阵对照参考实现、存储与路径清洗、HTTP API / SSE / Range / 安全边界
+npm test          # 15 个测试：二维码矩阵对照参考实现、存储与路径清洗、HTTP API / SSE / 手机互传身份与重连去重 / Range / 安全边界
 node bin/flashdock.js --port 4400 --no-open
 ```
 
@@ -169,8 +208,8 @@ node bin/flashdock.js --port 4400 --no-open
 
 ```text
 bin/flashdock.js       命令行入口（参数解析、终端二维码、自动开浏览器）
-src/server.js          HTTP 服务 + API + SSE + 安全响应头
-src/store.js           文件落盘、去重命名、路径清洗、历史记录
+src/server.js          HTTP 服务 + API + SSE + 安全响应头（多设备身份 cid、同设备重连替换）
+src/store.js           文件落盘、去重命名、路径清洗、历史记录（含 senderId）
 src/qr.js              零依赖二维码编码器（字节模式 / M 级纠错 / 版本 1–10，输出 SVG 与终端 ANSI）
 src/net.js             局域网网卡挑选（自动优先 192.168 / 10 / 172.16 并降权虚拟网卡）
 public/                电脑端 & 手机端共用的单页界面（原生 JS，无框架、无构建）

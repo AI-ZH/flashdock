@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0f1e" media="(prefers-color-scheme: dark)">
-<meta name="description" content="闪渡 FlashDock — 扫码即连的局域网互传工具，在电脑和手机之间快速传输文件与文字。">
+<meta name="description" content="闪渡 FlashDock — 扫码即连的局域网互传工具，在电脑与手机、手机与手机之间快速传输文件与文字，不经过云端。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="闪渡">
@@ -117,8 +117,12 @@
       </div>
       <div class="hero-text">
         <h1><span data-i18n="connectedTo">已连接至</span> <span id="pcName">电脑</span></h1>
-        <p data-i18n="heroSub">局域网直连 · 不经过云端</p>
+        <p id="heroSub" data-i18n="heroSub">局域网直连 · 不经过云端</p>
       </div>
+      <button class="btn subtle hero-invite" id="inviteBtn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8.2" r="3.4"/><path d="M3.2 19.2c.6-3.1 3.1-4.8 6.3-4.8 1.2 0 2.3.2 3.2.7"/><path d="M18.5 9v6M15.5 12h6"/></svg>
+        <span data-i18n="invite">邀请</span>
+      </button>
     </section>
 
     <div class="banner danger hidden" id="offlineBanner" role="alert">
@@ -251,6 +255,42 @@
       <button class="btn text sm" id="copySheetClose" type="button" data-i18n="close">关闭</button>
     </div>
     <textarea id="copySheetText" readonly rows="6"></textarea>
+  </div>
+</div>
+
+<div class="sheet hidden" id="inviteSheet" role="dialog" aria-modal="true">
+  <div class="sheet-card invite-card">
+    <div class="sheet-head">
+      <h3 data-i18n="inviteTitle">邀请另一台手机</h3>
+      <button class="btn text sm" id="inviteClose" type="button" data-i18n="close">关闭</button>
+    </div>
+    <p class="invite-desc" data-i18n="inviteDesc">同一 Wi‑Fi 下的另一台手机扫这个码或打开链接，就能和这台手机直接互传文件与文字。</p>
+    <div class="invite-body">
+      <div class="invite-qr">
+        <img id="inviteQrImg" alt="QR" width="168" height="168" decoding="async">
+      </div>
+      <div class="invite-side">
+        <span class="tiny" data-i18n="inviteQrHint">用另一台手机扫描</span>
+        <div class="invite-link mono" id="inviteLink">—</div>
+        <div class="invite-actions">
+          <button class="btn primary" id="inviteCopyBtn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+            <span data-i18n="copyLink">复制链接</span>
+          </button>
+          <button class="btn subtle hidden" id="inviteShareBtn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>
+            <span data-i18n="share">分享…</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="invite-name">
+      <label class="tiny" for="deviceNameInput" data-i18n="myDeviceName">本机名称</label>
+      <div class="invite-name-row">
+        <input id="deviceNameInput" type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="namePh" placeholder="例如：小明的 iPhone">
+        <button class="btn subtle" id="deviceNameSave" type="button" data-i18n="save">保存</button>
+      </div>
+    </div>
   </div>
 </div>
 

@@ -39,24 +39,28 @@
     zh: {
       docTitle: '闪渡 FlashDock',
       brandName: '闪渡', brandEn: 'FlashDock',
-      qrTitle: '手机扫码，即刻连接', qrSub: '让手机和电脑连接同一个 Wi‑Fi',
+      qrTitle: '手机扫码，即刻连接', qrSub: '设备连接同一个 Wi‑Fi；多台手机扫同一个码就能互相传输',
       copyLink: '复制链接', refreshQr: '刷新二维码', netLabel: '网络', virtualNet: '（虚拟）',
       onlineDevices: '在线设备', sideFoot: '数据只在局域网内传输，不经过云端', saveTo: '保存位置', openFolder: '打开文件夹',
       thisDevice: '本机', phoneOnline: '已连接', noDevices: '暂无设备',
       linkCopied: '链接已复制', qrRefreshed: '二维码已刷新', noLan: '未检测到局域网，请先连接 Wi‑Fi 或网线',
-      connectedTo: '已连接至', heroSub: '局域网直连 · 不经过云端',
+      connectedTo: '已连接至', heroSub: '局域网直连 · 不经过云端', heroSubPeers: '局域网直连 · 共 {n} 台设备在线，可互相传输',
+      invite: '邀请', inviteTitle: '邀请另一台手机',
+      inviteDesc: '同一 Wi‑Fi 下的另一台手机，扫这个码或打开链接，就能和这台手机直接互传文件与文字。',
+      inviteQrHint: '用另一台手机扫描', share: '分享…', shareText: '在同一 Wi‑Fi 下打开这个链接，我们就能互传文件了',
+      myDeviceName: '本机名称', namePh: '例如：小明的 iPhone', save: '保存', nameSaved: '名称已更新',
       disconnectedBanner: '连接已断开，正在重试…请确认手机和电脑仍在同一 Wi‑Fi',
       wechatTip: '微信内无法直接下载文件，请点右上角「···」选择「在浏览器打开」',
       pickFiles: '发送文件', pickAlbum: '相册', pickCamera: '拍照', pickFolder: '选择文件夹',
       dropTitle: '拖拽文件到此处，或点击选择', dropSub: '支持多选、文件夹、Ctrl+V 粘贴截图',
       composerPh: '输入文字或链接…', send: '发送',
       feedTitle: '传输记录', clear: '清空', itemCount: '{n} 条',
-      emptyTitle: '还没有传输记录', emptySub: '从任意一端发送文件或文字，另一端立刻就能收到',
+      emptyTitle: '还没有传输记录', emptySub: '从任意设备发送文件或文字，其他设备立刻就能收到',
       dropOverlayText: '松开即可发送', cancel: '取消', confirm: '确定', close: '关闭',
       copySheetTitle: '长按全选并复制',
       statusConnected: '已连接', statusConnecting: '重连中', statusOffline: '已断开',
-      fromPc: '来自电脑', fromDevice: '来自 {device}', timeNow: '刚刚',
-      savedToPc: '已存到电脑', sharedToPhone: '手机可下载', sentToPc: '已发送到电脑',
+      fromPc: '来自电脑', fromDevice: '来自 {device}', fromMe: '我发出的', timeNow: '刚刚',
+      savedToPc: '已存到电脑', sharedToPhone: '手机可下载', sentToAll: '已发给所有设备',
       saveToPhone: '保存到手机', preview: '预览', openLocation: '打开位置', copy: '复制', copied: '已复制',
       delete: '删除', expand: '展开全文', collapse: '收起',
       deleteFileTitle: '删除这个文件？', deleteFileText: '记录和电脑保存目录里的这个文件都会被删除。', deleteFailed: '删除失败，请重试',
@@ -77,24 +81,28 @@
     en: {
       docTitle: 'FlashDock',
       brandName: 'FlashDock', brandEn: 'LAN Transfer',
-      qrTitle: 'Scan to connect', qrSub: 'Keep your phone and computer on the same Wi‑Fi',
+      qrTitle: 'Scan to connect', qrSub: 'Same Wi‑Fi for every device — scan the same code on several phones to share between them',
       copyLink: 'Copy link', refreshQr: 'New QR code', netLabel: 'Network', virtualNet: ' (virtual)',
       onlineDevices: 'Online devices', sideFoot: 'Transfers stay on your local network — never in the cloud', saveTo: 'Saving to', openFolder: 'Open folder',
       thisDevice: 'This computer', phoneOnline: 'Connected', noDevices: 'No devices yet',
       linkCopied: 'Link copied', qrRefreshed: 'QR code refreshed', noLan: 'No local network found — connect to Wi‑Fi first',
-      connectedTo: 'Connected to', heroSub: 'Direct over local network · no cloud',
+      connectedTo: 'Connected to', heroSub: 'Direct over local network · no cloud', heroSubPeers: 'Direct over LAN · {n} devices online, ready to share',
+      invite: 'Invite', inviteTitle: 'Invite another phone',
+      inviteDesc: 'On the same Wi‑Fi, another phone can scan this code or open the link to exchange files and text directly with this phone.',
+      inviteQrHint: 'Scan with the other phone', share: 'Share…', shareText: 'Open this link on the same Wi‑Fi and we can send files to each other',
+      myDeviceName: 'This device’s name', namePh: 'e.g. Ming’s iPhone', save: 'Save', nameSaved: 'Device name updated',
       disconnectedBanner: 'Disconnected — retrying… Make sure your phone and computer are still on the same Wi‑Fi',
       wechatTip: 'Downloads are blocked inside WeChat. Tap ··· at the top right and choose “Open in Browser”.',
       pickFiles: 'Send files', pickAlbum: 'Photos', pickCamera: 'Camera', pickFolder: 'Choose folder',
       dropTitle: 'Drop files here, or click to choose', dropSub: 'Multiple files, folders, and Ctrl+V screenshots',
       composerPh: 'Type text or a link…', send: 'Send',
       feedTitle: 'Transfers', clear: 'Clear', itemCount: '{n} items',
-      emptyTitle: 'No transfers yet', emptySub: 'Send a file or text from either device — it shows up on the other instantly',
+      emptyTitle: 'No transfers yet', emptySub: 'Send a file or text from any device — every other device gets it instantly',
       dropOverlayText: 'Release to send', cancel: 'Cancel', confirm: 'OK', close: 'Close',
       copySheetTitle: 'Long-press to select all & copy',
       statusConnected: 'Connected', statusConnecting: 'Reconnecting', statusOffline: 'Offline',
-      fromPc: 'From computer', fromDevice: 'From {device}', timeNow: 'just now',
-      savedToPc: 'Saved on PC', sharedToPhone: 'Ready for phone', sentToPc: 'Sent to PC',
+      fromPc: 'From computer', fromDevice: 'From {device}', fromMe: 'Sent by me', timeNow: 'just now',
+      savedToPc: 'Saved on PC', sharedToPhone: 'Ready for phones', sentToAll: 'Sent to all devices',
       saveToPhone: 'Save to phone', preview: 'Preview', openLocation: 'Show in folder', copy: 'Copy', copied: 'Copied',
       delete: 'Delete', expand: 'Show more', collapse: 'Show less',
       deleteFileTitle: 'Delete this file?', deleteFileText: 'The list entry and the file in the computer’s save folder will both be removed.', deleteFailed: 'Delete failed, please try again',
@@ -127,6 +135,8 @@
   const state = {
     token: '',
     role: 'pc',
+    clientId: '',
+    deviceName: '',
     info: null,
     items: [],
     clients: [],
@@ -188,9 +198,50 @@
     return '手机';
   }
 
+  // Stable id for this browser/device, so it can tell its own messages apart from
+  // those of other phones and keep one entry in the presence list across reconnects.
+  function genClientId() {
+    const bytes = new Uint8Array(9);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    return 'c' + Array.from(bytes, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 16);
+  }
+
+  function initIdentity() {
+    try {
+      state.clientId = localStorage.getItem('fd_cid') || '';
+      if (!state.clientId) {
+        state.clientId = genClientId();
+        localStorage.setItem('fd_cid', state.clientId);
+      }
+      state.deviceName = localStorage.getItem('fd_device_name') || '';
+    } catch { /* private mode: fall back to a per-page id */ }
+    if (!state.clientId) state.clientId = genClientId();
+    if (!state.deviceName) state.deviceName = phoneDeviceName();
+  }
+
   function deviceLabel() {
     if (state.role === 'pc') return (state.info && state.info.device && state.info.device.name) || '电脑';
-    return phoneDeviceName();
+    return state.deviceName || phoneDeviceName();
+  }
+
+  function isMine(item) {
+    if (!item) return false;
+    if (state.role === 'pc') return item.from === 'pc' || (!!state.clientId && item.senderId === state.clientId);
+    if (item.senderId && state.clientId) return item.senderId === state.clientId;
+    return item.from === 'phone' && item.device === deviceLabel();
+  }
+
+  function uniqueClients() {
+    const seen = new Set();
+    const out = [];
+    for (const c of state.clients || []) {
+      const key = c.id || ((c.role || '') + '|' + (c.device || ''));
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(c);
+    }
+    return out;
   }
 
   const EXT_KINDS = {
@@ -403,6 +454,7 @@
         Authorization: 'Bearer ' + state.token,
         'X-FD-Role': state.role,
         'X-FD-Device': encodeURIComponent(deviceLabel()),
+        'X-FD-Cid': state.clientId,
       },
       opts.headers || {}
     );
@@ -449,7 +501,7 @@
     if (state.es) {
       try { state.es.close(); } catch { /* ignore */ }
     }
-    const url = `/api/events?t=${encodeURIComponent(state.token)}&role=${state.role}&device=${encodeURIComponent(deviceLabel())}`;
+    const url = `/api/events?t=${encodeURIComponent(state.token)}&role=${state.role}&device=${encodeURIComponent(deviceLabel())}&cid=${encodeURIComponent(state.clientId)}`;
     let es;
     try {
       es = new EventSource(url);
@@ -633,17 +685,11 @@
   }
 
   function renderClients() {
-    const raw = state.clients || [];
-    const seen = new Set();
-    const list = [];
-    for (const c of raw) {
-      const key = (c.role || '') + '|' + (c.device || '');
-      if (seen.has(key)) continue;
-      seen.add(key);
-      list.push(c);
-    }
+    const list = uniqueClients();
     const count = $('#clientCount');
     if (count) count.textContent = String(list.length);
+    const sub = $('#heroSub');
+    if (sub) sub.textContent = list.length >= 2 ? t('heroSubPeers', { n: list.length }) : t('heroSub');
     const ul = $('#clientList');
     if (!ul) return;
     ul.replaceChildren();
@@ -656,15 +702,17 @@
     }
     for (const c of list) {
       const li = document.createElement('li');
+      const isSelf = (state.clientId && c.id === state.clientId) || (c.role === 'pc' && state.role === 'pc');
       const ico = document.createElement('span');
       ico.className = 'dev-ico' + (c.role === 'phone' ? ' phone' : '');
       ico.innerHTML = c.role === 'phone' ? ICONS.phone : ICONS.laptop;
       const name = document.createElement('span');
       name.className = 'dev-name';
       name.textContent = c.device || (c.role === 'pc' ? t('devicePc') : t('devicePhone'));
+      name.title = name.textContent;
       const tag = document.createElement('span');
       tag.className = 'dev-tag';
-      tag.textContent = c.role === 'pc' ? t('thisDevice') : t('phoneOnline');
+      tag.textContent = isSelf ? t('thisDevice') : c.role === 'pc' ? t('devicePc') : t('phoneOnline');
       li.append(ico, name, tag);
       ul.appendChild(li);
     }
@@ -710,6 +758,8 @@
     li.className = 'item' + (isNew ? ' new' : '');
     li.dataset.id = item.id;
     li.dataset.from = item.from || '';
+    const mine = isMine(item);
+    const senderLabel = item.from === 'pc' ? t('fromPc') : mine ? t('fromMe') : t('fromDevice', { device: item.device || t('devicePhone') });
 
     // icon tile
     const tile = document.createElement('div');
@@ -745,22 +795,22 @@
       meta.className = 'item-meta';
       meta.appendChild(metaSpan(fmtSize(item.size)));
       const sep1 = document.createElement('span'); sep1.className = 'sep'; sep1.textContent = '·'; meta.appendChild(sep1);
-      meta.appendChild(metaSpan(item.from === 'pc' ? t('fromPc') : t('fromDevice', { device: item.device || t('devicePhone') })));
+      meta.appendChild(metaSpan(senderLabel));
       const sep2 = document.createElement('span'); sep2.className = 'sep'; sep2.textContent = '·'; meta.appendChild(sep2);
       meta.appendChild(metaSpan(fmtTime(item.createdAt)));
 
       if (item.from === 'phone' && state.role === 'pc') {
         const b = document.createElement('span'); b.className = 'badge ok'; b.textContent = t('savedToPc'); meta.appendChild(b);
-      } else if (item.from === 'phone' && state.role === 'phone') {
-        const b = document.createElement('span'); b.className = 'badge ok'; b.textContent = t('sentToPc'); meta.appendChild(b);
       } else if (item.from === 'pc' && state.role === 'pc') {
         const b = document.createElement('span'); b.className = 'badge soft'; b.textContent = t('sharedToPhone'); meta.appendChild(b);
+      } else if (state.role === 'phone' && mine) {
+        const b = document.createElement('span'); b.className = 'badge ok'; b.textContent = t('sentToAll'); meta.appendChild(b);
       }
       body.append(title, meta);
     } else {
       const meta = document.createElement('div');
       meta.className = 'item-meta';
-      meta.appendChild(metaSpan(item.from === 'pc' ? t('fromPc') : t('fromDevice', { device: item.device || t('devicePhone') })));
+      meta.appendChild(metaSpan(senderLabel));
       const sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = '·'; meta.appendChild(sep);
       meta.appendChild(metaSpan(fmtTime(item.createdAt)));
       const bubble = document.createElement('div');
@@ -818,8 +868,8 @@
       del.addEventListener('click', () => deleteItem(item));
       actions.append(reveal, del);
     } else {
-      // phone role
-      if (item.from === 'pc') {
+      // phone role: anything that came from another device (PC or another phone) can be saved
+      if (!mine) {
         if (previewable(item) && !thumbable(item)) {
           const pv = document.createElement('a');
           pv.className = 'btn subtle';
@@ -853,7 +903,7 @@
       actions.appendChild(del);
     }
 
-    if (state.role === 'phone' && item.type === 'file' && item.from !== 'pc') li.classList.add('compact');
+    if (state.role === 'phone' && item.type === 'file' && mine) li.classList.add('compact');
     li.append(tile, body, actions);
     return li;
   }
@@ -888,7 +938,7 @@
     setTimeout(() => node.classList.remove('new'), 600);
     updateFeedMeta();
 
-    const mine = item.from === state.role && item.device === deviceLabel();
+    const mine = isMine(item);
     if (!opts.local && !mine) {
       toast(item.type === 'text' ? t('toastGotText') : t('toastGotFile', { name: item.name || '' }), 'success');
     }
@@ -1068,6 +1118,7 @@
     xhr.setRequestHeader('Authorization', 'Bearer ' + state.token);
     xhr.setRequestHeader('X-FD-Role', state.role);
     xhr.setRequestHeader('X-FD-Device', encodeURIComponent(deviceLabel()));
+    xhr.setRequestHeader('X-FD-Cid', state.clientId);
     xhr.setRequestHeader('X-FD-Upload', u.id);
     if (u.file.type) xhr.setRequestHeader('Content-Type', 'application/octet-stream');
 
@@ -1265,6 +1316,54 @@
     }
   }
 
+  // ------------------------------------------------------------------ invite / identity
+  function inviteUrl() {
+    return `${location.origin}/j/${state.token}`;
+  }
+
+  function openInviteSheet() {
+    const url = inviteUrl();
+    const img = $('#inviteQrImg');
+    img.onload = () => img.classList.add('ready');
+    img.src = `/api/qr.svg?t=${encodeURIComponent(state.token)}&u=${encodeURIComponent(url)}`;
+    $('#inviteLink').textContent = url;
+    $('#inviteShareBtn').classList.toggle('hidden', typeof navigator.share !== 'function');
+    $('#deviceNameInput').value = state.deviceName;
+    $('#inviteSheet').classList.remove('hidden');
+  }
+
+  function closeInviteSheet() {
+    $('#inviteSheet').classList.add('hidden');
+  }
+
+  function reconnectSSE() {
+    if (state.es) {
+      const old = state.es;
+      state.es = null;
+      try { old.close(); } catch { /* ignore */ }
+    }
+    setStatus('connecting');
+    connectSSE();
+  }
+
+  function saveDeviceName() {
+    const input = $('#deviceNameInput');
+    const val = input.value.trim().replace(/\s+/g, ' ').slice(0, 24);
+    if (!val) {
+      input.value = state.deviceName;
+      return;
+    }
+    if (val === state.deviceName) {
+      closeInviteSheet();
+      return;
+    }
+    state.deviceName = val;
+    try { localStorage.setItem('fd_device_name', val); } catch { /* ignore */ }
+    closeInviteSheet();
+    reconnectSSE();
+    toast(t('nameSaved'), 'success');
+  }
+
   function toggleLang() {
     lang = lang === 'zh' ? 'en' : 'zh';
     try { localStorage.setItem('fd_lang', lang); } catch { /* ignore */ }
@@ -1406,6 +1505,29 @@
     $('#openFolderBtn').addEventListener('click', () => revealItem(null));
     $('#clearBtn').addEventListener('click', clearAll);
 
+    // invite another phone / rename this device
+    $('#inviteBtn').addEventListener('click', openInviteSheet);
+    $('#inviteClose').addEventListener('click', closeInviteSheet);
+    $('#inviteSheet').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'inviteSheet') closeInviteSheet();
+    });
+    $('#inviteCopyBtn').addEventListener('click', () => {
+      if (state.token) copyWithToast(inviteUrl());
+    });
+    $('#inviteShareBtn').addEventListener('click', () => {
+      try {
+        const p = navigator.share({ title: t('docTitle'), text: t('shareText'), url: inviteUrl() });
+        if (p && p.catch) p.catch(() => {});
+      } catch { /* unsupported */ }
+    });
+    $('#deviceNameSave').addEventListener('click', saveDeviceName);
+    $('#deviceNameInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+        e.preventDefault();
+        saveDeviceName();
+      }
+    });
+
     $$('.lang-btn').forEach((b) => b.addEventListener('click', toggleLang));
 
     // gate
@@ -1445,6 +1567,7 @@
       if (!$('#lightbox').classList.contains('hidden')) closeLightbox();
       else if (!$('#modal').classList.contains('hidden')) closeModal(false);
       else if (!$('#copySheet').classList.contains('hidden')) closeCopySheet();
+      else if (!$('#inviteSheet').classList.contains('hidden')) closeInviteSheet();
     });
 
     document.addEventListener('visibilitychange', () => {
@@ -1481,6 +1604,7 @@
   }
 
   function init() {
+    initIdentity();
     resolveToken();
     document.body.dataset.role = state.role;
     if (state.role === 'phone' && /MicroMessenger/i.test(navigator.userAgent || '')) {

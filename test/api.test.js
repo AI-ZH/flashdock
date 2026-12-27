@@ -328,3 +328,110 @@ test('oversized uploads are rejected when a max size is configured', async (t) =
   });
   assert.equal(res.status, 413);
 });
+function openSSE(base, query) {
+  const events = [];
+  const ac = new AbortController();
+  const h = { events, closed: false };
+  h.done = fetch(`${base}/api/events?${query}`, { signal: ac.signal }).then(async (res) => {
+    h.status = res.status;
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let idx;
+        while ((idx = buf.indexOf('\n\n')) !== -1) {
+          const block = buf.slice(0, idx);
+          buf = buf.slice(idx + 2);
+          const ev = /^event: ([\w-]+)/m.exec(block);
+          const data = /^data: (.*)$/m.exec(block);
+          if (ev && data) events.push({ event: ev[1], data: JSON.parse(data[1]) });
+        }
+      }
+    } catch { /* aborted or replaced */ }
+    h.closed = true;
+  });
+  h.close = () => ac.abort();
+  return h;
+}
+
+test('phones exchange files and text in the shared room; sender identity is kept and reconnecting replaces the old presence entry', async (t) => {
+  const { base, saveDir } = await setup(t);
+  const A = openSSE(base, `t=${TOKEN}&role=phone&device=${encodeURIComponent('iPhone')}&cid=phone-aaaa`);
+  const B = openSSE(base, `t=${TOKEN}&role=phone&device=${encodeURIComponent('Pixel 9')}&cid=phone-bbbb`);
+  t.after(() => { A.close(); B.close(); });
+
+  // both phones appear in presence with their own ids
+  await waitFor(() => B.events.find((e) => e.event === 'sync'));
+  await waitFor(() => {
+    const p = A.events.slice().reverse().find((e) => e.event === 'presence');
+    return p && p.data.clients.some((c) => c.id === 'phone-aaaa') && p.data.clients.some((c) => c.id === 'phone-bbbb');
+  });
+
+  // 1. phone A uploads a photo → phone B gets progress + item and can download the exact bytes
+  const img = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+  const up = await fetch(`${base}/api/upload?name=${encodeURIComponent('合照.jpg')}&size=${img.length}&type=image/jpeg`, {
+    method: 'POST',
+    headers: auth({ 'x-fd-role': 'phone', 'x-fd-device': encodeURIComponent('iPhone'), 'x-fd-cid': 'phone-aaaa', 'x-fd-upload': 'from-a-1' }),
+    body: img,
+  });
+  assert.equal(up.status, 200);
+  const { item: fileItem } = await up.json();
+  assert.equal(fileItem.from, 'phone');
+  assert.equal(fileItem.device, 'iPhone');
+  assert.equal(fileItem.senderId, 'phone-aaaa');
+
+  const seenByB = await waitFor(() => B.events.find((e) => e.event === 'item' && e.data.id === fileItem.id));
+  assert.equal(seenByB.data.senderId, 'phone-aaaa');
+  assert.equal(seenByB.data.device, 'iPhone');
+  assert.ok(B.events.find((e) => e.event === 'up' && e.data.uploadId === 'from-a-1'), 'B should see upload progress from A');
+  await waitFor(() => B.events.find((e) => e.event === 'up-end' && e.data.uploadId === 'from-a-1'));
+  assert.deepEqual(fs.readFileSync(path.join(saveDir, '合照.jpg')), img);
+
+  const dl = await fetch(`${base}/api/download/${fileItem.id}?t=${TOKEN}`);
+  assert.equal(dl.status, 200);
+  assert.deepEqual(Buffer.from(await dl.arrayBuffer()), img);
+
+  // 2. phone B sends text → A receives it with B's identity
+  const txt = await fetch(`${base}/api/text`, {
+    method: 'POST',
+    headers: auth({ 'Content-Type': 'application/json', 'x-fd-role': 'phone', 'x-fd-device': encodeURIComponent('Pixel 9'), 'x-fd-cid': 'phone-bbbb' }),
+    body: JSON.stringify({ text: '地址：中山路 88 号' }),
+  });
+  assert.equal(txt.status, 200);
+  const { item: textItem } = await txt.json();
+  assert.equal(textItem.senderId, 'phone-bbbb');
+  assert.equal(textItem.device, 'Pixel 9');
+  const gotByA = await waitFor(() => A.events.find((e) => e.event === 'item' && e.data.id === textItem.id));
+  assert.equal(gotByA.data.text, '地址：中山路 88 号');
+
+  // 3. invalid device ids are ignored rather than trusted
+  const badCid = await fetch(`${base}/api/text`, {
+    method: 'POST',
+    headers: auth({ 'Content-Type': 'application/json', 'x-fd-role': 'phone', 'x-fd-cid': 'bad cid!!' }),
+    body: JSON.stringify({ text: 'no id' }),
+  });
+  assert.equal(badCid.status, 200);
+  assert.equal((await badCid.json()).item.senderId, '');
+
+  // 4. phone A reconnects with the same id after renaming: old stream closes, presence has one entry with the new name
+  const A2 = openSSE(base, `t=${TOKEN}&role=phone&device=${encodeURIComponent('小明的 iPhone')}&cid=phone-aaaa`);
+  t.after(() => A2.close());
+  await waitFor(() => A.closed || A2.events.find((e) => e.event === 'sync'));
+  await waitFor(() => A.closed);
+  await waitFor(() => {
+    const p = A2.events.slice().reverse().find((e) => e.event === 'presence');
+    if (!p) return false;
+    const mine = p.data.clients.filter((c) => c.id === 'phone-aaaa');
+    return mine.length === 1 && mine[0].device === '小明的 iPhone';
+  });
+
+  // 5. history in /api/info keeps sender ids so late joiners render senders correctly
+  const info = await (await fetch(base + '/api/info', { headers: auth() })).json();
+  assert.equal(info.items.find((i) => i.id === fileItem.id).senderId, 'phone-aaaa');
+  assert.equal(info.items.find((i) => i.id === textItem.id).senderId, 'phone-bbbb');
+  assert.ok(info.clients.some((c) => c.id === 'phone-bbbb' && c.device === 'Pixel 9'));
+});
