@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f1e" media="(prefers-color-scheme: dark)">
+<meta name="description" content="闪渡 FlashDock — 不用电脑，两台手机互扫二维码即可点对点加密互传文件与文字；用电脑时也可扫码在电脑和手机之间快速互传。">
+<title>闪渡 FlashDock — 扫码即传，不过云</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root {
+    --bg: #f4f6fb; --surface: #fff; --surface-2: #f5f7fc; --text: #0f172a; --text-2: #55637a; --text-3: #8b98ad;
+    --border: rgba(15,23,42,.08); --accent: #4f46e5; --accent-soft: #eef0ff; --accent-ink: #4338ca;
+    --shadow: 0 10px 30px -12px rgba(30,41,99,.18), 0 2px 6px rgba(15,23,42,.04);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #090e1c; --surface: #111829; --surface-2: #0d1424; --text: #e9eef8; --text-2: #a4b1c8; --text-3: #6c7b96;
+      --border: rgba(255,255,255,.08); --accent: #818cf8; --accent-soft: rgba(99,102,241,.16); --accent-ink: #c7d2fe;
+      --shadow: 0 14px 34px -14px rgba(0,0,0,.6); color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .aurora { position: fixed; inset: -15% -10% auto -10%; height: 460px; pointer-events: none;
+    background: radial-gradient(42% 55% at 18% 30%, rgba(99,102,241,.24), transparent 70%), radial-gradient(38% 50% at 82% 22%, rgba(6,182,212,.22), transparent 70%), radial-gradient(32% 42% at 55% 68%, rgba(168,85,247,.14), transparent 70%); filter: blur(8px); }
+  main { position: relative; max-width: 880px; margin: 0 auto; padding: 34px 20px 56px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 42px; }
+  .logo { width: 40px; height: 40px; filter: drop-shadow(0 4px 10px rgba(79,70,229,.28)); }
+  .brand { display: flex; align-items: baseline; gap: 8px; }
+  .brand b { font-size: 21px; font-weight: 760; letter-spacing: .02em; }
+  .brand i { font-style: normal; font-size: 13px; font-weight: 600; color: var(--text-3); letter-spacing: .03em; }
+  .hero { text-align: center; padding: 10px 0 8px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12.5px; font-weight: 650; margin-bottom: 14px; }
+  h1 { margin: 0 0 12px; font-size: clamp(30px, 6vw, 46px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+  h1 span { background: linear-gradient(135deg, #5b54ea, #0e93b8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { margin: 0 auto 26px; max-width: 520px; color: var(--text-2); font-size: 16px; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 14px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 16px; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .12s, filter .15s; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: linear-gradient(135deg, #5b54ea, #0e93b8); color: #fff; box-shadow: 0 10px 24px -10px rgba(79,70,229,.65); }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn.subtle { background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .en-line { color: var(--text-3); font-size: 13px; margin: 0 0 34px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 34px 0 18px; }
+  .card { padding: 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .card .n { display: inline-flex; width: 28px; height: 28px; border-radius: 9px; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; font-size: 14px; margin-bottom: 10px; }
+  .card h2 { margin: 0 0 6px; font-size: 16.5px; font-weight: 750; }
+  .card p { margin: 0; color: var(--text-2); font-size: 13.5px; }
+  .card .en { display: block; margin-top: 6px; color: var(--text-3); font-size: 12px; }
+  .note { margin-top: 26px; text-align: center; color: var(--text-3); font-size: 12.5px; }
+  .note a { color: var(--text-2); }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<main>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="url(#lg)"/><path d="M17 26.5h24l-6-6" stroke="#fff" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 37.5H23l6 6" stroke="#fff" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs></svg>
+    <span class="brand"><b>闪渡</b><i>FlashDock</i></span>
+  </header>
+
+  <section class="hero">
+    <div class="badge">⚡ 不用电脑 · 手机对手机直传</div>
+    <h1>两台手机，互扫二维码<br><span>就能互传文件与文字</span></h1>
+    <p class="lede">连接同一个 Wi‑Fi（或一台开热点），互相扫一下对方屏幕上的二维码，即可建立点对点加密直连，文件、照片、视频、文字秒到对方手机。</p>
+    <div class="cta">
+      <a class="btn primary" href="direct.html">打开手机直传 →</a>
+      <a class="btn subtle" href="https://github.com/AI-ZH/flashdock/releases/latest" rel="noopener">下载电脑版（电脑 ⇄ 手机）</a>
+    </div>
+    <p class="en-line">No computer needed — open this page on both phones, scan each other’s QR code and transfer files &amp; text peer-to-peer.</p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <span class="n">1</span>
+      <h2>两台手机都打开本页</h2>
+      <p>一台点「我来发起」，另一台点「扫码加入」，扫对方的二维码。
+        <span class="en">First phone: “Start”. Second phone: “Scan to join”.</span></p>
+    </div>
+    <div class="card">
+      <span class="n">2</span>
+      <h2>回扫一次，即刻直连</h2>
+      <p>第二台手机会出现应答码，第一台手机扫它，两台手机就点对点连上了。
+        <span class="en">Scan the reply code with the first phone to connect directly.</span></p>
+    </div>
+    <div class="card">
+      <span class="n">3</span>
+      <h2>开始互传</h2>
+      <p>发送文件、相册、拍照或文字；对方收到后可一键保存到手机或复制。
+        <span class="en">Send files, photos or text. The other phone saves or copies instantly.</span></p>
+    </div>
+  </section>
+
+  <p class="note">数据通过 WebRTC 端到端加密直连，不经过我们的服务器；本网站只负责托管这一个页面。<br>
+    FlashDock is MIT licensed · <a href="https://github.com/AI-ZH/flashdock" rel="noopener">GitHub 源码</a> · <a href="THIRD-PARTY.txt" rel="noopener">第三方许可</a></p>
+</main>
+</body>
+</html>

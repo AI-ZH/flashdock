@@ -1,6 +1,6 @@
 # 闪渡 FlashDock
 
-**手机扫码，文件和文字秒到电脑；两台手机扫同一个码，也能直接互传。** 一个零依赖、不经过云端、不装手机 App 的局域网互传工具。
+**手机扫码，文件和文字秒到电脑；两台手机扫同一个码也能直接互传；没有电脑？两台手机打开网页互扫二维码，点对点直连互传。** 一个零依赖、不经过云端、不装手机 App 的互传工具。
 
 [![release](https://img.shields.io/github/v/release/AI-ZH/flashdock?style=flat-square&color=4f46e5)](https://github.com/AI-ZH/flashdock/releases)
 [![test](https://img.shields.io/github/actions/workflow/status/AI-ZH/flashdock/test.yml?style=flat-square&label=tests)](https://github.com/AI-ZH/flashdock/actions)
@@ -8,6 +8,8 @@
 [![node](https://img.shields.io/badge/node-%E2%89%A518-3c873a?style=flat-square)](package.json)
 
 在电脑上运行 `flashdock`，浏览器会打开一个带二维码的面板；手机连同一个 Wi‑Fi 扫一下，就能传文件、发文字。**第二台手机再扫同一个码（或让第一台手机点「邀请」把二维码/链接发给它），两台手机之间也能立刻互传**——不用数据线，不用登录，不用装 App，流量不出局域网。
+
+**身边没有电脑？** 直接打开 **[手机直传网页版](https://ai-zh.github.io/flashdock/direct.html)**：两台手机互扫两次二维码，就建立 WebRTC 点对点加密直连，同样能快速互传文件与文字，全程不经过任何中转服务器。
 
 <p align="center">
   <img src="docs/screenshots/pc-after-all.png" width="860" alt="电脑端面板：三台设备在线，记录来自不同手机" />
@@ -20,8 +22,41 @@
   <img src="docs/screenshots/phone-after-send.png" width="250" alt="手机端：自己发送的记录与电脑发来的文件" />
 </p>
 
+## 不用电脑：两台手机互扫直传
+
+没有电脑也能传。两台手机各自打开 **[ai-zh.github.io/flashdock/direct.html](https://ai-zh.github.io/flashdock/direct.html)**（GitHub Pages 托管的纯静态页面），连同一个 Wi‑Fi（或一台开热点）：
+
+1. 手机 A 点「我来发起」，屏幕上出现配对二维码。
+2. 手机 B 点「扫码加入」，用页面里的扫码器扫 A 的二维码（也可以点「从相册选二维码图片」或「粘贴连接码」）——扫完 B 屏幕上立刻出现一张「应答码」。
+3. 手机 A 点「扫描对方的应答码」，扫 B 屏幕上的应答码。两台手机瞬间点对点直连，互相发文件、相册、拍照、文字，收到方一键「保存到手机」或「复制」。
+
+- **不需要任何服务器**：页面是静态的；两台手机之间用 WebRTC DataChannel 建立 DTLS 端到端加密直连，同一 Wi‑Fi 下数据直接在局域网内走，GitHub Pages 只负责把这份网页发下来，看不到、也中转不了任何传输内容。
+- **配对码很小**：浏览器生成的会话描述被压成约 120–140 个字符的自定义二进制配对码（`FD1.…`），再用 L 级纠错二维码编码——手机屏幕上点阵稀疏、好扫。不扫码也行：「复制连接码」发给对方「粘贴连接码」同样能连（手测 / 无障碍 / 无相机时用）。
+- **扫码有多重兜底**：优先调用摄像头实时扫码；浏览器不支持或没授权时，用内置 jsQR 解码「相册里的二维码图片」；还有「粘贴连接码」。
+- **连接后**：发送文件 / 相册 / 拍照（可多选）、文字与链接；16 KB 分块 + 背压流式发送，大文件实时进度；收到图片点缩略图看大图；对方断开会被立刻感知。
+- **限制说明**：两台手机都需要先联网把页面打开一次（之后传输不需要外网）；接收文件是把内容收进手机浏览器内存后再存成文件，超大文件受手机可用内存限制；公共 Wi‑Fi 若开了「AP 隔离」，请改由一台手机开热点。界面同样中 / 英双语、深色 / 浅色自动适配。电脑版侧栏也留了入口（`/direct.html`，本地运行时可用；摄像头扫码需 HTTPS，Pages 版满足）。
+
+<p align="center">
+  <img src="docs/screenshots/pages-landing.png" width="760" alt="手机直传落地页" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/direct-home.png" width="240" alt="手机直传首页：我来发起 / 扫码加入" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/direct-host.png" width="240" alt="发起连接：显示配对二维码" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/direct-answer.png" width="240" alt="扫码后显示应答码" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/direct-received.png" width="240" alt="收到文字与图片，一键保存到手机" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/direct-a-feed.png" width="240" alt="自己发出的内容与对方回复" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/direct-home-dark.png" width="240" alt="直传深色模式" />
+</p>
+
 ## 为什么是它
 
+- **不用电脑也能传**：打开 [手机直传网页版](https://ai-zh.github.io/flashdock/direct.html)，两台手机「发起 → 扫码 → 回扫应答码」三步直连（WebRTC DataChannel，DTLS 端到端加密），文件与文字在局域网内点对点直传，GitHub Pages 只托管静态页面、看不到也中转不了内容；无摄像头时可用「从相册选二维码图片」或「粘贴连接码」。详见下文「[不用电脑：两台手机互扫直传](#不用电脑两台手机互扫直传)」。
 - **扫码即连，手机之间也能互传**：二维码里带着一次性配对链接。手机 A 连上后，在顶部点「邀请」会出现自己的邀请二维码和链接，手机 B 一扫（或打开分享过去的链接）就进入同一个传输空间：A 发的照片、文字、压缩包，B 立刻收到，点「保存到手机」就行，反过来也一样。
 - **每台设备都有名字，不搞混**：默认自动识别 iPhone / Android 手机；点「邀请 → 本机名称」可以改成「小明的 iPhone」，之后所有设备看到的发送者都会同步更新，两台同名手机也能区分开（每台设备有独立身份 ID，在线列表不会重复或串号）。
 - **双向都顺手**：手机发的文件和文字会广播给所有其他已连接设备；电脑同时归档到 `下载/FlashDock`；电脑发给手机的，手机点「保存到手机」即可，图片能直接看大图。
@@ -155,6 +190,15 @@ flashdock [选项]
 **手机之间传文件，电脑上会留存吗？**
 会。电脑是这次传输的中枢，所有收到的文件都会归档到保存目录，方便你之后在电脑上继续用；传输记录里能看到每一份文件来自哪台设备。如果不希望留存，随时可以在任意设备上删除该条记录（电脑磁盘上的文件会一并删除）。
 
+**没有电脑，只有两台手机，怎么互传？**
+两台手机都打开 [手机直传网页版](https://ai-zh.github.io/flashdock/direct.html)（可以各自发到微信「文件传输助手 / 聊天」再在浏览器打开，或手动输入网址）。一台点「我来发起」展示二维码，另一台点「扫码加入」扫它，再让第一台扫第二台出现的「应答码」——两次扫码后即直连，无需电脑，也不需要登录或安装 App。
+
+**手机直传需要联网吗？安全吗？**
+只有「打开页面」这一步需要联网（页面托管在 GitHub Pages 上）；配对和传文件本身是手机与手机之间的 WebRTC DTLS 端到端加密直连，数据不经过 GitHub 或任何服务器。用完关掉网页连接即断开。注意公共 Wi‑Fi 开了「AP 隔离」时两台手机无法互访，用其中一台开热点即可。
+
+**手机直传扫码没反应 / 摄像头打不开？**
+可能是浏览器未授予摄像头权限或当前不是 HTTPS 页面：点扫码界面下方的「从相册选二维码图片」，把对方二维码截图 / 拍照后选进来识别；或者用「复制连接码 / 粘贴连接码」直接完成配对。iPhone 上也可以在发起方点「复制连接码」，用微信发给对方粘贴。
+
 **文件保存在哪里？可以改吗？**
 默认 `~/Downloads/FlashDock`，启动时加 `--dir` 即可修改，例如 `flashdock --dir ~/Desktop/收件箱`。
 
@@ -175,7 +219,7 @@ Safari 里点「保存到手机」后会存到「文件」App 的「下载项」
 
 ## Frequently Asked Questions (English)
 
-**FlashDock** lets your phone scan a QR code shown on your computer and transfer files & text over the local Wi‑Fi network — no app install, no cloud, no account. **Several phones can join the same room** (scan the same QR, or tap **Invite** on the first phone to show an invite QR / copy link / share) and exchange files and text directly with each other, with the computer relaying and archiving everything locally.
+**FlashDock** lets your phone scan a QR code shown on your computer and transfer files & text over the local Wi‑Fi network — no app install, no cloud, no account. **No computer around?** Open **[ai-zh.github.io/flashdock/direct.html](https://ai-zh.github.io/flashdock/direct.html)** on both phones and scan twice (start code → reply code) to get a direct WebRTC peer-to-peer encrypted link — no server relays your data. **Several phones can join the same room** (scan the same QR, or tap **Invite** on the first phone to show an invite QR / copy link / share) and exchange files and text directly with each other, with the computer relaying and archiving everything locally.
 
 ```bash
 npx github:AI-ZH/flashdock      # or: npm i -g github:AI-ZH/flashdock && flashdock
@@ -192,6 +236,7 @@ npx github:AI-ZH/flashdock      # or: npm i -g github:AI-ZH/flashdock && flashdo
 
 ## 更新日志
 
+- **v1.2.0** — 不用电脑的手机直传：新增纯静态网页版（GitHub Pages 托管），两台手机「我来发起 → 扫码加入 → 回扫应答码」建立 WebRTC 点对点加密直连，双向互传文件 / 相册 / 拍照 / 文字，收到可保存到手机或复制；自研紧凑二进制配对码（约 120–140 字符）+ 扩展二维码编码器到 L 级纠错 1–20 版；应用内扫码（摄像头实时扫 + 相册二维码图片 jsQR 兜底 + 粘贴连接码）；分块背压传输与实时进度、断线感知；中英双语与深浅色；电脑端侧栏新增入口。
 - **v1.1.0** — 多设备互传：两台（多台）手机扫同一个码即可互相收发文件与文字；每台设备有独立身份与名称，可一键改名并实时同步；手机端新增「邀请另一台手机」二维码 / 链接 / 系统分享；在线设备按设备 ID 去重，重连不重复；发送者标注区分「我发出的 / 来自某某」；修复手机端把其他手机发来的文件误判为“自己发的”而看不到保存按钮的问题。
 - **v1.0.0** — 首发：扫码即连的电脑 ↔ 手机 LAN 传输、自研零依赖二维码编码器、SSE 实时同步、进度/取消/重试、预览与灯箱、中英双语与深浅色主题、5 平台单文件可执行程序。
 
@@ -200,8 +245,9 @@ npx github:AI-ZH/flashdock      # or: npm i -g github:AI-ZH/flashdock && flashdo
 ```bash
 git clone https://github.com/AI-ZH/flashdock.git
 cd flashdock
-npm test          # 15 个测试：二维码矩阵对照参考实现、存储与路径清洗、HTTP API / SSE / 手机互传身份与重连去重 / Range / 安全边界
+npm test          # 22 个测试：二维码 M 级 1–10 与 L 级 11–20 矩阵对照参考实现、配对码编解码与 SDP 重建、存储与路径清洗、HTTP API / SSE / 手机互传 / Range / 安全边界
 node bin/flashdock.js --port 4400 --no-open
+node scripts/build-pages.js   # 组装手机直传静态站点到 pages-dist/（GitHub Actions 自动部署到 Pages）
 ```
 
 项目结构：
@@ -210,11 +256,14 @@ node bin/flashdock.js --port 4400 --no-open
 bin/flashdock.js       命令行入口（参数解析、终端二维码、自动开浏览器）
 src/server.js          HTTP 服务 + API + SSE + 安全响应头（多设备身份 cid、同设备重连替换）
 src/store.js           文件落盘、去重命名、路径清洗、历史记录（含 senderId）
-src/qr.js              零依赖二维码编码器（字节模式 / M 级纠错 / 版本 1–10，输出 SVG 与终端 ANSI）
+src/qr.js              零依赖二维码编码器（字节模式 / M 级 1–10 + L 级 1–20，Node 与浏览器共用，输出 SVG / 终端 ANSI / 矩阵）
+src/direct-codec.js    手机直传配对码编解码（紧凑二进制会话载荷 ↔ 最小 DataChannel SDP，Node 与浏览器共用）
 src/net.js             局域网网卡挑选（自动优先 192.168 / 10 / 172.16 并降权虚拟网卡）
 public/                电脑端 & 手机端共用的单页界面（原生 JS，无框架、无构建）
+public/direct.*        手机直传页（WebRTC + 二维码握手 + 应用内扫码；内置 jsQR 解码库，Apache-2.0）
+pages-src/home.html    手机直传落地页（静态，由 scripts/build-pages.js 组装进 pages-dist/ 发布到 GitHub Pages）
 test/                  node:test 测试（含与 ISO 18004 参考实现逐模块比对的夹具）
-scripts/               内嵌资源 & 单文件二进制构建脚本（需要 Bun）
+scripts/               内嵌资源、Pages 站点组装（build-pages.js）& 单文件二进制构建脚本（需要 Bun）
 docs/screenshots/      README 用截图
 ```
 
@@ -223,3 +272,5 @@ docs/screenshots/      README 用截图
 ## 许可
 
 [MIT](LICENSE) © AI-ZH
+
+手机直传页内置 [jsQR](https://github.com/cozmo/jsQR) 1.4.0 用于识别二维码图片，按 Apache License 2.0 分发，详见 [THIRD-PARTY.txt](https://ai-zh.github.io/flashdock/THIRD-PARTY.txt)。

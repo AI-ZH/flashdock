@@ -1,7 +1,7 @@
 {
   "name": "flashdock",
-  "version": "1.1.0",
-  "description": "闪渡 FlashDock — 扫码即连的局域网互传工具：在电脑和手机之间快速传输文件与文字，零依赖、不过云。",
+  "version": "1.2.0",
+  "description": "闪渡 FlashDock — 扫码即连的互传工具：电脑与手机局域网互传，也可不用电脑，两台手机互扫二维码点对点直传文件与文字；零依赖、不过云。",
   "license": "MIT",
   "author": "AI-ZH",
   "repository": {
@@ -29,8 +29,9 @@
   },
   "scripts": {
     "start": "node bin/flashdock.js",
-    "test": "node --test test/qr.test.js test/store.test.js test/api.test.js",
-    "embed": "node scripts/embed-assets.js"
+    "test": "node --test test/qr.test.js test/qr-l.test.js test/direct.test.js test/store.test.js test/api.test.js",
+    "embed": "node scripts/embed-assets.js",
+    "pages": "node scripts/build-pages.js"
   },
   "keywords": [
     "lan",
@@ -39,6 +40,8 @@
     "airdrop",
     "cross-platform",
     "clipboard",
-    "zero-dependency"
+    "zero-dependency",
+    "webrtc",
+    "p2p"
   ]
 }

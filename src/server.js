@@ -15,7 +15,16 @@ const qr = require('./qr');
 const pkg = require('../package.json');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
-const STATIC_FILES = new Set(['favicon.svg', 'app.js', 'app.css', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']);
+const STATIC_FILES = new Set([
+  'favicon.svg', 'app.js', 'app.css', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
+  // phone-to-phone direct transfer (WebRTC + QR handshake), also hosted on GitHub Pages
+  'direct.html', 'direct.css', 'direct.js', 'jsQR.js', 'qr.js', 'direct-codec.js',
+]);
+// Static assets that live in src/ rather than public/ (shared with the browser bundle).
+const ASSET_SOURCES = {
+  'qr.js': path.join(__dirname, 'qr.js'),
+  'direct-codec.js': path.join(__dirname, 'direct-codec.js'),
+};
 const STATIC_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -137,7 +146,7 @@ function createFlashDock(options = {}) {
   const assetCache = new Map();
   function readAsset(rel) {
     if (embeddedAssets && embeddedAssets[rel]) return Buffer.from(embeddedAssets[rel], 'base64');
-    const file = path.join(PUBLIC_DIR, rel);
+    const file = ASSET_SOURCES[rel] || path.join(PUBLIC_DIR, rel);
     try {
       const st = fs.statSync(file);
       const hit = assetCache.get(file);

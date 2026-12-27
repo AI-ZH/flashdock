@@ -2,8 +2,10 @@
 
 /**
  * Minimal, dependency-free QR Code encoder (ISO/IEC 18004).
- * Byte mode, error correction level M, versions 1–10 (up to 213 bytes).
- * Enough for LAN URLs such as http://192.168.1.23:4321/j/<token>.
+ * Byte mode. Error correction level M for versions 1–10 (up to 213 bytes —
+ * enough for LAN URLs such as http://192.168.1.23:4321/j/<token>) and level L
+ * for versions 1–20 (up to 861 bytes — used by the browser-side phone-to-phone
+ * pairing QR). Runs in Node (require) and in the browser (window.FDQR).
  */
 
 const ALIGNMENT = {
@@ -17,6 +19,16 @@ const ALIGNMENT = {
   8: [6, 24, 42],
   9: [6, 26, 46],
   10: [6, 28, 50],
+  11: [6, 30, 54],
+  12: [6, 32, 58],
+  13: [6, 34, 62],
+  14: [6, 26, 46, 66],
+  15: [6, 26, 48, 70],
+  16: [6, 26, 50, 74],
+  17: [6, 30, 54, 78],
+  18: [6, 30, 56, 82],
+  19: [6, 30, 58, 86],
+  20: [6, 34, 62, 90],
 };
 
 // version -> [eccCodewordsPerBlock, blocks: [[count, dataCodewordsPerBlock], ...]]
@@ -31,12 +43,51 @@ const BLOCKS_M = {
   8: [22, [[2, 38], [2, 39]]],
   9: [22, [[3, 36], [2, 37]]],
   10: [26, [[4, 43], [1, 44]]],
+  11: [30, [[1, 50], [4, 51]]],
+  12: [22, [[6, 36], [2, 37]]],
+  13: [22, [[8, 37], [1, 38]]],
+  14: [24, [[4, 40], [5, 41]]],
+  15: [24, [[5, 41], [5, 42]]],
+  16: [28, [[7, 45], [3, 46]]],
+  17: [28, [[10, 46], [1, 47]]],
+  18: [26, [[9, 43], [4, 44]]],
+  19: [26, [[3, 44], [11, 45]]],
+  20: [26, [[3, 41], [13, 42]]],
+};
+
+// Error correction level L: larger data capacity for dense payloads (pairing tokens).
+const BLOCKS_L = {
+  1: [7, [[1, 19]]],
+  2: [10, [[1, 34]]],
+  3: [15, [[1, 55]]],
+  4: [20, [[1, 80]]],
+  5: [26, [[1, 108]]],
+  6: [18, [[2, 68]]],
+  7: [20, [[2, 78]]],
+  8: [24, [[2, 97]]],
+  9: [30, [[2, 116]]],
+  10: [18, [[2, 68], [2, 69]]],
+  11: [20, [[4, 81]]],
+  12: [24, [[2, 92], [2, 93]]],
+  13: [26, [[4, 107]]],
+  14: [30, [[3, 115], [1, 116]]],
+  15: [22, [[5, 87], [1, 88]]],
+  16: [24, [[5, 98], [1, 99]]],
+  17: [28, [[1, 107], [5, 108]]],
+  18: [30, [[5, 120], [1, 121]]],
+  19: [28, [[3, 113], [4, 114]]],
+  20: [28, [[3, 107], [5, 108]]],
 };
 
 const MAX_VERSION = 10;
+const MAX_VERSION_L = 20;
 
-function dataCapacity(version) {
-  const [, groups] = BLOCKS_M[version];
+function tableFor(ecc) {
+  return ecc === 'L' ? BLOCKS_L : BLOCKS_M;
+}
+
+function dataCapacity(version, ecc = 'M') {
+  const [, groups] = tableFor(ecc)[version];
   let total = 0;
   for (const [count, len] of groups) total += count * len;
   return total;
@@ -102,8 +153,8 @@ class BitBuffer {
   }
 }
 
-function addEccAndInterleave(version, dataCodewords) {
-  const [eccLen, groups] = BLOCKS_M[version];
+function addEccAndInterleave(version, dataCodewords, ecc = 'M') {
+  const [eccLen, groups] = tableFor(ecc)[version];
   const blocks = [];
   let offset = 0;
   for (const [count, len] of groups) {
@@ -129,7 +180,7 @@ function addEccAndInterleave(version, dataCodewords) {
 
 // ---------- Matrix construction ----------
 
-function buildMatrix(version, codewords, mask) {
+function buildMatrix(version, codewords, mask, eccBits = 0) {
   const size = version * 4 + 17;
   const modules = Array.from({ length: size }, () => new Array(size).fill(false));
   const isFn = Array.from({ length: size }, () => new Array(size).fill(false));
@@ -179,7 +230,7 @@ function buildMatrix(version, codewords, mask) {
 
   // Reserve format areas (draw dummy format info so modules count as functions)
   const drawFormat = (msk) => {
-    const data = (0 << 3) | msk; // ECC level M has format bits 00
+    const data = (eccBits << 3) | msk; // ECC level: M = 0b00, L = 0b01
     let rem = data;
     for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
     const bits = ((data << 10) | rem) ^ 0x5412;
@@ -234,7 +285,7 @@ function buildMatrix(version, codewords, mask) {
 
   // Write real format bits for chosen mask
   {
-    const data = mask;
+    const data = (eccBits << 3) | mask;
     let rem = data;
     for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
     const bits = ((data << 10) | rem) ^ 0x5412;
@@ -329,19 +380,25 @@ function penaltyScore(modules) {
  * @returns {{size:number, version:number, modules:boolean[][]}}
  */
 function encode(text, options = {}) {
-  const bytes = Buffer.from(String(text), 'utf8');
+  const ecc = options.ecc === 'L' ? 'L' : 'M';
+  const maxVersion = ecc === 'L' ? MAX_VERSION_L : MAX_VERSION;
+  const str = String(text);
+  const bytes = typeof Buffer !== 'undefined' ? Buffer.from(str, 'utf8') : Array.from(new TextEncoder().encode(str));
   let version = 0;
-  for (let v = 1; v <= MAX_VERSION; v++) {
-    const capBits = dataCapacity(v) * 8;
+  for (let v = 1; v <= maxVersion; v++) {
+    const capBits = dataCapacity(v, ecc) * 8;
     const countBits = v <= 9 ? 8 : 16;
     if (4 + countBits + bytes.length * 8 <= capBits) {
       version = v;
       break;
     }
   }
-  if (!version) throw new Error('QR payload too long (max 213 bytes at ECC level M)');
+  if (!version) {
+    const max = dataCapacity(maxVersion, ecc) - (maxVersion <= 9 ? 2 : 3);
+    throw new Error(`QR payload too long (max ${max} bytes at ECC level ${ecc})`);
+  }
 
-  const capacity = dataCapacity(version);
+  const capacity = dataCapacity(version, ecc);
   const bb = new BitBuffer();
   bb.append(0b0100, 4); // byte mode
   bb.append(bytes.length, version <= 9 ? 8 : 16);
@@ -359,16 +416,17 @@ function encode(text, options = {}) {
     pi++;
   }
   const dataCodewords = bb.toBytes().slice(0, capacity);
-  const allCodewords = addEccAndInterleave(version, dataCodewords);
+  const allCodewords = addEccAndInterleave(version, dataCodewords, ecc);
+  const eccBits = ecc === 'L' ? 0b01 : 0b00;
 
   if (typeof options.mask === 'number') {
-    return { size: version * 4 + 17, version, modules: buildMatrix(version, allCodewords, options.mask) };
+    return { size: version * 4 + 17, version, modules: buildMatrix(version, allCodewords, options.mask, eccBits) };
   }
 
   let best = null;
   let bestScore = Infinity;
   for (let mask = 0; mask < 8; mask++) {
-    const modules = buildMatrix(version, allCodewords, mask);
+    const modules = buildMatrix(version, allCodewords, mask, eccBits);
     const score = penaltyScore(modules);
     if (score < bestScore) {
       bestScore = score;
@@ -423,4 +481,7 @@ function toTerminal(text, options = {}) {
   return lines.join('\n');
 }
 
-module.exports = { encode, toSvg, toTerminal, MAX_VERSION };
+const FDQR = { encode, toSvg, toTerminal, MAX_VERSION, MAX_VERSION_L };
+
+if (typeof module !== 'undefined' && module.exports) module.exports = FDQR;
+if (typeof window !== 'undefined') window.FDQR = FDQR;
