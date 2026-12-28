@@ -9,20 +9,26 @@
   // ------------------------------------------------------------------ i18n
   const I18N = {
     zh: {
-      docTitle: '闪渡直传 · 不用电脑，两台手机互扫直传',
+      docTitle: '闪渡直传 · 互扫二维码，设备直连互传',
       brandName: '闪渡', brandEn: '直传',
-      badge: '不用电脑 · 点对点直传',
+      badge: '点对点直传 · 端到端加密',
       homeTitle: '两台手机，互扫就能传',
-      homeSub: '连接同一 Wi‑Fi 或一台开热点即可。文件与文字端到端加密直传，不经过任何服务器中转。',
-      hostTitle: '我来发起', hostSub: '生成二维码，让对方扫我',
-      joinTitle: '扫码加入', joinSub: '扫描对方手机上的二维码或应答码',
-      tip1: '两台手机连同一个 Wi‑Fi，或一台开热点给另一台连',
+      homeTitlePc: '扫一扫，直连互传',
+      homeSub: '连接同一 Wi‑Fi 或一台开热点即可。手机、电脑都能打开本页，互扫二维码或互贴连接码即可直连；文件与文字端到端加密，不经过任何服务器中转。',
+      hostTitle: '我来发起', hostSub: '生成二维码，让对方扫我（手机、电脑均可）',
+      joinTitle: '扫码加入', joinSub: '扫描对方设备上的二维码或应答码',
+      tip1: '两台设备连同一个 Wi‑Fi，或一台开热点给另一台连',
       tip2: '端到端加密直传（WebRTC），服务器只托管这个网页，看不到内容',
-      tip3: '首次打开需要联网加载页面；连上后不依赖电脑，关掉网页即断开',
+      tip3: '首次打开需要联网加载页面；连上后设备之间点对点直传，关掉网页即断开',
+      homePaste: '已有连接码？粘贴连接码',
+      pasteFallbackHint: '没摄像头也能连：点「复制连接码」把链接发给对方，再点「粘贴连接码」粘上对方返回的应答码。',
+      pasteFallbackHintAnswer: '没摄像头也能连：点「复制连接码」把应答码发给对方，让对方粘贴即可。',
       pairOfferTitle: '让对方扫这个二维码',
-      pairOfferSub: '用另一台手机扫它；在「闪渡直传」里点「扫码加入」，或用系统相机扫也行',
+      pairOfferSub: '用另一台设备扫它：本页「扫码加入」或系统相机都行，扫码打开链接会自动加入',
+      pairOfferSubCode: '用另一台设备在本页点「扫码加入」扫它；连不上时互贴连接码',
       pairAnswerTitle: '让对方扫这个应答码',
-      pairAnswerSub: '回到第一台手机，点「扫描对方的应答码」扫它，就能建立直连',
+      pairAnswerSub: '回到发起方设备，点「扫描对方的应答码」扫它；也可以点「复制连接码」发给对方粘贴',
+      pcHostTip: '电脑没有摄像头：可让手机点「我来发起」，把链接发到电脑打开，再用手机扫电脑上的应答码。',
       step2Host: '然后扫对方的应答码',
       waitingScan: '等待对方扫码…',
       connecting: '正在建立直连…',
@@ -31,7 +37,8 @@
       regen: '重新生成二维码',
       regenAnswer: '重新生成应答码',
       copyToken: '复制连接码', pasteToken: '粘贴连接码', back: '返回',
-      tokenCopied: '连接码已复制，发给对方粘贴也能连',
+      tokenCopied: '连接码已复制，粘贴到发起端设备即可',
+      linkCopied: '链接已复制：发给对方打开，或用系统相机扫码也能加入',
       disconnect: '断开', backHome: '返回首页',
       lostTitle: '连接已断开', lostSub: '返回首页重新连接，即可继续传输',
       connected: '已直连', connSub: '端到端加密 · 不经过服务器', connSubPeer: '端到端加密 · 对方：{name}',
@@ -41,13 +48,15 @@
       feedTitle: '传输记录',
       emptyTitle: '已连接，可以开始传了', emptySub: '发文件、发文字，对方手机会立刻收到',
       scanTitle: '扫描二维码', scanOfferTitle: '扫描对方的发起码', scanHint: '将二维码放入框内',
+      answerNeedsHost: '这是应答码 —— 请在发起连接的设备上粘贴它',
+      dropFiles: '松开即可发送 {n} 个文件',
       scanNoCam: '摄像头不可用：点下方「从相册选二维码图片」，或粘贴对方的连接码',
       scanFromAlbum: '从相册选二维码图片',
       scanInvalid: '这不是闪渡直传的二维码',
       scanFailImg: '没识别到二维码，换一张更清晰的图片试试',
       needOffer: '这是应答码 —— 请扫对方「我来发起」的那张二维码',
       needAnswer: '这是发起码 —— 请扫对方的第二张二维码（应答码）',
-      pasteTitle: '粘贴连接码', pasteHint: '把对方屏幕上复制的连接码粘贴到这里，以 FD1. 开头。',
+      pasteTitle: '粘贴连接码', pasteHint: '把对方发来的链接或连接码粘贴到这里（以 FD1. 开头，或包含 #j= 的链接）。',
       pastePh: 'FD1.…', pasteInvalid: '连接码无效，请确认复制完整', confirm: '确定', close: '关闭',
       copySheetTitle: '长按全选并复制',
       own: '我发出的', sent: '已发送', sendingBadge: '发送中', failed: '发送失败', receiveFailed: '接收中断',
@@ -59,20 +68,26 @@
       devicePhone: '手机',
     },
     en: {
-      docTitle: 'FlashDock Direct — transfer between two phones, no computer',
+      docTitle: 'FlashDock Direct — peer-to-peer file & text transfer for phones and computers',
       brandName: 'FlashDock', brandEn: 'Direct',
-      badge: 'No computer · Peer-to-peer',
+      badge: 'Peer-to-peer · End-to-end encrypted',
       homeTitle: 'Two phones. Scan. Transfer.',
-      homeSub: 'Same Wi‑Fi or one phone as a hotspot. Files and text travel end-to-end encrypted, never through a server.',
-      hostTitle: 'Start on this phone', hostSub: 'Show a QR code for the other phone to scan',
-      joinTitle: 'Scan to join', joinSub: 'Scan the other phone’s QR code',
-      tip1: 'Both phones on the same Wi‑Fi, or one sharing a hotspot',
+      homeTitlePc: 'Scan. Connect. Transfer.',
+      homeSub: 'Same Wi‑Fi or one phone as a hotspot. Phones and computers can both open this page — scan QR codes or exchange pairing codes to connect directly, end-to-end encrypted, never through a server.',
+      hostTitle: 'Start here', hostSub: 'Show a QR code for the other device to scan (phone or computer)',
+      joinTitle: 'Scan to join', joinSub: 'Scan the other device’s QR or reply code',
+      tip1: 'Both devices on the same Wi‑Fi, or one sharing a hotspot',
       tip2: 'End-to-end encrypted (WebRTC). The server only hosts this page and never sees your data',
-      tip3: 'Internet is needed once to load the page; after pairing no computer is involved. Close the page to disconnect',
-      pairOfferTitle: 'Let the other phone scan this',
-      pairOfferSub: 'On the other phone open FlashDock Direct and tap “Scan to join”, or just use its camera app',
-      pairAnswerTitle: 'Let the first phone scan this reply code',
-      pairAnswerSub: 'On the first phone tap “Scan the reply code” and scan this to connect',
+      tip3: 'Internet is needed once to load the page; after pairing devices talk peer-to-peer. Close the page to disconnect',
+      homePaste: 'Have a pairing code? Paste it',
+      pasteFallbackHint: 'No camera? Tap “Copy code” to send the link over, then paste the reply code back with “Paste code”.',
+      pasteFallbackHintAnswer: 'No camera? Tap “Copy code” and send this reply code to the other device to paste.',
+      pairOfferTitle: 'Let the other device scan this',
+      pairOfferSub: 'Scan it with the other device: “Scan to join” or the system camera — the link joins automatically',
+      pairOfferSubCode: 'On the other device tap “Scan to join” and scan it; or exchange pairing codes',
+      pairAnswerTitle: 'Let the first device scan this reply code',
+      pairAnswerSub: 'On the first device tap “Scan the reply code”, or send this reply code over with “Copy code”',
+      pcHostTip: 'No webcam on this computer? Let the phone tap “Start here”, send the link to the computer to open, then scan the reply code on the computer with the phone.',
       step2Host: 'Then scan the other phone’s reply code',
       waitingScan: 'Waiting for the other phone…',
       connecting: 'Connecting directly…',
@@ -81,7 +96,8 @@
       regen: 'New QR code',
       regenAnswer: 'New reply code',
       copyToken: 'Copy code', pasteToken: 'Paste code', back: 'Back',
-      tokenCopied: 'Pairing code copied — the other phone can paste it too',
+      tokenCopied: 'Pairing code copied — paste it on the device that started',
+      linkCopied: 'Link copied: send it to the other device to open, or scan it with the system camera',
       disconnect: 'Disconnect', backHome: 'Back to start',
       lostTitle: 'Connection lost', lostSub: 'Go back and pair again to continue',
       connected: 'Direct link', connSub: 'End-to-end encrypted · server-free', connSubPeer: 'End-to-end encrypted · {name}',
@@ -91,13 +107,15 @@
       feedTitle: 'Transfers',
       emptyTitle: 'Connected — start sending', emptySub: 'Send a file or text and the other phone gets it instantly',
       scanTitle: 'Scan QR code', scanOfferTitle: 'Scan the start code', scanHint: 'Put the QR code inside the frame',
+      answerNeedsHost: 'That is a reply code — paste it on the device that started the connection',
+      dropFiles: 'Drop to send {n} file(s)',
       scanNoCam: 'Camera unavailable: pick a QR image from the album below, or paste the pairing code',
       scanFromAlbum: 'Pick QR image from album',
       scanInvalid: 'Not a FlashDock pairing code',
       scanFailImg: 'No QR code found — try a sharper image',
       needOffer: 'That is the reply code — scan the “Start” QR code first',
       needAnswer: 'That is the start code — scan the second QR code (reply code) instead',
-      pasteTitle: 'Paste pairing code', pasteHint: 'Paste the code copied from the other phone. It starts with FD1.',
+      pasteTitle: 'Paste pairing code', pasteHint: 'Paste the link or pairing code you were sent (starts with FD1, or a link containing #j=).',
       pastePh: 'FD1.…', pasteInvalid: 'Invalid pairing code — make sure it was copied fully', confirm: 'OK', close: 'Close',
       copySheetTitle: 'Select all & copy',
       own: 'Sent by me', sent: 'Sent', sendingBadge: 'Sending', failed: 'Failed', receiveFailed: 'Interrupted',
@@ -112,6 +130,7 @@
 
   const state = {
     lang: 'zh',
+    desktop: isDesktopDevice(),
     view: 'home',
     role: null, // 'host' | 'join'
     pairPhase: 'show', // 'show' | 'connecting' | 'failed'
@@ -212,11 +231,19 @@
     return 'file';
   }
 
+  function isDesktopDevice() {
+    const ua = navigator.userAgent || '';
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return false;
+    return true;
+  }
   function guessDevice() {
     const ua = navigator.userAgent || '';
     if (/iPhone/i.test(ua)) return 'iPhone';
     if (/iPad/i.test(ua)) return 'iPad';
     if (/Android/i.test(ua)) return state.lang === 'zh' ? 'Android 手机' : 'Android phone';
+    if (/Macintosh|Mac OS X/i.test(ua)) return 'Mac';
+    if (/Windows/i.test(ua)) return state.lang === 'zh' ? 'Windows 电脑' : 'Windows PC';
+    if (/Linux/i.test(ua)) return state.lang === 'zh' ? 'Linux 电脑' : 'Linux PC';
     return t('devicePhone');
   }
   function myName() {
@@ -225,6 +252,50 @@
       if (saved) return saved.slice(0, 24);
     } catch {}
     return guessDevice();
+  }
+
+  // ------------------------------------------------------------------ token / link helpers
+  // Accepts a raw pairing token ("FD1.…"), a join link ("…/direct.html#j=FD1.…") or any text that contains one.
+  function normalizeToken(raw) {
+    if (typeof raw !== 'string') return '';
+    const s = raw.trim();
+    if (!s) return '';
+    let decoded = s;
+    try { decoded = decodeURIComponent(s); } catch {}
+    const m = decoded.match(/FD1\.[A-Za-z0-9_-]+/);
+    return m ? m[0] : decoded;
+  }
+
+  // Whether this page can hand out a clickable join link (a system-camera scan of the QR opens the page and joins).
+  function canUseLinkQr() {
+    try {
+      if (!/^https?:$/.test(location.protocol)) return false;
+      return !/^(localhost|127\.\d+\.\d+\.\d+|\[?::1\]?|0\.0\.0\.0)$/i.test(location.hostname);
+    } catch {
+      return false;
+    }
+  }
+
+  function joinLinkFor(token) {
+    return location.origin + location.pathname + '#j=' + token;
+  }
+
+  // What the host QR encodes / copies: a real link when possible, otherwise the raw token.
+  function hostPayload(token) {
+    return canUseLinkQr() ? joinLinkFor(token) : token;
+  }
+
+  function takeTokenFromHash() {
+    const h = location.hash || '';
+    if (!h) return '';
+    let tok = '';
+    const m = h.match(/[#&?](?:j|join)=([^&]+)/);
+    if (m) tok = normalizeToken(m[1]);
+    else tok = normalizeToken(h.replace(/^#/, ''));
+    try {
+      window.history.replaceState({ fd: 'home' }, '', location.pathname + location.search);
+    } catch {}
+    return /^FD1\./.test(tok) ? tok : '';
   }
 
   // ------------------------------------------------------------------ views / history
@@ -415,7 +486,7 @@
       const info = FDDirect.parseSdp(pc.localDescription.sdp, 'offer');
       state.token = FDDirect.encodeToken(info);
       showPairView();
-      drawQr(state.token);
+      drawQr(hostPayload(state.token));
       renderPair();
     } catch (err) {
       toast(t('connectFailed'));
@@ -431,7 +502,7 @@
   // ---- join: scan offer → answer QR ----
   async function applyOfferToken(text) {
     let info;
-    try { info = FDDirect.decodeToken(text); } catch { toast(t('scanInvalid')); return; }
+    try { info = FDDirect.decodeToken(normalizeToken(text)); } catch { toast(t('scanInvalid')); return; }
     if (info.type !== 'offer') { toast(t('needOffer')); return; }
     const offerToken = FDDirect.encodeToken(info);
     closePeer();
@@ -465,7 +536,7 @@
   // ---- host: scan answer ----
   async function applyAnswerToken(text) {
     let info;
-    try { info = FDDirect.decodeToken(text); } catch { toast(t('scanInvalid')); return; }
+    try { info = FDDirect.decodeToken(normalizeToken(text)); } catch { toast(t('scanInvalid')); return; }
     if (info.type !== 'answer') { toast(t('needAnswer')); return; }
     const pc = state.pc;
     if (!pc || pc.signalingState !== 'have-local-offer') {
@@ -542,7 +613,7 @@
   function drawQr(text) {
     const canvas = $('#qrCanvas');
     const enc = FDQR.encode(text, { ecc: 'L' });
-    const margin = 3;
+    const margin = 4;
     const total = enc.size + margin * 2;
     const scale = Math.max(2, Math.floor(760 / total));
     const px = total * scale;
@@ -569,7 +640,16 @@
     $('#step1Dot').className = 'step-dot' + (isHost && phase !== 'connecting' ? ' active' : ' done');
     $('#step2Dot').className = 'step-dot' + (phase === 'connecting' ? ' active' : isHost ? '' : ' active');
     $('#pairTitle').textContent = isHost ? t('pairOfferTitle') : t('pairAnswerTitle');
-    $('#pairSub').textContent = isHost ? (phase === 'connecting' ? t('step2Host') : t('pairOfferSub')) : t('pairAnswerSub');
+    $('#pairSub').textContent = isHost
+      ? (phase === 'connecting' ? t('step2Host') : t(canUseLinkQr() ? 'pairOfferSub' : 'pairOfferSubCode'))
+      : t('pairAnswerSub');
+    const hint = $('#pairHint');
+    if (hint) hint.textContent = t(isHost ? 'pasteFallbackHint' : 'pasteFallbackHintAnswer');
+    const pcTip = $('#pcHostTip');
+    if (pcTip) {
+      pcTip.textContent = t('pcHostTip');
+      pcTip.classList.toggle('hidden', !(state.desktop && isHost && phase !== 'connecting'));
+    }
 
     const status = $('#pairStatus');
     const spinner = $('#pairSpinner');
@@ -1004,7 +1084,7 @@
   function handleScanned(raw, fromImage) {
     let info;
     try {
-      info = FDDirect.decodeToken(raw);
+      info = FDDirect.decodeToken(normalizeToken(raw));
     } catch {
       if (fromImage) toast(t('scanInvalid'));
       return;
@@ -1109,6 +1189,7 @@
       const k = node.getAttribute('data-i18n-ph');
       if (dict[k] != null) node.setAttribute('placeholder', dict[k]);
     });
+    $('#homeTitle').textContent = state.desktop ? t('homeTitlePc') : t('homeTitle');
     $('#langBtn').textContent = state.lang === 'zh' ? 'EN' : '中';
     $('#langBtn').setAttribute('aria-label', state.lang === 'zh' ? 'Switch to English' : '切换到中文');
     $('#pasteInput').setAttribute('placeholder', dict.pastePh);
@@ -1128,6 +1209,12 @@
       applyLang();
       if (state.view === 'home') return;
     });
+    $('#homePasteBtn').addEventListener('click', () => {
+      openPaste(null, (tok, info) => {
+        if (info && info.type === 'offer') applyOfferToken(tok);
+        else toast(t('answerNeedsHost'));
+      });
+    });
     $('#startHostBtn').addEventListener('click', () => startHost());
     $('#startJoinBtn').addEventListener('click', () => {
       openScanner({ expectedType: 'offer', titleKey: 'scanOfferTitle', onToken: (tok) => applyOfferToken(tok) });
@@ -1142,7 +1229,8 @@
     });
     $('#copyTokenBtn').addEventListener('click', () => {
       if (!state.token) return;
-      copyWithFallback(state.token, 'tokenCopied');
+      if (state.role === 'host') copyWithFallback(hostPayload(state.token), canUseLinkQr() ? 'linkCopied' : 'tokenCopied');
+      else copyWithFallback(state.token, 'tokenCopied');
     });
     $('#pasteTokenBtn').addEventListener('click', () => {
       if (state.role === 'host') openPaste('answer', (tok) => applyAnswerToken(tok));
@@ -1177,7 +1265,7 @@
     $('#pasteCloseBtn').addEventListener('click', () => closePaste());
     $('#pasteSheet').addEventListener('click', (e) => { if (e.target === $('#pasteSheet')) closePaste(); });
     $('#pasteOkBtn').addEventListener('click', () => {
-      const raw = $('#pasteInput').value.trim();
+      const raw = normalizeToken($('#pasteInput').value);
       let info;
       try {
         info = FDDirect.decodeToken(raw);
@@ -1219,6 +1307,18 @@
     $('#lightboxClose').addEventListener('click', closeLightbox);
     $('#lightbox').addEventListener('click', (e) => { if (e.target && e.target.id === 'lightbox') closeLightbox(); });
 
+    // drag & drop files onto the chat view (handy on a computer)
+    window.addEventListener('dragover', (e) => {
+      if (state.view === 'chat' && !state.lost) e.preventDefault();
+    });
+    window.addEventListener('drop', (e) => {
+      if (state.view !== 'chat' || state.lost) return;
+      const files = e.dataTransfer && e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
+      if (!files.length) return;
+      e.preventDefault();
+      queueFiles(files);
+      toast(t('dropFiles', { n: files.length }));
+    });
     window.addEventListener('popstate', () => {
       if (state.view !== 'home') resetToHome();
     });
@@ -1246,6 +1346,14 @@
     renderFeed();
     showView('home');
     try { window.history.replaceState({ fd: 'home' }, ''); } catch {}
+    // Opened from a join link (e.g. scanned with the system camera, or sent in a chat) → join automatically.
+    const hashTok = takeTokenFromHash();
+    if (hashTok) {
+      let hashInfo = null;
+      try { hashInfo = FDDirect.decodeToken(hashTok); } catch {}
+      if (hashInfo && hashInfo.type === 'offer') applyOfferToken(hashTok);
+      else if (hashInfo) toast(t('answerNeedsHost'));
+    }
   }
 
   init();

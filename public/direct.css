@@ -216,6 +216,7 @@ body {
 .role-text i { font-style: normal; font-size: 13px; color: var(--text-2); }
 .role-arrow { color: var(--text-3); flex: none; }
 
+.home-paste { display: flex; margin: 10px auto 0; color: var(--accent-ink); }
 .tips {
   list-style: none;
   margin: 18px 6px 0;
@@ -285,6 +286,7 @@ body {
 .pair-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
 .pair-actions .btn.primary { height: 46px; font-size: 15.5px; }
 .pair-links { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.pair-hint { margin: 4px 6px 0; font-size: 12px; line-height: 1.55; color: var(--text-3); }
 .back-btn { margin-top: 10px; }
 
 /* ---------------- chat / connected ---------------- */

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0f1e" media="(prefers-color-scheme: dark)">
-<meta name="description" content="闪渡 FlashDock 手机直传 — 不用电脑，两台手机互扫二维码即可点对点加密互传文件与文字。">
+<meta name="description" content="闪渡 FlashDock 直传 — 手机、电脑打开网页，互扫二维码或粘贴连接码即可点对点加密互传文件与文字。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="闪渡">
 <meta name="format-detection" content="telephone=no">
-<title>闪渡直传 · 不用电脑，两台手机互扫直传</title>
+<title>闪渡直传 · 互扫二维码，设备直连互传</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="direct.css">
@@ -36,10 +36,10 @@
     <div class="hero">
       <div class="hero-badge">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>
-        <span data-i18n="badge">不用电脑 · 点对点直传</span>
+        <span data-i18n="badge">点对点直传 · 端到端加密</span>
       </div>
-      <h1 data-i18n="homeTitle">两台手机，互扫就能传</h1>
-      <p class="hero-sub" data-i18n="homeSub">连接同一 Wi‑Fi 或一台开热点即可。文件与文字端到端加密直传，不经过任何服务器中转。</p>
+      <h1 id="homeTitle" data-i18n="homeTitle">两台手机，互扫就能传</h1>
+      <p class="hero-sub" data-i18n="homeSub">连接同一 Wi‑Fi 或一台开热点即可。手机、电脑都能打开本页，互扫二维码或互贴连接码即可直连；文件与文字端到端加密，不经过任何服务器中转。</p>
     </div>
     <div class="role-cards">
       <button class="role-card primary" id="startHostBtn" type="button">
@@ -63,6 +63,7 @@
         <svg class="role-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
       </button>
     </div>
+    <button class="btn text sm home-paste" id="homePasteBtn" type="button" data-i18n="homePaste">已有连接码？粘贴连接码</button>
     <ul class="tips">
       <li>
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -74,7 +75,7 @@
       </li>
       <li>
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-        <span data-i18n="tip3">首次打开需要联网加载页面；连上后不依赖电脑，关掉网页即断开</span>
+        <span data-i18n="tip3">首次打开需要联网加载页面；连上后设备之间点对点直传，关掉网页即断开</span>
       </li>
     </ul>
   </section>
@@ -104,6 +105,8 @@
           <button class="btn text sm" id="copyTokenBtn" type="button" data-i18n="copyToken">复制连接码</button>
           <button class="btn text sm" id="pasteTokenBtn" type="button" data-i18n="pasteToken">粘贴连接码</button>
         </div>
+        <p class="pair-hint" id="pairHint" data-i18n="pasteFallbackHint">没摄像头也能连：点「复制连接码」把链接发给对方，再点「粘贴连接码」粘上对方返回的应答码。</p>
+        <p class="pair-hint hidden" id="pcHostTip"></p>
       </div>
       <button class="btn text sm back-btn" id="pairBackBtn" type="button" data-i18n="back">返回</button>
     </div>
