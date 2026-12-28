@@ -35,6 +35,7 @@
       connectFailed: '连接失败：请确认两台设备连的是同一个 Wi‑Fi（不要一台用流量），再重新生成二维码试一次',
       preparingLink: '正在准备连接信息…',
       connectFailedTip: '如果两台设备确实在同一个 Wi‑Fi 仍失败：可点「重新生成」再试一次；若路由器开启了「AP 隔离 / 访客网络」，请改用系统浏览器（Chrome）或让一台手机开热点、另一台连热点。',
+      connectFailedTipWechat: '连接失败：检测到你在微信内置浏览器里打开，它对这些网页直连支持不稳定。请点右上角「…」→「在浏览器打开」（用系统浏览器 / Chrome）后两台重试，或点「重新生成」再试一次。',
       diagBtn: '查看连接诊断',
       diagTitle: '连接诊断',
       diagHint: '连接失败时，把这页内容截图或点下面按钮复制发给开发者，可用来定位是候选被拦、mDNS 不通还是网络隔离。',
@@ -136,6 +137,7 @@
       connectFailed: 'Connection failed — make sure both devices are on the same Wi‑Fi (not one on cellular), then generate a new QR code and try again',
       preparingLink: 'Preparing connection info…',
       connectFailedTip: 'Still failing on the same Wi‑Fi? Tap “New QR” to retry; if your router has AP isolation / a guest network, try the system browser (Chrome) on both phones, or turn one phone into a hotspot and connect the other to it.',
+      connectFailedTipWechat: 'Connection failed: you are in WeChat’s built-in browser, which is unreliable for direct WebRTC links. Tap “…” (top-right) → “Open in browser” (system browser / Chrome) on both phones, or tap “New QR” to retry.',
       diagBtn: 'Connection diagnostics',
       diagTitle: 'Connection diagnostics',
       diagHint: 'On failure, copy or screenshot this for debugging (blocked candidates, mDNS, network isolation).',
@@ -921,8 +923,9 @@
     $('#step1Dot').className = 'step-dot' + (isHost && phase !== 'connecting' ? ' active' : ' done');
     $('#step2Dot').className = 'step-dot' + (phase === 'connecting' ? ' active' : isHost ? '' : ' active');
     $('#pairTitle').textContent = isHost ? t('pairOfferTitle') : t('pairAnswerTitle');
+    const wechat = /MicroMessenger/i.test(navigator.userAgent || '');
     $('#pairSub').textContent = preparing || phase === 'failed'
-      ? t(preparing ? 'preparingLink' : 'connectFailedTip')
+      ? t(preparing ? 'preparingLink' : (wechat ? 'connectFailedTipWechat' : 'connectFailedTip'))
       : (isHost
         ? (phase === 'connecting' ? t('step2Host') : t(canUseLinkQr() ? 'pairOfferSub' : 'pairOfferSubCode'))
         : t('pairAnswerSub'));
