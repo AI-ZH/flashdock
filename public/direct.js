@@ -845,6 +845,10 @@
       sent: 0,
       progress: 0,
     };
+    // Local preview for images on the sending side too (revoked in resetToHome).
+    if (kindOf(item.name, item.mime) === 'image') {
+      try { item.blobUrl = URL.createObjectURL(file); } catch {}
+    }
     state.items.push(item);
     renderFeed();
     scrollToNewest();
@@ -935,23 +939,67 @@
     return el('li', { class: 'item text-item' + (item.own ? ' own' : ''), dataset: { id: item.id } }, bubble);
   }
 
-  function buildFileItem(item) {
-    const kind = kindOf(item.name, item.mime);
-    const isImage = kind === 'image' && item.blobUrl;
+  // Image records (sent or received) show a real photo preview; tap it to open the full-size lightbox.
+  function buildImageItem(item, kind) {
     const own = !!item.own;
     const sending = item.status === 'sending';
     const receiving = item.status === 'receiving';
     const failed = item.status === 'failed';
 
-    let tile;
-    if (isImage) {
-      const img = el('img', { class: 'thumb', src: item.blobUrl, alt: item.name });
-      img.addEventListener('click', () => openLightbox(item.blobUrl));
-      tile = el('div', { class: 'tile' + (own ? ' sm' : ''), dataset: { kind } }, img);
-    } else {
-      tile = el('div', { class: 'tile' + (own ? ' sm' : ''), dataset: { kind }, 'aria-hidden': 'true' });
-      tile.innerHTML = ICONS[kind] || ICONS.file;
+    const img = el('img', { class: 'photo-img', src: item.blobUrl, alt: item.name });
+    const frame = el('button', { class: 'photo-frame', type: 'button', 'aria-label': item.name });
+    frame.appendChild(img);
+    img.addEventListener('error', () => {
+      // e.g. HEIC the browser cannot decode — fall back to the type icon
+      frame.classList.add('broken');
+      frame.innerHTML = ICONS[kind] || ICONS.image || ICONS.file;
+    });
+    frame.addEventListener('click', () => {
+      if (!frame.classList.contains('broken')) openLightbox(item.blobUrl);
+    });
+
+    const title = el('div', { class: 'item-title', text: item.name });
+    const meta = el('div', { class: 'item-meta' });
+    meta.appendChild(el('span', { text: fmtSize(item.size) }));
+    if (!own) meta.appendChild(el('span', { text: '· ' + (state.peerName ? t('fromPeer', { name: state.peerName }) : t('fromPhone')) }));
+
+    const body = el('div', { class: 'item-body' }, [frame, title, meta]);
+
+    if (sending || receiving) {
+      const fill = el('div', { class: 'progress-fill' });
+      const ptext = el('div', { class: 'progress-text' });
+      body.appendChild(el('div', { class: 'progress' }, [el('div', { class: 'progress-track' }, fill), ptext]));
+      item._fill = fill;
+      item._ptext = ptext;
     }
+
+    const actions = el('div', { class: 'item-actions' });
+    if (own) {
+      if (sending) actions.appendChild(el('span', { class: 'badge warn', text: t('sendingBadge') }));
+      else if (failed) actions.appendChild(el('span', { class: 'badge danger', text: t('failed') }));
+      else actions.appendChild(el('span', { class: 'badge ok', text: t('sent') }));
+    } else if (failed) {
+      actions.appendChild(el('span', { class: 'badge danger', text: t('receiveFailed') }));
+    } else if (!receiving) {
+      actions.appendChild(el('button', { class: 'btn primary sm', type: 'button', text: t('saveToPhone'), onclick: () => saveItem(item) }));
+    }
+    if (actions.childNodes.length) body.appendChild(actions);
+
+    const li = el('li', { class: 'item photo-item' + (own ? ' own' : ''), dataset: { id: item.id } }, body);
+    if (sending || receiving) requestAnimationFrame(() => updateProgressDom(item));
+    return li;
+  }
+
+  function buildFileItem(item) {
+    const kind = kindOf(item.name, item.mime);
+    if (kind === 'image' && item.blobUrl) return buildImageItem(item, kind);
+    const own = !!item.own;
+    const sending = item.status === 'sending';
+    const receiving = item.status === 'receiving';
+    const failed = item.status === 'failed';
+
+    const tile = el('div', { class: 'tile' + (own ? ' sm' : ''), dataset: { kind }, 'aria-hidden': 'true' });
+    tile.innerHTML = ICONS[kind] || ICONS.file;
 
     const title = el('div', { class: 'item-title', text: item.name });
     const meta = el('div', { class: 'item-meta' });
