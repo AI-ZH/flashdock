@@ -77,8 +77,8 @@
     <div class="card">
       <span class="n">1</span>
       <h2>一台发起，另一台扫码加入</h2>
-      <p>一台点「我来发起」展示二维码；另一台用系统相机扫码即可自动加入，也可以在页面里点「扫码加入」或「粘贴连接码」。
-        <span class="en">“Start” on one device; scan the QR with the system camera to join instantly, or use “Scan to join” / “Paste code”.</span></p>
+      <p>一台点「我来发起」展示二维码；另一台用系统相机扫码即可自动加入，也可以在页面里点「扫码加入」或「粘贴连接码」。不方便扫码时，发起方屏幕上还会显示一个 <b>6 位验证码</b>，对方在首页点「有 6 位验证码？输入验证码配对」输入这 6 位数字就能自动连上。
+        <span class="en">“Start” on one device; scan the QR with the system camera to join instantly, or use “Scan to join” / “Paste code”. No camera? The starting device also shows a 6-digit code — enter it under “Have a 6-digit code?” to connect.</span></p>
     </div>
     <div class="card">
       <span class="n">2</span>
@@ -94,7 +94,7 @@
     </div>
   </section>
 
-  <p class="note">数据通过 WebRTC 端到端加密直连，不经过我们的服务器；本网站只负责托管这一个页面。<br>
+  <p class="note">数据通过 WebRTC 端到端加密直连，不经过我们的服务器；本网站只负责托管这一个页面。6 位验证码配对仅通过公共 MQTT 信令（broker.emqx.io）转发加密握手，文件与文字仍点对点直传。<br>
     FlashDock is MIT licensed · <a href="https://github.com/AI-ZH/flashdock" rel="noopener">GitHub 源码</a> · <a href="THIRD-PARTY.txt" rel="noopener">第三方许可</a></p>
 </main>
 </body>

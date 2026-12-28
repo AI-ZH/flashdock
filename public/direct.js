@@ -58,6 +58,34 @@
       scanFailImg: '没识别到二维码，换一张更清晰的图片试试',
       needOffer: '这是应答码 —— 请扫对方「我来发起」的那张二维码',
       needAnswer: '这是发起码 —— 请扫对方的第二张二维码（应答码）',
+      homeCode: '有 6 位验证码？输入验证码配对',
+      codeLabel: '验证码配对',
+      codeHint: '让对方打开本页，点「有 6 位验证码？输入验证码配对」输入这 6 位数字即可连上。',
+      codeHintBusy: '正在准备验证码配对…',
+      codeRelayOffline: '当前网络连不上验证码配对服务：请让对方扫码，或互贴连接码。',
+      codeCopied: '验证码已复制',
+      codeSheetTitle: '输入验证码配对',
+      codeSheetHint: '在对方设备「让对方扫这个二维码」页面找到 6 位验证码，输入后会自动连上。验证码配对仅通过公共信令交换加密握手，文件与文字仍点对点直传。',
+      codeConnect: '连接',
+      codeCancel: '取消',
+      codePh: '6 位数字',
+      codeInvalid: '请输入 6 位数字验证码',
+      codeSearching: '正在查找验证码 {code} 的发起方…',
+      codeFound: '已找到对方，正在建立直连…',
+      codeNotFound: '没找到验证码 {code} 的发起方。请确认对方仍停留在「让对方扫这个二维码」页面、两台设备都已联网，或改用扫码连接。',
+      codeRelayFail: '连不上验证码配对服务（需要联网）。请改用扫码或粘贴连接码。',
+      codeTimeout: '找到对方了，但直连没有建立：请确认两台设备在同一个 Wi‑Fi，或改用扫码连接。',
+      guideOwnOfferTitle: '这是你当前页面上的发起码',
+      guideOwnOfferBody: '这是给另一台设备扫的发起码，不能用来连你自己。请让对方扫它（或打开链接）→ 对方会出现应答码 → 再回来扫对方屏幕上的应答码。',
+      guideOtherOfferTitle: '这是发起码，不是应答码',
+      guideOtherOfferBody: '两台设备都点了「我来发起」。只能有一台发起：可以让这台设备改为加入对方；也可以让对方改用你屏幕上的发起码加入。',
+      guideOfferNotAnswerTitle: '这是发起码，不是应答码',
+      guideOfferNotAnswerBody: '请让对方先扫这个发起码；对方出现应答码后，再回来扫对方屏幕上的应答码。',
+      guideAnswerNotOfferTitle: '这是应答码，不是发起码',
+      guideAnswerNotOfferBody: '请用发起方的设备扫这个应答码；如果你现在想加入，请扫对方屏幕上带「让对方扫这个二维码」的那张发起码。',
+      guideSwitchJoin: '让这台设备加入对方',
+      guideRescan: '继续扫码',
+      switchedToJoin: '已改为加入方：请让对方扫你屏幕上的应答码，或点「复制连接码」发给对方',
       pasteTitle: '粘贴连接码', pasteHint: '把对方发来的链接或连接码粘贴到这里（以 FD1. 开头，或包含 #j= 的链接）。',
       pastePh: 'FD1.…', pasteInvalid: '连接码无效，请确认复制完整', confirm: '确定', close: '关闭',
       copySheetTitle: '长按全选并复制',
@@ -124,6 +152,34 @@
       scanFailImg: 'No QR code found — try a sharper image',
       needOffer: 'That is the reply code — scan the “Start” QR code first',
       needAnswer: 'That is the start code — scan the second QR code (reply code) instead',
+      homeCode: 'Have a 6-digit code? Pair with a code',
+      codeLabel: 'Pair with a code',
+      codeHint: 'On the other device open this page, tap “Have a 6-digit code?” and enter these 6 digits to connect.',
+      codeHintBusy: 'Preparing code pairing…',
+      codeRelayOffline: 'Cannot reach the code-pairing service right now — scan the QR or exchange pairing codes instead.',
+      codeCopied: 'Code copied',
+      codeSheetTitle: 'Pair with a code',
+      codeSheetHint: 'Find the 6-digit code on the other device’s “Let the other device scan this” page and enter it here. Code pairing uses a public signaling relay only for the encrypted handshake; files and text still go peer-to-peer.',
+      codeConnect: 'Connect',
+      codeCancel: 'Cancel',
+      codePh: '6 digits',
+      codeInvalid: 'Enter the 6-digit code',
+      codeSearching: 'Looking for the device with code {code}…',
+      codeFound: 'Found the other device — connecting directly…',
+      codeNotFound: 'No device found for code {code}. Make sure the other device is still on its “Let the other device scan this” page and both are online, or scan the QR instead.',
+      codeRelayFail: 'Cannot reach the code-pairing service (internet needed). Scan the QR or paste the pairing code instead.',
+      codeTimeout: 'Found the other device but could not connect: check that both devices are on the same Wi‑Fi, or scan the QR instead.',
+      guideOwnOfferTitle: 'That is the start code on this screen',
+      guideOwnOfferBody: 'This start code is for the other device to scan — it cannot connect a device to itself. Let the other device scan it (or open the link) → a reply code appears there → come back and scan that reply code.',
+      guideOtherOfferTitle: 'That is a start code, not a reply code',
+      guideOtherOfferBody: 'Both devices tapped “Start here”. Only one should start: you can switch this device to join the other one, or let the other device join with the start code on your screen.',
+      guideOfferNotAnswerTitle: 'That is a start code, not a reply code',
+      guideOfferNotAnswerBody: 'Let the other device scan this start code first; once a reply code appears there, come back and scan it.',
+      guideAnswerNotOfferTitle: 'That is a reply code, not a start code',
+      guideAnswerNotOfferBody: 'Scan this reply code on the device that started. To join instead, scan the start code shown with “Let the other device scan this”.',
+      guideSwitchJoin: 'Switch this device to join the other',
+      guideRescan: 'Keep scanning',
+      switchedToJoin: 'Switched to joining: let the other device scan the reply code on this screen, or tap “Copy code” and send it over',
       pasteTitle: 'Paste pairing code', pasteHint: 'Paste the link or pairing code you were sent (starts with FD1, or a link containing #j=).',
       pastePh: 'FD1.…', pasteInvalid: 'Invalid pairing code — make sure it was copied fully', confirm: 'OK', close: 'Close',
       copySheetTitle: 'Select all & copy',
@@ -162,6 +218,8 @@
     sending: false,
     closingByMe: false,
     pasteCtx: null,
+    pairCode: '', // host: 6-digit numeric pairing code shown on the pair page
+    relay: null, // host: numeric pairing relay session (public MQTT signaling, encrypted SDP)
   };
 
   function t(key, vars) {
@@ -352,6 +410,9 @@
 
   function resetToHome() {
     closePeer();
+    stopHostRelay();
+    state.pairCode = '';
+    if (typeof closeCodeSheet === 'function') closeCodeSheet();
     for (const it of state.items) {
       if (it.blobUrl) {
         try { URL.revokeObjectURL(it.blobUrl); } catch {}
@@ -490,6 +551,7 @@
       state.incoming = null;
     }
     state.sendQueue.length = 0;
+    stopHostRelay();
   }
 
   function dcOpen() {
@@ -528,9 +590,11 @@
       if (state.pc !== pc) return;
       const info = FDDirect.parseSdp(pc.localDescription.sdp, 'offer');
       state.token = FDDirect.encodeToken(info);
+      state.pairCode = newPairCode();
       showPairView();
       drawQr(hostPayload(state.token));
       renderPair();
+      startHostRelay();
     } catch (err) {
       toast(t('connectFailed'));
       if (state.view === 'pair') resetToHome();
@@ -543,7 +607,7 @@
   }
 
   // ---- join: scan offer → answer QR ----
-  async function applyOfferToken(text) {
+  async function applyOfferToken(text, relayCtx) {
     let info;
     try { info = FDDirect.decodeToken(normalizeToken(text)); } catch { toast(t('scanInvalid')); return; }
     if (info.type !== 'offer') { toast(t('needOffer')); return; }
@@ -570,6 +634,9 @@
       showPairView();
       drawQr(answerPayload(state.token));
       renderPair();
+      if (relayCtx && typeof relayCtx.publishAnswer === 'function') {
+        try { await relayCtx.publishAnswer(state.token); } catch {}
+      }
     } catch (err) {
       toast(t('connectFailed'));
       if (state.view === 'pair') resetToHome();
@@ -613,6 +680,8 @@
     if (state.inChat) return;
     state.inChat = true;
     state.pairPhase = 'show';
+    stopHostRelay();
+    closeCodeSheet();
     if (state.connectTimer) {
       clearTimeout(state.connectTimer);
       state.connectTimer = 0;
@@ -717,6 +786,17 @@
     $('#copyTokenBtn').textContent = t('copyToken');
     $('#pasteTokenBtn').textContent = t('pasteToken');
     $('#pairBackBtn').textContent = t('back');
+
+    const codeBox = $('#pairCodeBox');
+    if (codeBox) {
+      const showCode = isHost && !!state.pairCode && phase !== 'connecting';
+      codeBox.classList.toggle('hidden', !showCode);
+      if (showCode) {
+        $('#pairCodeDigits').textContent = formatPairCode(state.pairCode);
+        $('#copyPairCodeBtn').textContent = t('copy');
+        $('#pairCodeHint').textContent = t(state.relay && state.relay.failed ? 'codeRelayOffline' : 'codeHint');
+      }
+    }
   }
 
   // ------------------------------------------------------------------ control protocol
@@ -1081,8 +1161,402 @@
     else showCopySheet(text);
   }
 
+  // ------------------------------------------------------------------ numeric code pairing (6 digits)
+  // The 6-digit code is only a short room key: the two pages exchange their (encrypted) WebRTC session tokens
+  // through a public MQTT-over-WebSocket signaling broker. Files and text still go peer-to-peer (DTLS).
+  const RELAY_WS = 'wss://broker.emqx.io:8084/mqtt';
+  const RELAY_TOPIC_PREFIX = 'flashdock/pair/v1/';
+  const codeJoin = {
+    active: false, phase: 'idle', code: '', error: '',
+    client: null, key: null, topic: '', sid: '',
+    hello: 0, notFoundTimer: 0, connectTimer: 0, relayCtx: null,
+  };
+
+  function newPairCode() {
+    return String(100000 + Math.floor(Math.random() * 900000));
+  }
+  function formatPairCode(code) {
+    const c = String(code || '');
+    return c.length === 6 ? c.slice(0, 3) + ' ' + c.slice(3) : c;
+  }
+
+  function validSubtle() {
+    try { return !!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest); } catch { return false; }
+  }
+  function b64urlEncode(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64urlDecode(str) {
+    let t = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    const bin = atob(t);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  // Topic hidden behind a hash of the code; payload encrypted with AES-GCM keyed from the code (https pages).
+  async function pairRoute(code) {
+    const src = 'flashdock-pair-topic-v1:' + code;
+    if (validSubtle()) {
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(src));
+      const hex = Array.from(new Uint8Array(buf)).slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
+      return RELAY_TOPIC_PREFIX + hex;
+    }
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < src.length; i++) {
+      h1 ^= src.charCodeAt(i); h1 = Math.imul(h1, 0x01000193);
+      h2 ^= src.charCodeAt(i) + i; h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return RELAY_TOPIC_PREFIX + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+  }
+
+  async function pairCryptoKey(code) {
+    if (!validSubtle()) return null;
+    try {
+      const base = await window.crypto.subtle.importKey('raw', new TextEncoder().encode('flashdock-pair-key-v1:' + code), 'PBKDF2', false, ['deriveKey']);
+      return await window.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: new TextEncoder().encode('flashdock-pair-salt-v1'), iterations: 210000, hash: 'SHA-256' },
+        base,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    } catch {
+      return null;
+    }
+  }
+
+  async function pairPack(obj, key) {
+    const plain = new TextEncoder().encode(JSON.stringify(obj));
+    if (!key) return 'p:' + b64urlEncode(plain);
+    const iv = window.crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));
+    const all = new Uint8Array(iv.length + ct.length);
+    all.set(iv);
+    all.set(ct, iv.length);
+    return 'e:' + b64urlEncode(all);
+  }
+
+  async function pairUnpack(text, key) {
+    try {
+      const s = String(text || '');
+      if (s.startsWith('p:')) return JSON.parse(new TextDecoder().decode(b64urlDecode(s.slice(2))));
+      if (!s.startsWith('e:') || !key || !validSubtle()) return null;
+      const raw = b64urlDecode(s.slice(2));
+      const pt = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12));
+      return JSON.parse(new TextDecoder().decode(pt));
+    } catch {
+      return null;
+    }
+  }
+
+  // Tiny MQTT 3.1.1 client over WebSocket (QoS 0): CONNECT, SUBSCRIBE, PUBLISH, PINGREQ. Just enough for pairing.
+  function mqttStr(str) {
+    const b = new TextEncoder().encode(str);
+    return [b.length >> 8, b.length & 255, ...b];
+  }
+  function mqttPacket(type, body) {
+    const len = [];
+    let n = body.length;
+    do { let x = n % 128; n = Math.floor(n / 128); if (n > 0) x |= 128; len.push(x); } while (n > 0);
+    const out = new Uint8Array(1 + len.length + body.length);
+    out[0] = type;
+    out.set(len, 1);
+    out.set(body, 1 + len.length);
+    return out;
+  }
+  function mqttConnect(timeoutMs = 7000) {
+    return new Promise((resolve, reject) => {
+      let ws;
+      try { ws = new WebSocket(RELAY_WS, 'mqtt'); } catch (e) { reject(e); return; }
+      ws.binaryType = 'arraybuffer';
+      let settled = false;
+      let closed = false;
+      let acc = new Uint8Array(0);
+      let pingTimer = 0;
+      let subId = 0;
+      let openTimer = 0;
+
+      const send = (bytes) => { try { if (ws.readyState === 1) ws.send(bytes); } catch {} };
+      const cleanup = () => {
+        clearTimeout(openTimer);
+        clearInterval(pingTimer);
+        pingTimer = 0;
+      };
+      const shutdown = () => {
+        closed = true;
+        cleanup();
+        ws.onopen = null;
+        ws.onmessage = null;
+        ws.onerror = null;
+        ws.onclose = null;
+        try { ws.close(); } catch {}
+      };
+      const fail = (err) => {
+        if (settled) return;
+        settled = true;
+        shutdown();
+        reject(err);
+      };
+      const client = {
+        onmessage: null,
+        subscribe(topic) {
+          if (closed) return;
+          subId = (subId + 1) & 0xffff || 1;
+          send(mqttPacket(0x82, [subId >> 8, subId & 255, ...mqttStr(topic), 0]));
+        },
+        publish(topic, payload) {
+          if (closed) return;
+          const body = new TextEncoder().encode(String(payload == null ? '' : payload));
+          const t = mqttStr(topic);
+          const all = new Uint8Array(t.length + body.length);
+          all.set(t, 0);
+          all.set(body, t.length);
+          send(mqttPacket(0x30, all));
+        },
+        close() {
+          if (closed) return;
+          settled = true;
+          shutdown();
+        },
+      };
+
+      openTimer = setTimeout(() => fail(new Error('relay timeout')), timeoutMs);
+      ws.onopen = () => {
+        send(mqttPacket(0x10, [...mqttStr('MQTT'), 4, 0x02, 0, 45, ...mqttStr('fd_' + newId().replace(/[^a-z0-9]/g, '').slice(0, 18))]));
+      };
+      ws.onerror = () => fail(new Error('relay socket error'));
+      ws.onclose = () => fail(new Error('relay closed'));
+      ws.onmessage = (ev) => {
+        const chunk = ev.data instanceof ArrayBuffer ? new Uint8Array(ev.data) : new TextEncoder().encode(String(ev.data || ''));
+        const merged = new Uint8Array(acc.length + chunk.length);
+        merged.set(acc, 0);
+        merged.set(chunk, acc.length);
+        acc = merged;
+        while (acc.length >= 2) {
+          let mult = 1;
+          let len = 0;
+          let i = 1;
+          let complete = false;
+          for (; i < acc.length && i <= 4; i++) {
+            const b = acc[i];
+            len += (b & 127) * mult;
+            mult *= 128;
+            if ((b & 128) === 0) { complete = true; i++; break; }
+          }
+          if (!complete || acc.length < i + len) break;
+          const header = acc[0];
+          const type = header >> 4;
+          const body = acc.slice(i, i + len);
+          acc = acc.slice(i + len);
+          if (type === 2) {
+            if (body[1] !== 0) { fail(new Error('relay refused')); return; }
+            if (settled) continue;
+            settled = true;
+            clearTimeout(openTimer);
+            pingTimer = setInterval(() => send(new Uint8Array([0xc0, 0])), 20000);
+            resolve(client);
+          } else if (type === 3 && body.length >= 2) {
+            const tlen = (body[0] << 8) | body[1];
+            const topic = new TextDecoder().decode(body.slice(2, 2 + tlen));
+            let off = 2 + tlen;
+            if (((header >> 1) & 3) > 0) off += 2;
+            const payload = new TextDecoder().decode(body.slice(off));
+            try { if (client.onmessage) client.onmessage(topic, payload); } catch {}
+          }
+        }
+      };
+    });
+  }
+
+  // ---- host side: listen on the room of its 6-digit code, answer "hello" with the offer token, accept the answer
+  function stopHostRelay() {
+    const relay = state.relay;
+    if (!relay) return;
+    state.relay = null;
+    if (relay.client) { try { relay.client.close(); } catch {} }
+  }
+
+  async function startHostRelay() {
+    stopHostRelay();
+    const code = state.pairCode;
+    if (!code || !state.token) return;
+    const relay = { role: 'host', code, client: null, key: null, topic: '', sid: '', failed: false };
+    state.relay = relay;
+    renderPair();
+    try {
+      relay.key = await pairCryptoKey(code);
+      relay.topic = await pairRoute(code);
+      if (state.relay !== relay || state.inChat) return;
+      const client = await mqttConnect();
+      if (state.relay !== relay || state.inChat) { try { client.close(); } catch {} return; }
+      relay.client = client;
+      client.onmessage = async (topic, payload) => {
+        if (state.relay !== relay || state.inChat) return;
+        const msg = await pairUnpack(payload, relay.key);
+        if (!msg || msg.from !== 'join') return;
+        if (msg.t === 'hello' && msg.sid) {
+          if (!state.pc || state.pc.signalingState !== 'have-local-offer' || !state.token) return;
+          relay.sid = String(msg.sid);
+          try {
+            client.publish(relay.topic, await pairPack({ t: 'offer', from: 'host', sid: relay.sid, token: state.token }, relay.key));
+          } catch {}
+        } else if (msg.t === 'answer' && msg.token) {
+          if (relay.sid && msg.sid && String(msg.sid) !== relay.sid) return;
+          if (!state.pc || state.pc.signalingState !== 'have-local-offer') return;
+          applyAnswerToken(String(msg.token));
+        }
+      };
+      client.subscribe(relay.topic);
+    } catch {
+      if (state.relay === relay) {
+        relay.failed = true;
+        renderPair();
+      }
+    }
+  }
+
+  // ---- join side: enter the code, look for the host, auto-exchange offer/answer
+  function clearCodeTimers() {
+    if (codeJoin.hello) { clearInterval(codeJoin.hello); codeJoin.hello = 0; }
+    if (codeJoin.notFoundTimer) { clearTimeout(codeJoin.notFoundTimer); codeJoin.notFoundTimer = 0; }
+    if (codeJoin.connectTimer) { clearTimeout(codeJoin.connectTimer); codeJoin.connectTimer = 0; }
+  }
+
+  function stopCodeJoin() {
+    clearCodeTimers();
+    if (codeJoin.client) { try { codeJoin.client.close(); } catch {} }
+    codeJoin.client = null;
+    codeJoin.active = false;
+    codeJoin.phase = 'idle';
+    codeJoin.error = '';
+    codeJoin.relayCtx = null;
+    codeJoin.code = '';
+  }
+
+  function renderCodeSheet() {
+    const phase = codeJoin.phase;
+    $('#codeTitle').textContent = t('codeSheetTitle');
+    $('#codeCloseBtn').textContent = t(phase === 'waiting' || phase === 'found' || phase === 'connecting' ? 'codeCancel' : 'close');
+    $('#codeSheetHint').textContent = t('codeSheetHint');
+    const input = $('#codeInput');
+    input.placeholder = t('codePh');
+    $('#codeOkBtn').textContent = t('codeConnect');
+    const showInput = phase === 'input' || phase === 'error';
+    input.classList.toggle('hidden', !showInput);
+    $('#codeOkBtn').classList.toggle('hidden', !showInput);
+    const busy = phase === 'connecting' || phase === 'waiting' || phase === 'found';
+    $('#codeWait').classList.toggle('hidden', !busy);
+    if (phase === 'connecting') $('#codeWaitText').textContent = t('codeHintBusy');
+    else if (phase === 'waiting') $('#codeWaitText').textContent = t('codeSearching', { code: formatPairCode(codeJoin.code) });
+    else if (phase === 'found') $('#codeWaitText').textContent = t('codeFound');
+    const err = $('#codeError');
+    if (phase === 'error' && codeJoin.error) { err.textContent = codeJoin.error; err.classList.remove('hidden'); }
+    else { err.textContent = ''; err.classList.add('hidden'); }
+  }
+
+  function openCodeSheet() {
+    stopCodeJoin();
+    codeJoin.active = true;
+    codeJoin.phase = 'input';
+    $('#codeInput').value = '';
+    $('#codeSheet').classList.remove('hidden');
+    renderCodeSheet();
+    setTimeout(() => { try { $('#codeInput').focus(); } catch {} }, 60);
+  }
+
+  function closeCodeSheet() {
+    stopCodeJoin();
+    const sheet = $('#codeSheet');
+    if (sheet) sheet.classList.add('hidden');
+  }
+
+  async function startCodeJoin(rawCode) {
+    const code = String(rawCode || '').replace(/\D/g, '').slice(0, 6);
+    if (!/^\d{6}$/.test(code)) {
+      codeJoin.active = true;
+      codeJoin.phase = 'error';
+      codeJoin.error = t('codeInvalid');
+      renderCodeSheet();
+      return;
+    }
+    stopCodeJoin();
+    codeJoin.active = true;
+    codeJoin.code = code;
+    codeJoin.sid = newId();
+    codeJoin.phase = 'connecting';
+    codeJoin.error = '';
+    renderCodeSheet();
+    try {
+      codeJoin.key = await pairCryptoKey(code);
+      codeJoin.topic = await pairRoute(code);
+      const client = await mqttConnect();
+      if (!codeJoin.active || codeJoin.code !== code) { try { client.close(); } catch {} return; }
+      codeJoin.client = client;
+      codeJoin.phase = 'waiting';
+      renderCodeSheet();
+      client.onmessage = async (topic, payload) => {
+        if (!codeJoin.active || codeJoin.phase !== 'waiting') return;
+        const msg = await pairUnpack(payload, codeJoin.key);
+        if (!msg || msg.from !== 'host') return;
+        if (msg.t !== 'offer' || !msg.token || String(msg.sid || '') !== codeJoin.sid) return;
+        codeJoin.phase = 'found';
+        if (codeJoin.hello) { clearInterval(codeJoin.hello); codeJoin.hello = 0; }
+        if (codeJoin.notFoundTimer) { clearTimeout(codeJoin.notFoundTimer); codeJoin.notFoundTimer = 0; }
+        renderCodeSheet();
+        const sid = codeJoin.sid;
+        const clientRef = client;
+        codeJoin.relayCtx = {
+          publishAnswer: async (tok) => {
+            const sendAnswer = async () => {
+              if (!codeJoin.active || codeJoin.client !== clientRef) return;
+              try {
+                clientRef.publish(codeJoin.topic, await pairPack({ t: 'answer', from: 'join', sid, token: tok }, codeJoin.key));
+              } catch {}
+            };
+            await sendAnswer();
+            setTimeout(() => { if (codeJoin.active && !state.inChat && codeJoin.phase === 'found') sendAnswer(); }, 1400);
+          },
+        };
+        codeJoin.connectTimer = setTimeout(() => {
+          if (codeJoin.active && codeJoin.phase === 'found' && !state.inChat) {
+            codeJoin.phase = 'error';
+            codeJoin.error = t('codeTimeout');
+            renderCodeSheet();
+          }
+        }, 15000);
+        try { await applyOfferToken(String(msg.token), codeJoin.relayCtx); } catch {}
+      };
+      client.subscribe(codeJoin.topic);
+      const sendHello = async () => {
+        if (!codeJoin.active || codeJoin.phase !== 'waiting' || codeJoin.client !== client) return;
+        try { client.publish(codeJoin.topic, await pairPack({ t: 'hello', from: 'join', sid: codeJoin.sid }, codeJoin.key)); } catch {}
+      };
+      await sendHello();
+      codeJoin.hello = setInterval(sendHello, 1200);
+      codeJoin.notFoundTimer = setTimeout(() => {
+        if (codeJoin.active && codeJoin.phase === 'waiting') {
+          if (codeJoin.hello) { clearInterval(codeJoin.hello); codeJoin.hello = 0; }
+          codeJoin.phase = 'error';
+          codeJoin.error = t('codeNotFound', { code: formatPairCode(code) });
+          renderCodeSheet();
+        }
+      }, 12000);
+    } catch {
+      if (codeJoin.active) {
+        codeJoin.phase = 'error';
+        codeJoin.error = t('codeRelayFail');
+        renderCodeSheet();
+      }
+    }
+  }
+
   // ------------------------------------------------------------------ scanner
-  const scan = { active: false, stream: null, timer: 0, cb: null, expected: null, titleKey: 'scanTitle', canvas: null, ctx: null, detecting: false, detector: undefined };
+  const scan = { active: false, stream: null, timer: 0, cb: null, expected: null, titleKey: 'scanTitle', canvas: null, ctx: null, detecting: false, detector: undefined, paused: false };
 
   function setScanMsg(msg) {
     const node = $('#scanMsg');
@@ -1097,6 +1571,8 @@
     scan.cb = onToken;
     scan.expected = expectedType;
     scan.titleKey = titleKey || 'scanTitle';
+    scan.paused = false;
+    hideScanGuide();
     $('#scannerTitle').textContent = t(scan.titleKey);
     setScanMsg(t('scanHint'));
     const fi = $('#scanFileInput'); if (fi) fi.value = '';
@@ -1139,8 +1615,10 @@
 
   function closeScanner() {
     scan.active = false;
+    scan.paused = false;
     clearTimeout(scan.timer);
     stopCamera();
+    hideScanGuide();
     $('#scanner').classList.add('hidden');
     scan.cb = null;
   }
@@ -1160,7 +1638,7 @@
   }
 
   function scanTick() {
-    if (!scan.active) return;
+    if (!scan.active || scan.paused) return;
     const video = $('#scanVideo');
     if (video.readyState >= 2 && video.videoWidth && video.videoHeight) {
       // 1) native detector (async)
@@ -1212,12 +1690,80 @@
       return;
     }
     if (scan.expected && info.type !== scan.expected) {
-      toast(t(scan.expected === 'answer' ? 'needAnswer' : 'needOffer'));
+      showScanGuide(info, FDDirect.encodeToken(info));
       return;
     }
     const cb = scan.cb;
     closeScanner();
     if (cb) cb(FDDirect.encodeToken(info), info);
+  }
+
+  // Scanned the wrong kind of QR code (e.g. a start code while waiting for the reply code):
+  // pause scanning (no toast spam) and show a clear panel explaining the right next step.
+  function showScanGuide(info, token) {
+    scan.paused = true;
+    clearTimeout(scan.timer);
+    scan.timer = 0;
+    const expected = scan.expected || 'offer';
+    let titleKey = 'guideOfferNotAnswerTitle';
+    let bodyKey = 'guideOfferNotAnswerBody';
+    let primaryKey = 'guideRescan';
+    let primaryFn = resumeScan;
+    let secondaryKey = 'close';
+    let secondaryFn = () => closeScanner();
+
+    if (expected === 'answer' && info.type === 'offer') {
+      const ownOffer = state.role === 'host' && !!state.token && token === state.token;
+      const canSwitch = !ownOffer && state.role === 'host' && state.pc && state.pc.signalingState === 'have-local-offer';
+      if (ownOffer) {
+        titleKey = 'guideOwnOfferTitle';
+        bodyKey = 'guideOwnOfferBody';
+        primaryKey = 'guideRescan';
+        primaryFn = resumeScan;
+      } else if (canSwitch) {
+        titleKey = 'guideOtherOfferTitle';
+        bodyKey = 'guideOtherOfferBody';
+        primaryKey = 'guideSwitchJoin';
+        primaryFn = () => {
+          closeScanner();
+          toast(t('switchedToJoin'));
+          applyOfferToken(token);
+        };
+        secondaryKey = 'guideRescan';
+        secondaryFn = resumeScan;
+      }
+    } else if (expected === 'offer' && info.type === 'answer') {
+      titleKey = 'guideAnswerNotOfferTitle';
+      bodyKey = 'guideAnswerNotOfferBody';
+      primaryKey = 'guideRescan';
+      primaryFn = resumeScan;
+    }
+
+    $('#scanGuideTitle').textContent = t(titleKey);
+    $('#scanGuideBody').textContent = t(bodyKey);
+    const pb = $('#scanGuidePrimary');
+    const sb = $('#scanGuideSecondary');
+    pb.textContent = t(primaryKey);
+    pb.onclick = primaryFn;
+    sb.textContent = t(secondaryKey);
+    sb.onclick = secondaryFn;
+    $('#scanGuide').classList.remove('hidden');
+  }
+
+  function hideScanGuide() {
+    const g = $('#scanGuide');
+    if (g) g.classList.add('hidden');
+  }
+
+  function resumeScan() {
+    hideScanGuide();
+    if (!scan.active) return;
+    scan.paused = false;
+    clearTimeout(scan.timer);
+    scan.timer = 0;
+    const live = scan.stream && scan.stream.getTracks && scan.stream.getTracks().some((tr) => tr.readyState === 'live');
+    if (live) scanTick();
+    else setScanMsg(t('scanNoCam'));
   }
 
   async function decodeImageFile(file) {
@@ -1375,6 +1921,7 @@
       renderFeed();
     }
     if (scan.active) $('#scannerTitle').textContent = t(scan.titleKey);
+    if (!$('#codeSheet').classList.contains('hidden')) renderCodeSheet();
   }
 
   // ------------------------------------------------------------------ events / init
@@ -1395,13 +1942,30 @@
     $('#startJoinBtn').addEventListener('click', () => {
       openScanner({ expectedType: 'offer', titleKey: 'scanOfferTitle', onToken: (tok) => applyOfferToken(tok) });
     });
+    $('#homeCodeBtn').addEventListener('click', () => openCodeSheet());
 
     $('#scanAnswerBtn').addEventListener('click', () => {
       openScanner({ expectedType: 'answer', titleKey: 'scanAnswer', onToken: (tok) => applyAnswerToken(tok) });
     });
     $('#regenBtn').addEventListener('click', () => {
       if (state.role === 'host') startHost();
-      else if (state.role === 'join' && state.offerToken) applyOfferToken(state.offerToken);
+      else if (state.role === 'join' && state.offerToken) applyOfferToken(state.offerToken, codeJoin.active ? codeJoin.relayCtx : null);
+    });
+    $('#copyPairCodeBtn').addEventListener('click', () => {
+      if (state.pairCode) copyWithFallback(state.pairCode, 'codeCopied');
+    });
+
+    // numeric code pairing sheet
+    $('#codeCloseBtn').addEventListener('click', () => closeCodeSheet());
+    $('#codeSheet').addEventListener('click', (e) => { if (e.target === $('#codeSheet')) closeCodeSheet(); });
+    $('#codeOkBtn').addEventListener('click', () => startCodeJoin($('#codeInput').value));
+    $('#codeInput').addEventListener('input', (e) => {
+      const v = String(e.target.value || '').replace(/\D/g, '').slice(0, 6);
+      if (v !== e.target.value) e.target.value = v;
+      if (codeJoin.phase === 'error') { codeJoin.phase = 'input'; codeJoin.error = ''; renderCodeSheet(); }
+    });
+    $('#codeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); startCodeJoin($('#codeInput').value); }
     });
     $('#copyTokenBtn').addEventListener('click', () => {
       if (!state.token) return;
@@ -1506,11 +2070,14 @@
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (!$('#lightbox').classList.contains('hidden')) closeLightbox();
+      else if (!$('#codeSheet').classList.contains('hidden')) closeCodeSheet();
       else if (!$('#pasteSheet').classList.contains('hidden')) closePaste();
       else if (scan.active) closeScanner();
     });
     window.addEventListener('pagehide', () => {
       try { closePeer(); } catch {}
+      try { stopHostRelay(); } catch {}
+      try { stopCodeJoin(); } catch {}
     });
 
     // Another tab in this browser (e.g. opened by scanning the reply QR with the system camera) can hand
