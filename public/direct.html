@@ -198,6 +198,11 @@
     <div class="scan-msg" id="scanMsg">将二维码放入框内</div>
   </div>
   <div class="scanner-bottom">
+    <label class="btn subtle" for="scanPhotoInput">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1-1.6h6.4l1 1.6h1.3A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+      <span data-i18n="scanFromCamera">拍张照识别二维码</span>
+    </label>
+    <input type="file" id="scanPhotoInput" accept="image/*" capture="environment" hidden>
     <label class="btn subtle" for="scanFileInput">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 4.7-4.4a1.6 1.6 0 0 1 2.2 0l3 2.8 1.8-1.6a1.6 1.6 0 0 1 2.1 0l2.2 2"/></svg>
       <span data-i18n="scanFromAlbum">从相册选二维码图片</span>

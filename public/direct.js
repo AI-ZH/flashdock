@@ -22,23 +22,24 @@
       tip3: '首次打开需要联网加载页面；连上后设备之间点对点直传，关掉网页即断开',
       homePaste: '已有连接码？粘贴连接码',
       pasteFallbackHint: '没摄像头也能连：点「复制连接码」把链接发给对方，再点「粘贴连接码」粘上对方返回的应答码。',
-      pasteFallbackHintAnswer: '没摄像头也能连：点「复制连接码」把应答码发给对方，让对方粘贴即可。',
+      pasteFallbackHintAnswer: '没摄像头也能连：点「复制连接码」把应答码链接发给对方，对方打开链接或粘贴即可。',
       pairOfferTitle: '让对方扫这个二维码',
       pairOfferSub: '用另一台设备扫它：本页「扫码加入」或系统相机都行，扫码打开链接会自动加入',
       pairOfferSubCode: '用另一台设备在本页点「扫码加入」扫它；连不上时互贴连接码',
       pairAnswerTitle: '让对方扫这个应答码',
-      pairAnswerSub: '回到发起方设备，点「扫描对方的应答码」扫它；也可以点「复制连接码」发给对方粘贴',
+      pairAnswerSub: '回到发起方设备，用「扫描对方的应答码」或系统相机扫它；也可以点「复制连接码」发给对方打开或粘贴',
       pcHostTip: '电脑没有摄像头：可让手机点「我来发起」，把链接发到电脑打开，再用手机扫电脑上的应答码。',
       step2Host: '然后扫对方的应答码',
       waitingScan: '等待对方扫码…',
       connecting: '正在建立直连…',
-      connectFailed: '连接失败，请重新生成二维码再试',
+      connectFailed: '连接失败：请确认两台设备连的是同一个 Wi‑Fi（不要一台用流量），再重新生成二维码试一次',
       scanAnswer: '扫描对方的应答码',
       regen: '重新生成二维码',
       regenAnswer: '重新生成应答码',
       copyToken: '复制连接码', pasteToken: '粘贴连接码', back: '返回',
       tokenCopied: '连接码已复制，粘贴到发起端设备即可',
       linkCopied: '链接已复制：发给对方打开，或用系统相机扫码也能加入',
+      answerLinkCopied: '应答码链接已复制：发给发起方打开，或用系统相机扫码即可完成连接',
       disconnect: '断开', backHome: '返回首页',
       lostTitle: '连接已断开', lostSub: '返回首页重新连接，即可继续传输',
       connected: '已直连', connSub: '端到端加密 · 不经过服务器', connSubPeer: '端到端加密 · 对方：{name}',
@@ -50,7 +51,8 @@
       scanTitle: '扫描二维码', scanOfferTitle: '扫描对方的发起码', scanHint: '将二维码放入框内',
       answerNeedsHost: '这是应答码 —— 请在发起连接的设备上粘贴它',
       dropFiles: '松开即可发送 {n} 个文件',
-      scanNoCam: '摄像头不可用：点下方「从相册选二维码图片」，或粘贴对方的连接码',
+      scanNoCam: '摄像头不可用：点下方「拍张照识别二维码」或「从相册选二维码图片」，也可以粘贴对方的连接码',
+      scanFromCamera: '拍张照识别二维码',
       scanFromAlbum: '从相册选二维码图片',
       scanInvalid: '这不是闪渡直传的二维码',
       scanFailImg: '没识别到二维码，换一张更清晰的图片试试',
@@ -59,6 +61,11 @@
       pasteTitle: '粘贴连接码', pasteHint: '把对方发来的链接或连接码粘贴到这里（以 FD1. 开头，或包含 #j= 的链接）。',
       pastePh: 'FD1.…', pasteInvalid: '连接码无效，请确认复制完整', confirm: '确定', close: '关闭',
       copySheetTitle: '长按全选并复制',
+      deliverOkTitle: '已把应答码交给发起页面',
+      deliverOkBody: '请切回刚才打开的闪渡页面，两台设备已经连上了。',
+      deliverNoTitle: '把应答码交给发起页面',
+      deliverNoBody: '当前浏览器里没有正在等待的发起页面。请切回发起设备上的闪渡页面，点「粘贴连接码」，把下面内容粘贴进去。',
+      deliverCopy: '复制应答码',
       own: '我发出的', sent: '已发送', sendingBadge: '发送中', failed: '发送失败', receiveFailed: '接收中断',
       fromPeer: '来自 {name}', fromPhone: '来自对方',
       sendingPct: '发送中', receivingPct: '接收中',
@@ -81,23 +88,24 @@
       tip3: 'Internet is needed once to load the page; after pairing devices talk peer-to-peer. Close the page to disconnect',
       homePaste: 'Have a pairing code? Paste it',
       pasteFallbackHint: 'No camera? Tap “Copy code” to send the link over, then paste the reply code back with “Paste code”.',
-      pasteFallbackHintAnswer: 'No camera? Tap “Copy code” and send this reply code to the other device to paste.',
+      pasteFallbackHintAnswer: 'No camera? Tap “Copy code” to send the reply link over — the other device can open it or paste it.',
       pairOfferTitle: 'Let the other device scan this',
       pairOfferSub: 'Scan it with the other device: “Scan to join” or the system camera — the link joins automatically',
       pairOfferSubCode: 'On the other device tap “Scan to join” and scan it; or exchange pairing codes',
       pairAnswerTitle: 'Let the first device scan this reply code',
-      pairAnswerSub: 'On the first device tap “Scan the reply code”, or send this reply code over with “Copy code”',
+      pairAnswerSub: 'On the first device scan it with “Scan the reply code” or the system camera; or tap “Copy code” and send the link over to open or paste',
       pcHostTip: 'No webcam on this computer? Let the phone tap “Start here”, send the link to the computer to open, then scan the reply code on the computer with the phone.',
       step2Host: 'Then scan the other phone’s reply code',
       waitingScan: 'Waiting for the other phone…',
       connecting: 'Connecting directly…',
-      connectFailed: 'Connection failed — generate a new QR code and try again',
+      connectFailed: 'Connection failed — make sure both devices are on the same Wi‑Fi (not one on cellular), then generate a new QR code and try again',
       scanAnswer: 'Scan the reply code',
       regen: 'New QR code',
       regenAnswer: 'New reply code',
       copyToken: 'Copy code', pasteToken: 'Paste code', back: 'Back',
       tokenCopied: 'Pairing code copied — paste it on the device that started',
       linkCopied: 'Link copied: send it to the other device to open, or scan it with the system camera',
+      answerLinkCopied: 'Reply link copied: send it to the first device to open, or scan it with the system camera',
       disconnect: 'Disconnect', backHome: 'Back to start',
       lostTitle: 'Connection lost', lostSub: 'Go back and pair again to continue',
       connected: 'Direct link', connSub: 'End-to-end encrypted · server-free', connSubPeer: 'End-to-end encrypted · {name}',
@@ -109,7 +117,8 @@
       scanTitle: 'Scan QR code', scanOfferTitle: 'Scan the start code', scanHint: 'Put the QR code inside the frame',
       answerNeedsHost: 'That is a reply code — paste it on the device that started the connection',
       dropFiles: 'Drop to send {n} file(s)',
-      scanNoCam: 'Camera unavailable: pick a QR image from the album below, or paste the pairing code',
+      scanNoCam: 'Camera unavailable: tap “Take a photo of the QR” or “Pick QR image from album” below, or paste the pairing code',
+      scanFromCamera: 'Take a photo of the QR',
       scanFromAlbum: 'Pick QR image from album',
       scanInvalid: 'Not a FlashDock pairing code',
       scanFailImg: 'No QR code found — try a sharper image',
@@ -118,6 +127,11 @@
       pasteTitle: 'Paste pairing code', pasteHint: 'Paste the link or pairing code you were sent (starts with FD1, or a link containing #j=).',
       pastePh: 'FD1.…', pasteInvalid: 'Invalid pairing code — make sure it was copied fully', confirm: 'OK', close: 'Close',
       copySheetTitle: 'Select all & copy',
+      deliverOkTitle: 'Reply code handed to the waiting page',
+      deliverOkBody: 'Switch back to the FlashDock page you opened first — the two devices are now connected.',
+      deliverNoTitle: 'Hand the reply code to the first device',
+      deliverNoBody: 'No waiting FlashDock page was found in this browser. Go back to the FlashDock page on the first device, tap “Paste code”, and paste the text below.',
+      deliverCopy: 'Copy reply code',
       own: 'Sent by me', sent: 'Sent', sendingBadge: 'Sending', failed: 'Failed', receiveFailed: 'Interrupted',
       fromPeer: 'From {name}', fromPhone: 'From the other phone',
       sendingPct: 'Sending', receivingPct: 'Receiving',
@@ -280,23 +294,41 @@
     return location.origin + location.pathname + '#j=' + token;
   }
 
+  // The answer (reply) code can also be a link: opening it on the device that started the session hands
+  // the answer over to the waiting page in the same browser (BroadcastChannel), so a system-camera scan works.
+  function answerLinkFor(token) {
+    return location.origin + location.pathname + '#a=' + token;
+  }
+
   // What the host QR encodes / copies: a real link when possible, otherwise the raw token.
   function hostPayload(token) {
     return canUseLinkQr() ? joinLinkFor(token) : token;
   }
+  function answerPayload(token) {
+    return canUseLinkQr() ? answerLinkFor(token) : token;
+  }
 
-  function takeTokenFromHash() {
+  // Reads a token from the URL hash: "#j=…" (join link) or "#a=…" (reply link). Cleans the hash afterwards.
+  function takeHashPayload() {
     const h = location.hash || '';
-    if (!h) return '';
+    if (!h) return null;
+    let kind = '';
     let tok = '';
-    const m = h.match(/[#&?](?:j|join)=([^&]+)/);
-    if (m) tok = normalizeToken(m[1]);
-    else tok = normalizeToken(h.replace(/^#/, ''));
+    const m = h.match(/[#&?](j|join|a|answer)=([^&]+)/);
+    if (m) {
+      kind = (m[1] === 'a' || m[1] === 'answer') ? 'answer' : 'join';
+      tok = normalizeToken(m[2]);
+    } else {
+      tok = normalizeToken(h.replace(/^#/, ''));
+    }
     try {
       window.history.replaceState({ fd: 'home' }, '', location.pathname + location.search);
     } catch {}
-    return /^FD1\./.test(tok) ? tok : '';
+    if (!/^FD1\./.test(tok)) return null;
+    return { kind, token: tok };
   }
+
+  const ANSWER_CHANNEL = 'flashdock-direct-answer-v1';
 
   // ------------------------------------------------------------------ views / history
   function showView(name) {
@@ -353,18 +385,29 @@
     return pc;
   }
 
-  function waitIce(pc, { minHostWait = 800, minCompleteWait = 450, maxWait = 2600 } = {}) {
+  function waitIce(pc, { minHostWait = 900, minCompleteWait = 450, maxWait = 2800 } = {}) {
     return new Promise((resolve) => {
       const start = performance.now();
+      let lastCount = -1;
+      let stableSince = start;
       const check = () => {
         if (!state.pc || state.pc !== pc || !pc.localDescription) return resolve();
         const sdp = pc.localDescription.sdp || '';
-        const elapsed = performance.now() - start;
+        const now = performance.now();
+        const elapsed = now - start;
         if (pc.iceGatheringState === 'complete') return resolve();
         const hasHost = / typ host /.test(sdp);
         const hasSrflx = / typ srflx /.test(sdp);
+        const count = (sdp.match(/^a=candidate:/gm) || []).length;
+        if (count !== lastCount) {
+          lastCount = count;
+          stableSince = now;
+        }
+        // Wait until the candidate list stops growing for a moment, so phones with Wi‑Fi + cellular + IPv6
+        // put every local candidate into the token (the QR is static, nothing can trickle afterwards).
+        const stable = now - stableSince >= 450;
         if (hasHost && hasSrflx && elapsed >= minCompleteWait) return resolve();
-        if (hasHost && elapsed >= minHostWait) return resolve();
+        if (hasHost && elapsed >= minHostWait && stable) return resolve();
         if (elapsed >= maxWait) return resolve();
         setTimeout(check, 60);
       };
@@ -525,7 +568,7 @@
       const outInfo = FDDirect.parseSdp(pc.localDescription.sdp, 'answer');
       state.token = FDDirect.encodeToken(outInfo);
       showPairView();
-      drawQr(state.token);
+      drawQr(answerPayload(state.token));
       renderPair();
     } catch (err) {
       toast(t('connectFailed'));
@@ -991,7 +1034,7 @@
   }
 
   // ------------------------------------------------------------------ scanner
-  const scan = { active: false, stream: null, timer: 0, cb: null, expected: null, titleKey: 'scanTitle', canvas: null, ctx: null };
+  const scan = { active: false, stream: null, timer: 0, cb: null, expected: null, titleKey: 'scanTitle', canvas: null, ctx: null, detecting: false, detector: undefined };
 
   function setScanMsg(msg) {
     const node = $('#scanMsg');
@@ -1008,7 +1051,8 @@
     scan.titleKey = titleKey || 'scanTitle';
     $('#scannerTitle').textContent = t(scan.titleKey);
     setScanMsg(t('scanHint'));
-    $('#scanFileInput').value = '';
+    const fi = $('#scanFileInput'); if (fi) fi.value = '';
+    const pi = $('#scanPhotoInput'); if (pi) pi.value = '';
     $('#scanner').classList.remove('hidden');
     scan.active = true;
     startCamera();
@@ -1053,10 +1097,40 @@
     scan.cb = null;
   }
 
+  // Native BarcodeDetector (Chrome on Android) is far more reliable than jsQR on live camera frames.
+  function getDetector() {
+    if (scan.detector !== undefined) return scan.detector;
+    scan.detector = null;
+    try {
+      if (typeof window.BarcodeDetector === 'function') {
+        scan.detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+      }
+    } catch {
+      scan.detector = null;
+    }
+    return scan.detector;
+  }
+
   function scanTick() {
     if (!scan.active) return;
     const video = $('#scanVideo');
     if (video.readyState >= 2 && video.videoWidth && video.videoHeight) {
+      // 1) native detector (async)
+      const detector = getDetector();
+      if (detector && !scan.detecting) {
+        scan.detecting = true;
+        try {
+          detector.detect(video).then((codes) => {
+            scan.detecting = false;
+            if (!scan.active) return;
+            const hit = codes && codes.find((c) => c && c.rawValue);
+            if (hit) handleScanned(hit.rawValue, false);
+          }).catch(() => { scan.detecting = false; });
+        } catch {
+          scan.detecting = false;
+        }
+      }
+      // 2) jsQR fallback on a downscaled frame
       const vw = video.videoWidth;
       const vh = video.videoHeight;
       const scale = Math.min(1, 720 / Math.max(vw, vh));
@@ -1117,6 +1191,14 @@
       cx.fillStyle = '#ffffff';
       cx.fillRect(0, 0, w, h);
       cx.drawImage(img, 0, 0, w, h);
+      const detector = getDetector();
+      if (detector) {
+        try {
+          const codes = await detector.detect(c);
+          const hit = codes && codes.find((x) => x && x.rawValue);
+          if (hit) return { data: hit.rawValue };
+        } catch {}
+      }
       const data = cx.getImageData(0, 0, w, h);
       return window.jsQR(data.data, w, h);
     } finally {
@@ -1136,6 +1218,52 @@
   function closePaste() {
     $('#pasteSheet').classList.add('hidden');
     state.pasteCtx = null;
+  }
+
+  // Shown on a tab that was opened from a reply link (#a=…), to tell whether the waiting page got the answer.
+  function showDeliverSheet(ok, token) {
+    const sheet = el('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true' });
+    const card = el('div', { class: 'sheet-card' });
+    card.appendChild(el('div', { class: 'sheet-head' }, [
+      el('h3', { text: t(ok ? 'deliverOkTitle' : 'deliverNoTitle') }),
+      el('button', { class: 'btn text sm', type: 'button', text: t('close'), onclick: () => sheet.remove() }),
+    ]));
+    card.appendChild(el('p', { class: 'sheet-hint', text: t(ok ? 'deliverOkBody' : 'deliverNoBody') }));
+    if (!ok) {
+      const ta = el('textarea', { readonly: '', rows: '4' });
+      ta.value = token;
+      card.appendChild(ta);
+      card.appendChild(el('button', { class: 'btn primary full', type: 'button', text: t('deliverCopy'), onclick: () => copyWithFallback(token, 'tokenCopied') }));
+    }
+    sheet.appendChild(card);
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.remove(); });
+    document.body.appendChild(sheet);
+    toast(t(ok ? 'deliverOkTitle' : 'deliverNoTitle'));
+  }
+
+  // A reply link was opened in this tab (system camera / chat link). Hand the answer token to the host tab
+  // of the same browser (if any) through BroadcastChannel; otherwise show the token for manual paste.
+  function deliverAnswerToken(token) {
+    let info = null;
+    try { info = FDDirect.decodeToken(token); } catch {}
+    if (!info || info.type !== 'answer') { toast(t('scanInvalid')); return; }
+    if (typeof BroadcastChannel === 'undefined') { showDeliverSheet(false, token); return; }
+    let ch;
+    try { ch = new BroadcastChannel(ANSWER_CHANNEL); } catch { showDeliverSheet(false, token); return; }
+    let done = false;
+    const finish = (ok) => {
+      if (done) return;
+      done = true;
+      try { ch.close(); } catch {}
+      showDeliverSheet(ok, token);
+    };
+    ch.onmessage = (ev) => {
+      const msg = ev.data || {};
+      if (msg.type === 'answer-ack') finish(true);
+    };
+    try { ch.postMessage({ type: 'answer-token', token }); } catch { finish(false); return; }
+    setTimeout(() => { if (!done) { try { ch.postMessage({ type: 'answer-token', token }); } catch {} } }, 280);
+    setTimeout(() => { if (!done) finish(false); }, 1100);
   }
 
   function showCopySheet(text) {
@@ -1229,8 +1357,9 @@
     });
     $('#copyTokenBtn').addEventListener('click', () => {
       if (!state.token) return;
-      if (state.role === 'host') copyWithFallback(hostPayload(state.token), canUseLinkQr() ? 'linkCopied' : 'tokenCopied');
-      else copyWithFallback(state.token, 'tokenCopied');
+      const link = canUseLinkQr();
+      if (state.role === 'host') copyWithFallback(hostPayload(state.token), link ? 'linkCopied' : 'tokenCopied');
+      else copyWithFallback(answerPayload(state.token), link ? 'answerLinkCopied' : 'tokenCopied');
     });
     $('#pasteTokenBtn').addEventListener('click', () => {
       if (state.role === 'host') openPaste('answer', (tok) => applyAnswerToken(tok));
@@ -1248,18 +1377,22 @@
       closeScanner();
       if (cb) openPaste(expected, cb);
     });
-    $('#scanFileInput').addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      e.target.value = '';
-      if (!file || !scan.active) return;
-      try {
-        const code = await decodeImageFile(file);
-        if (code && code.data) handleScanned(code.data, true);
-        else if (scan.active) toast(t('scanFailImg'));
-      } catch {
-        if (scan.active) toast(t('scanFailImg'));
-      }
-    });
+    for (const id of ['#scanPhotoInput', '#scanFileInput']) {
+      const input = $(id);
+      if (!input) continue;
+      input.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file || !scan.active) return;
+        try {
+          const code = await decodeImageFile(file);
+          if (code && code.data) handleScanned(code.data, true);
+          else if (scan.active) toast(t('scanFailImg'));
+        } catch {
+          if (scan.active) toast(t('scanFailImg'));
+        }
+      });
+    }
 
     // paste sheet
     $('#pasteCloseBtn').addEventListener('click', () => closePaste());
@@ -1331,6 +1464,26 @@
     window.addEventListener('pagehide', () => {
       try { closePeer(); } catch {}
     });
+
+    // Another tab in this browser (e.g. opened by scanning the reply QR with the system camera) can hand
+    // over its answer token so the waiting host page connects without any typing or extra camera step.
+    if (typeof BroadcastChannel !== 'undefined') {
+      try {
+        const ch = new BroadcastChannel(ANSWER_CHANNEL);
+        ch.onmessage = (ev) => {
+          const msg = ev.data || {};
+          if (msg.type !== 'answer-token' || typeof msg.token !== 'string') return;
+          if (state.role !== 'host' || !state.pc) return;
+          let info = null;
+          try { info = FDDirect.decodeToken(normalizeToken(msg.token)); } catch {}
+          if (!info || info.type !== 'answer') return;
+          try { ch.postMessage({ type: 'answer-ack' }); } catch {}
+          if (!state.inChat && state.pairPhase !== 'connecting' && state.pc.signalingState === 'have-local-offer') {
+            applyAnswerToken(FDDirect.encodeToken(info));
+          }
+        };
+      } catch {}
+    }
   }
 
   function init() {
@@ -1346,13 +1499,16 @@
     renderFeed();
     showView('home');
     try { window.history.replaceState({ fd: 'home' }, ''); } catch {}
-    // Opened from a join link (e.g. scanned with the system camera, or sent in a chat) → join automatically.
-    const hashTok = takeTokenFromHash();
-    if (hashTok) {
+    // Opened from a link: "#j=…" (join link) joins automatically; "#a=…" (reply link) hands the answer
+    // to the waiting host page in this browser, or shows it for manual paste.
+    const hp = takeHashPayload();
+    if (hp) {
       let hashInfo = null;
-      try { hashInfo = FDDirect.decodeToken(hashTok); } catch {}
-      if (hashInfo && hashInfo.type === 'offer') applyOfferToken(hashTok);
-      else if (hashInfo) toast(t('answerNeedsHost'));
+      try { hashInfo = FDDirect.decodeToken(hp.token); } catch {}
+      if (hashInfo && hashInfo.type === 'offer') applyOfferToken(hp.token);
+      else if (hashInfo && hashInfo.type === 'answer') deliverAnswerToken(hp.token);
+      else if (hp.kind === 'answer') toast(t('answerNeedsHost'));
+      else toast(t('scanInvalid'));
     }
   }
 
