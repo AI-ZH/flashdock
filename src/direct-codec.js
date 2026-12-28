@@ -21,7 +21,7 @@
  */
 
 const PREFIX = 'FD1.';
-const MAX_CANDIDATES = 8;
+const MAX_CANDIDATES = 12;
 const TYPES = ['offer', 'answer'];
 const SETUPS = ['actpass', 'active', 'passive'];
 

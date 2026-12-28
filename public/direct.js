@@ -33,6 +33,13 @@
       waitingScan: '等待对方扫码…',
       connecting: '正在建立直连…',
       connectFailed: '连接失败：请确认两台设备连的是同一个 Wi‑Fi（不要一台用流量），再重新生成二维码试一次',
+      preparingLink: '正在准备连接信息…',
+      connectFailedTip: '如果两台设备确实在同一个 Wi‑Fi 仍失败：可点「重新生成」再试一次；若路由器开启了「AP 隔离 / 访客网络」，请改用系统浏览器（Chrome）或让一台手机开热点、另一台连热点。',
+      diagBtn: '查看连接诊断',
+      diagTitle: '连接诊断',
+      diagHint: '连接失败时，把这页内容截图或点下面按钮复制发给开发者，可用来定位是候选被拦、mDNS 不通还是网络隔离。',
+      diagCopy: '复制诊断信息',
+      diagCopied: '诊断信息已复制',
       scanAnswer: '扫描对方的应答码',
       regen: '重新生成二维码',
       regenAnswer: '重新生成应答码',
@@ -127,6 +134,13 @@
       waitingScan: 'Waiting for the other phone…',
       connecting: 'Connecting directly…',
       connectFailed: 'Connection failed — make sure both devices are on the same Wi‑Fi (not one on cellular), then generate a new QR code and try again',
+      preparingLink: 'Preparing connection info…',
+      connectFailedTip: 'Still failing on the same Wi‑Fi? Tap “New QR” to retry; if your router has AP isolation / a guest network, try the system browser (Chrome) on both phones, or turn one phone into a hotspot and connect the other to it.',
+      diagBtn: 'Connection diagnostics',
+      diagTitle: 'Connection diagnostics',
+      diagHint: 'On failure, copy or screenshot this for debugging (blocked candidates, mDNS, network isolation).',
+      diagCopy: 'Copy diagnostics',
+      diagCopied: 'Diagnostics copied',
       scanAnswer: 'Scan the reply code',
       regen: 'New QR code',
       regenAnswer: 'New reply code',
@@ -219,6 +233,7 @@
     closingByMe: false,
     pasteCtx: null,
     pairCode: '', // host: 6-digit numeric pairing code shown on the pair page
+    diag: null, // connection diagnostics captured for the current pairing attempt
     relay: null, // host: numeric pairing relay session (public MQTT signaling, encrypted SDP)
   };
 
@@ -438,37 +453,151 @@
     showView('home');
   }
 
+  // ------------------------------------------------------------------ diagnostics
+  function diagReset(role) {
+    state.diag = {
+      t0: performance.now(),
+      role: role || '',
+      ua: navigator.userAgent || '',
+      secure: !!window.isSecureContext,
+      online: navigator.onLine !== false,
+      events: [],
+      localRaw: [],
+      localToken: [],
+      remoteToken: [],
+      pcState: '',
+      iceState: '',
+      gatherState: '',
+      sigState: '',
+      stats: null,
+    };
+  }
+
+  function diagEvent(text) {
+    const d = state.diag;
+    if (!d) return;
+    const at = Math.round(performance.now() - d.t0);
+    if (d.events.length < 80) d.events.push(at + 'ms ' + text);
+  }
+
+  function shortAddr(host) {
+    const h = String(host || '');
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.local$/i.test(h)) return h.slice(0, 8) + '…local';
+    return h;
+  }
+
+  function diagCands(list) {
+    return (list || []).map((c) => c.typ + ' ' + shortAddr(c.host) + ':' + c.port);
+  }
+
+  function diagRawCands(sdp) {
+    return (String(sdp || '').match(/^a=candidate:.*$/gm) || []).map((line) => {
+      const m = /^a=candidate:\S+ \d+ \S+ \d+ (\S+) (\d+) typ (\S+)/.exec(line);
+      return m ? m[3] + ' ' + shortAddr(m[1]) + ':' + m[2] : line.slice(0, 96);
+    });
+  }
+
+  async function collectDiagStats(pc) {
+    try {
+      const report = await pc.getStats();
+      const locals = {};
+      const remotes = {};
+      const pairs = [];
+      report.forEach((r) => {
+        if (r.type === 'local-candidate' && r.id) locals[r.id] = (r.candidateType || '?') + ' ' + shortAddr(r.address || r.ip || '') + (r.port ? ':' + r.port : '');
+        else if (r.type === 'remote-candidate' && r.id) remotes[r.id] = (r.candidateType || '?') + ' ' + shortAddr(r.address || r.ip || '') + (r.port ? ':' + r.port : '');
+      });
+      report.forEach((r) => {
+        if (r.type !== 'candidate-pair') return;
+        pairs.push({
+          state: r.state || (r.succeeded ? 'succeeded' : ''),
+          nom: !!r.nominated,
+          req: r.requestsSent || 0,
+          res: r.responsesReceived || 0,
+          local: locals[r.localCandidateId] || '?',
+          remote: remotes[r.remoteCandidateId] || '?',
+        });
+      });
+      pairs.sort((a, b) => (b.res - a.res) || (Number(b.nom) - Number(a.nom)));
+      return pairs.slice(0, 10);
+    } catch {
+      return null;
+    }
+  }
+
+  function buildDiagText() {
+    const d = state.diag;
+    if (!d) return '';
+    const pc = state.pc;
+    const lines = [];
+    lines.push('FlashDock Direct diag');
+    lines.push('role=' + d.role + ' secure=' + d.secure + ' online=' + d.online);
+    lines.push(
+      'pc=' + (pc ? pc.connectionState : d.pcState) +
+      ' ice=' + (pc ? pc.iceConnectionState : d.iceState) +
+      ' gather=' + (pc ? pc.iceGatheringState : d.gatherState) +
+      ' sig=' + (pc ? pc.signalingState : d.sigState)
+    );
+    lines.push('ua=' + d.ua);
+    lines.push('local-raw: ' + (d.localRaw.join(' | ') || '-'));
+    lines.push('token-local: ' + (d.localToken.join(' | ') || '-'));
+    lines.push('token-remote: ' + (d.remoteToken.join(' | ') || '-'));
+    lines.push('events:');
+    for (const e of d.events.slice(-28)) lines.push('  ' + e);
+    if (d.stats && d.stats.length) {
+      lines.push('pairs:');
+      for (const p of d.stats) lines.push('  ' + (p.nom ? '*' : ' ') + (p.state || '?') + ' ' + p.local + ' -> ' + p.remote + ' req=' + p.req + ' res=' + p.res);
+    } else {
+      lines.push('pairs: (collecting…)');
+    }
+    return lines.join('\n');
+  }
+
   // ------------------------------------------------------------------ WebRTC
   function newPeer() {
-    const iceServers = navigator.onLine === false ? [] : [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] }];
+    // Prefer STUN servers that answer fast in mainland China; keep two global ones as fallback.
+    const iceServers = navigator.onLine === false ? [] : [{
+      urls: [
+        'stun:stun.miwifi.com:3478',
+        'stun:stun.chat.bilibili.com:3478',
+        'stun:stun.cloudflare.com:3478',
+        'stun:stun.l.google.com:19302',
+      ],
+    }];
     const pc = new RTCPeerConnection({ iceServers });
     pc.addEventListener('connectionstatechange', onPcState);
+    pc.addEventListener('connectionstatechange', () => {
+      if (state.diag && state.pc === pc) { state.diag.pcState = pc.connectionState; diagEvent('conn=' + pc.connectionState); }
+    });
+    pc.addEventListener('iceconnectionstatechange', () => {
+      if (state.diag && state.pc === pc) { state.diag.iceState = pc.iceConnectionState; diagEvent('ice=' + pc.iceConnectionState); }
+    });
+    pc.addEventListener('icegatheringstatechange', () => {
+      if (state.diag && state.pc === pc) { state.diag.gatherState = pc.iceGatheringState; diagEvent('gather=' + pc.iceGatheringState); }
+    });
+    pc.addEventListener('signalingstatechange', () => {
+      if (state.diag && state.pc === pc) { state.diag.sigState = pc.signalingState; diagEvent('sig=' + pc.signalingState); }
+    });
+    pc.addEventListener('icecandidateerror', (e) => {
+      if (state.diag && state.pc === pc) diagEvent('candErr ' + (e.errorCode || '') + ' ' + (e.errorText || '') + ' ' + (e.url || ''));
+    });
     return pc;
   }
 
-  function waitIce(pc, { minHostWait = 900, minCompleteWait = 450, maxWait = 2800 } = {}) {
+  function waitIce(pc, { minSrflxWait = 600, maxWait = 3600 } = {}) {
     return new Promise((resolve) => {
       const start = performance.now();
-      let lastCount = -1;
-      let stableSince = start;
       const check = () => {
         if (!state.pc || state.pc !== pc || !pc.localDescription) return resolve();
         const sdp = pc.localDescription.sdp || '';
         const now = performance.now();
         const elapsed = now - start;
-        if (pc.iceGatheringState === 'complete') return resolve();
         const hasHost = / typ host /.test(sdp);
         const hasSrflx = / typ srflx /.test(sdp);
-        const count = (sdp.match(/^a=candidate:/gm) || []).length;
-        if (count !== lastCount) {
-          lastCount = count;
-          stableSince = now;
-        }
-        // Wait until the candidate list stops growing for a moment, so phones with Wi‑Fi + cellular + IPv6
-        // put every local candidate into the token (the QR is static, nothing can trickle afterwards).
-        const stable = now - stableSince >= 450;
-        if (hasHost && hasSrflx && elapsed >= minCompleteWait) return resolve();
-        if (hasHost && elapsed >= minHostWait && stable) return resolve();
+        // Keep waiting long enough for a STUN reply (srflx) to land in the token: when a router blocks multicast
+        // DNS, the mDNS host candidates alone cannot connect, and srflx is the only other chance on the LAN.
+        if (pc.iceGatheringState === 'complete' && hasHost) return resolve();
+        if (hasHost && hasSrflx && elapsed >= minSrflxWait) return resolve();
         if (elapsed >= maxWait) return resolve();
         setTimeout(check, 60);
       };
@@ -551,6 +680,7 @@
       state.incoming = null;
     }
     state.sendQueue.length = 0;
+    state.diag = null;
     stopHostRelay();
   }
 
@@ -573,12 +703,16 @@
     closeScanner();
     closePeer();
     state.role = 'host';
-    state.pairPhase = 'show';
+    state.pairPhase = 'preparing';
     state.token = '';
     state.offerToken = '';
     state.inChat = false;
     state.lost = false;
     state.peerName = '';
+    diagReset('host');
+    diagEvent('startHost');
+    showPairView();
+    renderPair();
     try {
       const pc = newPeer();
       state.pc = pc;
@@ -588,14 +722,20 @@
       await pc.setLocalDescription(offer);
       await waitIce(pc);
       if (state.pc !== pc) return;
-      const info = FDDirect.parseSdp(pc.localDescription.sdp, 'offer');
+      const localSdp = pc.localDescription.sdp;
+      const info = FDDirect.parseSdp(localSdp, 'offer');
+      if (state.diag) {
+        state.diag.localRaw = diagRawCands(localSdp);
+        state.diag.localToken = diagCands(info.candidates);
+      }
       state.token = FDDirect.encodeToken(info);
       state.pairCode = newPairCode();
-      showPairView();
+      state.pairPhase = 'show';
       drawQr(hostPayload(state.token));
       renderPair();
       startHostRelay();
     } catch (err) {
+      diagEvent('err ' + (err && err.message ? err.message : err));
       toast(t('connectFailed'));
       if (state.view === 'pair') resetToHome();
     }
@@ -615,11 +755,18 @@
     closePeer();
     state.offerToken = offerToken;
     state.role = 'join';
-    state.pairPhase = 'show';
+    state.pairPhase = 'preparing';
     state.token = '';
     state.inChat = false;
     state.lost = false;
     state.peerName = '';
+    diagReset('join');
+    if (state.diag) {
+      state.diag.remoteToken = diagCands(info.candidates);
+    }
+    diagEvent('applyOffer');
+    showPairView();
+    renderPair();
     try {
       const pc = newPeer();
       state.pc = pc;
@@ -629,15 +776,21 @@
       await pc.setLocalDescription(answer);
       await waitIce(pc);
       if (state.pc !== pc) return;
-      const outInfo = FDDirect.parseSdp(pc.localDescription.sdp, 'answer');
+      const localSdp = pc.localDescription.sdp;
+      const outInfo = FDDirect.parseSdp(localSdp, 'answer');
+      if (state.diag) {
+        state.diag.localRaw = diagRawCands(localSdp);
+        state.diag.localToken = diagCands(outInfo.candidates);
+      }
       state.token = FDDirect.encodeToken(outInfo);
-      showPairView();
+      state.pairPhase = 'show';
       drawQr(answerPayload(state.token));
       renderPair();
       if (relayCtx && typeof relayCtx.publishAnswer === 'function') {
         try { await relayCtx.publishAnswer(state.token); } catch {}
       }
     } catch (err) {
+      diagEvent('err ' + (err && err.message ? err.message : err));
       toast(t('connectFailed'));
       if (state.view === 'pair') resetToHome();
     }
@@ -652,6 +805,10 @@
     if (!pc || pc.signalingState !== 'have-local-offer') {
       toast(t('connectFailed'));
       return;
+    }
+    if (state.diag) {
+      state.diag.remoteToken = diagCands(info.candidates);
+      diagEvent('applyAnswer');
     }
     state.pairPhase = 'connecting';
     renderPair();
@@ -672,8 +829,19 @@
       clearTimeout(state.connectTimer);
       state.connectTimer = 0;
     }
+    if (state.pairPhase === 'failed') return;
     state.pairPhase = 'failed';
+    diagEvent('markPairFailed');
+    const pc = state.pc;
+    const d = state.diag;
     if (state.view === 'pair') renderPair();
+    if (pc && d) {
+      collectDiagStats(pc).then((pairs) => {
+        if (state.diag !== d) return;
+        d.stats = pairs;
+        if (state.pairPhase === 'failed' && state.view === 'pair') renderPair();
+      }).catch(() => {});
+    }
   }
 
   function enterChat() {
@@ -747,20 +915,23 @@
   function renderPair() {
     const isHost = state.role === 'host';
     const phase = state.pairPhase;
+    const preparing = phase === 'preparing';
     $('#step1Dot').textContent = '1';
     $('#step2Dot').textContent = '2';
     $('#step1Dot').className = 'step-dot' + (isHost && phase !== 'connecting' ? ' active' : ' done');
     $('#step2Dot').className = 'step-dot' + (phase === 'connecting' ? ' active' : isHost ? '' : ' active');
     $('#pairTitle').textContent = isHost ? t('pairOfferTitle') : t('pairAnswerTitle');
-    $('#pairSub').textContent = isHost
-      ? (phase === 'connecting' ? t('step2Host') : t(canUseLinkQr() ? 'pairOfferSub' : 'pairOfferSubCode'))
-      : t('pairAnswerSub');
+    $('#pairSub').textContent = preparing || phase === 'failed'
+      ? t(preparing ? 'preparingLink' : 'connectFailedTip')
+      : (isHost
+        ? (phase === 'connecting' ? t('step2Host') : t(canUseLinkQr() ? 'pairOfferSub' : 'pairOfferSubCode'))
+        : t('pairAnswerSub'));
     const hint = $('#pairHint');
     if (hint) hint.textContent = t(isHost ? 'pasteFallbackHint' : 'pasteFallbackHintAnswer');
     const pcTip = $('#pcHostTip');
     if (pcTip) {
       pcTip.textContent = t('pcHostTip');
-      pcTip.classList.toggle('hidden', !(state.desktop && isHost && phase !== 'connecting'));
+      pcTip.classList.toggle('hidden', !(state.desktop && isHost && phase === 'show'));
     }
 
     const status = $('#pairStatus');
@@ -771,6 +942,9 @@
       spinner.classList.add('hidden');
       status.classList.add('error');
       text.textContent = t('connectFailed');
+    } else if (preparing) {
+      spinner.classList.remove('hidden');
+      text.textContent = t('preparingLink');
     } else if (phase === 'connecting') {
       spinner.classList.remove('hidden');
       text.textContent = t('connecting');
@@ -779,8 +953,18 @@
       text.textContent = t('waitingScan');
     }
 
-    $('#scanAnswerBtn').classList.toggle('hidden', !(isHost && phase !== 'connecting'));
+    const qrWrap = $('#qrWrap');
+    if (qrWrap) qrWrap.classList.toggle('hidden', preparing);
+    const actions = $('#pairActions');
+    if (actions) actions.classList.toggle('hidden', preparing);
+
+    $('#scanAnswerBtn').classList.toggle('hidden', !(isHost && phase === 'show'));
     $('#regenBtn').classList.toggle('hidden', phase !== 'failed');
+    const diagBtn = $('#diagBtn');
+    if (diagBtn) {
+      diagBtn.classList.toggle('hidden', phase !== 'failed');
+      diagBtn.textContent = t('diagBtn');
+    }
     $('#regenLabel').textContent = isHost ? t('regen') : t('regenAnswer');
     $('#scanAnswerLabel').textContent = t('scanAnswer');
     $('#copyTokenBtn').textContent = t('copyToken');
@@ -789,7 +973,7 @@
 
     const codeBox = $('#pairCodeBox');
     if (codeBox) {
-      const showCode = isHost && !!state.pairCode && phase !== 'connecting';
+      const showCode = isHost && !!state.pairCode && phase === 'show';
       codeBox.classList.toggle('hidden', !showCode);
       if (showCode) {
         $('#pairCodeDigits').textContent = formatPairCode(state.pairCode);
@@ -797,6 +981,21 @@
         $('#pairCodeHint').textContent = t(state.relay && state.relay.failed ? 'codeRelayOffline' : 'codeHint');
       }
     }
+  }
+
+  function openDiagSheet() {
+    const sheet = $('#diagSheet');
+    if (!sheet) return;
+    $('#diagTitle').textContent = t('diagTitle');
+    $('#diagHint').textContent = t('diagHint');
+    $('#diagCopyBtn').textContent = t('diagCopy');
+    $('#diagText').textContent = buildDiagText();
+    sheet.classList.remove('hidden');
+  }
+
+  function closeDiagSheet() {
+    const sheet = $('#diagSheet');
+    if (sheet) sheet.classList.add('hidden');
   }
 
   // ------------------------------------------------------------------ control protocol
@@ -1954,6 +2153,14 @@
     $('#copyPairCodeBtn').addEventListener('click', () => {
       if (state.pairCode) copyWithFallback(state.pairCode, 'codeCopied');
     });
+    $('#diagBtn').addEventListener('click', () => openDiagSheet());
+    $('#diagCloseBtn').addEventListener('click', () => closeDiagSheet());
+    $('#diagSheet').addEventListener('click', (e) => { if (e.target === $('#diagSheet')) closeDiagSheet(); });
+    $('#diagCopyBtn').addEventListener('click', () => {
+      const text = buildDiagText();
+      $('#diagText').textContent = text;
+      copyWithFallback(text, 'diagCopied');
+    });
 
     // numeric code pairing sheet
     $('#codeCloseBtn').addEventListener('click', () => closeCodeSheet());
@@ -2070,6 +2277,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (!$('#lightbox').classList.contains('hidden')) closeLightbox();
+      else if (!$('#diagSheet').classList.contains('hidden')) closeDiagSheet();
       else if (!$('#codeSheet').classList.contains('hidden')) closeCodeSheet();
       else if (!$('#pasteSheet').classList.contains('hidden')) closePaste();
       else if (scan.active) closeScanner();
