@@ -2,7 +2,7 @@
    Bump VERSION on every Pages release so old caches are dropped in activate. */
 'use strict';
 
-const VERSION = 'v1.5.0';
+const VERSION = 'v1.5.1';
 const CACHE = 'flashdock-shell-' + VERSION;
 const CORE = [
   './',

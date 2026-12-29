@@ -70,9 +70,11 @@
       </button>
     </div>
     <div class="home-alt">
-      <button class="btn text sm" id="homeCodeBtn" type="button" data-i18n="homeCode">输入发起人的 6 位验证码</button>
-      <span class="home-alt-sep" aria-hidden="true">·</span>
-      <button class="btn text sm" id="homePasteBtn" type="button" data-i18n="homePaste">已有连接码？粘贴连接码</button>
+      <button class="btn subtle sm home-code-btn" id="homeCodeBtn" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M7.5 10h3M7.5 14h5M15 10h1.5M15 14h1.5"/></svg>
+        <span data-i18n="homeCode">输入发起人的 6 位验证码</span>
+      </button>
+      <p class="home-alt-note" data-i18n="homeCodeNote">验证码就是发起方二维码上方那 6 位数字</p>
     </div>
     <ul class="tips">
       <li>
@@ -121,11 +123,14 @@
         <button class="btn subtle full hidden" id="enterAnswerCodeBtn" type="button">对方给了 6 位应答码？输入应答码</button>
         <button class="btn primary hidden" id="regenBtn" type="button"><span id="regenLabel">重新生成</span></button>
         <button class="btn subtle full hidden" id="diagBtn" type="button">查看连接诊断</button>
-        <div class="pair-links">
-          <button class="btn text sm" id="copyTokenBtn" type="button" data-i18n="copyToken">复制连接码</button>
-          <button class="btn text sm" id="pasteTokenBtn" type="button" data-i18n="pasteToken">粘贴连接码</button>
-        </div>
-        <p class="pair-hint" id="pairHint" data-i18n="pasteFallbackHint">没摄像头也能连：点「复制连接码」把链接发给对方，再点「粘贴连接码」粘上对方返回的应答码。</p>
+        <details class="pair-more" id="pairMore">
+          <summary id="pairMoreSummary">备用连接码（离线时用）</summary>
+          <div class="pair-links">
+            <button class="btn text sm" id="copyTokenBtn" type="button" data-i18n="copyToken">复制连接码</button>
+            <button class="btn text sm" id="pasteTokenBtn" type="button" data-i18n="pasteToken">粘贴连接码</button>
+          </div>
+          <p class="pair-hint" id="pairHint" data-i18n="pasteFallbackHint">没摄像头也能连：点「复制连接码」把链接发给对方，再点「粘贴连接码」粘上对方返回的应答码。</p>
+        </details>
         <p class="pair-hint hidden" id="pcHostTip"></p>
       </div>
       <button class="btn text sm back-btn" id="pairBackBtn" type="button" data-i18n="back">返回</button>

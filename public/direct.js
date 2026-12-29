@@ -21,7 +21,9 @@
       tip2: '端到端加密直传（WebRTC），服务器只托管这个网页，看不到内容',
       tip3: '首次打开需要联网加载页面；连上后设备之间点对点直传，关掉网页即断开',
       homeCode: '输入发起人的 6 位验证码',
-      homePaste: '已有连接码？粘贴连接码',
+      homeCodeNote: '验证码就是发起方二维码上方那 6 位数字；连接信息会自动交换，不用再复制长连接码。',
+      pairMoreHost: '备用连接码（离线时用）',
+      pairMoreJoin: '备用连接码（离线时用）',
       pasteFallbackHint: '没摄像头也能连：点「复制连接码」把链接发给对方，再点「粘贴连接码」粘上对方返回的应答码。',
       pasteFallbackHintAnswer: '没摄像头也能连：点「复制连接码」把应答码链接发给对方，对方打开链接或粘贴即可。',
       pairOfferTitle: '让对方扫这个二维码',
@@ -160,7 +162,9 @@
       tip2: 'End-to-end encrypted (WebRTC). The server only hosts this page and never sees your data',
       tip3: 'Internet is needed once to load the page; after pairing devices talk peer-to-peer. Close the page to disconnect',
       homeCode: 'Enter the starter’s 6-digit code',
-      homePaste: 'Have a pairing code? Paste it',
+      homeCodeNote: 'The code is the 6 digits above the starter’s QR code — connection info is exchanged automatically, no long pairing code needed.',
+      pairMoreHost: 'Backup pairing code (offline)',
+      pairMoreJoin: 'Backup pairing code (offline)',
       pasteFallbackHint: 'No camera? Tap “Copy code” to send the link over, then paste the reply code back with “Paste code”.',
       pasteFallbackHintAnswer: 'No camera? Tap “Copy code” to send the reply link over — the other device can open it or paste it.',
       pairOfferTitle: 'Let the other device scan this',
@@ -1029,6 +1033,8 @@
         : t('pairAnswerSub'));
     const hint = $('#pairHint');
     if (hint) hint.textContent = t(isHost ? 'pasteFallbackHint' : 'pasteFallbackHintAnswer');
+    const moreSummary = $('#pairMoreSummary');
+    if (moreSummary) moreSummary.textContent = t(isHost ? 'pairMoreHost' : 'pairMoreJoin');
     const pcTip = $('#pcHostTip');
     if (pcTip) {
       pcTip.textContent = t('pcHostTip');
@@ -2570,14 +2576,6 @@
       try { localStorage.setItem('fd_lang', state.lang); } catch {}
       applyLang();
       if (state.view === 'home') return;
-    });
-    $('#homePasteBtn').addEventListener('click', () => {
-      openPaste(null, (tok, info, code) => {
-        if (info && info.type === 'offer') {
-          if (code) { openCodeSheet(); startCodeJoin(code, tok); }
-          else applyOfferToken(tok);
-        } else toast(t('answerNeedsHost'));
-      });
     });
     $('#startHostBtn').addEventListener('click', () => startHost());
     $('#startJoinBtn').addEventListener('click', () => {

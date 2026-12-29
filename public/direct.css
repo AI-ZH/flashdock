@@ -217,9 +217,16 @@ body {
 .role-arrow { color: var(--text-3); flex: none; }
 
 .home-paste { display: flex; margin: 10px auto 0; color: var(--accent-ink); }
-.home-alt { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 4px; margin: 8px auto 0; }
-.home-alt .btn { color: var(--accent-ink); }
-.home-alt-sep { color: var(--text-3); font-size: 12px; }
+.home-alt { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px auto 0; }
+.home-code-btn { color: var(--accent-ink); gap: 6px; }
+.home-alt-note { margin: 0; color: var(--text-3); font-size: 12px; text-align: center; max-width: 330px; line-height: 1.55; }
+.pair-more { margin-top: 2px; border-top: 1px dashed var(--border); padding-top: 10px; text-align: center; }
+.pair-more summary { cursor: pointer; list-style: none; color: var(--text-3); font-size: 12.5px; font-weight: 600; padding: 4px 0; user-select: none; }
+.pair-more summary::-webkit-details-marker { display: none; }
+.pair-more summary::after { content: ' ▾'; font-size: 11px; }
+.pair-more[open] summary::after { content: ' ▴'; }
+.pair-more[open] { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.pair-more[open] .pair-links { margin-top: 2px; }
 
 /* numeric code pairing box on the host page */
 .pair-code {
