@@ -6,11 +6,13 @@
 <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0f1e" media="(prefers-color-scheme: dark)">
 <meta name="description" content="闪渡 FlashDock 直传 — 手机、电脑打开网页，一台发起，另一台扫码或输入 6 位验证码即可点对点加密互传文件与文字。">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="闪渡">
 <meta name="format-detection" content="telephone=no">
 <title>闪渡直传 · 扫码直连，设备直传</title>
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="direct.css">
@@ -26,6 +28,10 @@
     <span class="brand-text"><b data-i18n="brandName">闪渡</b><i data-i18n="brandEn">直传</i></span>
   </a>
   <div class="d-top-actions">
+    <button class="btn subtle sm install-btn hidden" id="installBtn" type="button">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
+      <span id="installBtnLabel">安装应用</span>
+    </button>
     <button class="icon-btn" id="langBtn" type="button" aria-label="Language">EN</button>
   </div>
 </header>
@@ -277,6 +283,20 @@
     <p class="sheet-hint" id="diagHint"></p>
     <pre id="diagText" class="diag-pre"></pre>
     <button class="btn primary full" id="diagCopyBtn" type="button">复制诊断信息</button>
+  </div>
+</div>
+
+<!-- ============ Install as app sheet ============ -->
+<div class="sheet hidden" id="installSheet" role="dialog" aria-modal="true">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3 id="installTitle">安装闪渡到设备</h3>
+      <button class="btn text sm" id="installCloseBtn" type="button" data-i18n="close">关闭</button>
+    </div>
+    <p class="sheet-hint" id="installHint"></p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <p class="install-note" id="installNote"></p>
+    <button class="btn primary full" id="installGotBtn" type="button">知道了</button>
   </div>
 </div>
 

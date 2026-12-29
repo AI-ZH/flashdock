@@ -1,6 +1,6 @@
 {
   "name": "flashdock",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "闪渡 FlashDock — 扫码即连的互传工具：电脑与手机局域网互传，也可打开纯网页版在手机、电脑之间点对点直传文件与文字；零依赖、不过云。",
   "license": "MIT",
   "author": "AI-ZH",

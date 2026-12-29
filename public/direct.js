@@ -125,6 +125,27 @@
       toastGotFile: '收到文件：{name}', toastGotText: '收到一条文字', toastSendFail: '发送失败，请检查连接',
       lockedHint: '连接已断开，请返回首页重新连接',
       devicePhone: '手机',
+      installBtn: '安装应用',
+      installTitle: '安装闪渡到设备',
+      installHintIos: '用 Safari 打开本页，两步添加到主屏幕，之后像 App 一样一键打开：',
+      installHintAndroid: '在浏览器里两步安装，之后从桌面图标直接打开：',
+      installHintDesktop: '在 Chrome / Edge 里两步安装，之后像桌面应用一样从开始菜单或程序坞打开：',
+      installHintWechat: '微信里不能直接安装，请先改用系统浏览器：',
+      installIos1: '点 Safari 底部工具栏的「分享」按钮（方框带向上箭头）',
+      installIos2: '向下滑，选择「添加到主屏幕」',
+      installIos3: '点右上角「添加」，桌面会出现「闪渡」图标',
+      installAndroid1: '点浏览器右上角「⋮」菜单',
+      installAndroid2: '选「安装应用」或「添加到主屏幕」',
+      installAndroid3: '点「安装」确认，桌面会出现「闪渡」图标',
+      installDesktop1: '点地址栏右侧的「安装」图标（显示器加向下箭头）',
+      installDesktop2: '或在浏览器右上角菜单里选「安装闪渡」/「将此站点作为应用安装」',
+      installDesktop3: '确认后闪渡会以独立窗口打开，可从开始菜单 / 程序坞 / 桌面启动',
+      installWechat1: '点右上角「…」→「在浏览器打开」',
+      installWechat2: '在系统浏览器里再点顶部的「安装应用」',
+      installWechat3: '按提示添加到主屏幕，之后从桌面图标直接打开',
+      installNote: '安装后像 App 一样从桌面一键打开，不占空间；首次打开仍需联网加载页面，文件与文字始终点对点直传。',
+      installGot: '知道了',
+      installAccepted: '已安装闪渡，可从桌面图标直接打开',
     },
     en: {
       docTitle: 'FlashDock Direct — scan, connect, transfer peer-to-peer',
@@ -243,6 +264,27 @@
       toastGotFile: 'Received file: {name}', toastGotText: 'Received text', toastSendFail: 'Send failed — check the connection',
       lockedHint: 'Disconnected — go back and pair again',
       devicePhone: 'Phone',
+      installBtn: 'Install',
+      installTitle: 'Install FlashDock',
+      installHintIos: 'Open this page in Safari and add it to the Home Screen in two steps:',
+      installHintAndroid: 'Install from the browser in two steps, then launch it from your home screen:',
+      installHintDesktop: 'Install from Chrome / Edge in two steps, then launch it like a desktop app:',
+      installHintWechat: 'Install isn’t available inside WeChat — open in your system browser first:',
+      installIos1: 'Tap the Share button in Safari’s bottom toolbar (square with an up arrow)',
+      installIos2: 'Scroll down and choose “Add to Home Screen”',
+      installIos3: 'Tap “Add” — a “闪渡” icon appears on your Home Screen',
+      installAndroid1: 'Tap the “⋮” menu in the browser’s top-right corner',
+      installAndroid2: 'Choose “Install app” or “Add to Home screen”',
+      installAndroid3: 'Tap “Install” — a “闪渡” icon appears on your home screen',
+      installDesktop1: 'Click the Install icon at the right of the address bar (screen with a down arrow)',
+      installDesktop2: 'Or open the browser menu and choose “Install FlashDock…”',
+      installDesktop3: 'Confirm — FlashDock opens in its own window and can be pinned to the taskbar / dock',
+      installWechat1: 'Tap “…” (top-right) → “Open in browser”',
+      installWechat2: 'In the system browser, tap “Install” at the top of the page',
+      installWechat3: 'Follow the prompt to add it to your home screen',
+      installNote: 'Once installed it launches from your home screen or desktop like an app and takes almost no space. The first load still needs the internet; files and text always stay peer-to-peer.',
+      installGot: 'Got it',
+      installAccepted: 'FlashDock installed — launch it from your home screen or desktop',
     },
   };
 
@@ -2030,6 +2072,111 @@
     }
   }
 
+  // ------------------------------------------------------------------ PWA install
+  const pwa = { deferred: null, installed: false };
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches)) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: window-controls-overlay)').matches) return true;
+      if (navigator.standalone === true) return true;
+    } catch {}
+    return false;
+  }
+
+  function installPlatform() {
+    const ua = navigator.userAgent || '';
+    const iOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+    const wechat = /MicroMessenger/i.test(ua);
+    const android = /Android/i.test(ua);
+    return { iOS, wechat, android, desktop: !iOS && !android && !wechat };
+  }
+
+  function renderInstallBtn() {
+    const btn = $('#installBtn');
+    if (!btn) return;
+    const done = pwa.installed || isStandalone();
+    btn.classList.toggle('hidden', done);
+    const label = $('#installBtnLabel');
+    if (label) label.textContent = t('installBtn');
+    btn.setAttribute('aria-label', t('installTitle'));
+  }
+
+  function openInstallGuide() {
+    const plat = installPlatform();
+    let steps = ['installDesktop1', 'installDesktop2', 'installDesktop3'];
+    let hint = 'installHintDesktop';
+    if (plat.wechat) { steps = ['installWechat1', 'installWechat2', 'installWechat3']; hint = 'installHintWechat'; }
+    else if (plat.iOS) { steps = ['installIos1', 'installIos2', 'installIos3']; hint = 'installHintIos'; }
+    else if (plat.android) { steps = ['installAndroid1', 'installAndroid2', 'installAndroid3']; hint = 'installHintAndroid'; }
+    $('#installTitle').textContent = t('installTitle');
+    $('#installHint').textContent = t(hint);
+    const ol = $('#installSteps');
+    ol.textContent = '';
+    for (const k of steps) {
+      const li = document.createElement('li');
+      li.textContent = t(k);
+      ol.appendChild(li);
+    }
+    $('#installNote').textContent = t('installNote');
+    $('#installGotBtn').textContent = t('installGot');
+    $('#installSheet').classList.remove('hidden');
+  }
+
+  function closeInstallSheet() {
+    const sheet = $('#installSheet');
+    if (sheet) sheet.classList.add('hidden');
+  }
+
+  async function onInstallClick() {
+    if (pwa.deferred) {
+      const ev = pwa.deferred;
+      pwa.deferred = null;
+      try {
+        ev.prompt();
+        const res = await ev.userChoice;
+        if (res && res.outcome === 'accepted') {
+          pwa.installed = true;
+          renderInstallBtn();
+          toast(t('installAccepted'));
+          return;
+        }
+      } catch {}
+      renderInstallBtn();
+      return;
+    }
+    openInstallGuide();
+  }
+
+  function initPwa() {
+    renderInstallBtn();
+    window.addEventListener('beforeinstallprompt', (e) => {
+      try { e.preventDefault(); } catch {}
+      pwa.deferred = e;
+      renderInstallBtn();
+    });
+    window.addEventListener('appinstalled', () => {
+      pwa.deferred = null;
+      pwa.installed = true;
+      renderInstallBtn();
+      toast(t('installAccepted'));
+    });
+    try {
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(display-mode: standalone)');
+        if (mq.addEventListener) mq.addEventListener('change', renderInstallBtn);
+      }
+    } catch {}
+    // Service worker: makes the installed app launchable offline (shell cached) and satisfies installability.
+    try {
+      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+        const reg = () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); };
+        if (document.readyState === 'complete') reg();
+        else window.addEventListener('load', reg);
+      }
+    } catch {}
+  }
+
   // ------------------------------------------------------------------ scanner
   const scan = { active: false, stream: null, timer: 0, cb: null, expected: null, titleKey: 'scanTitle', canvas: null, ctx: null, detecting: false, detector: undefined, paused: false, lastCode: '' };
 
@@ -2412,6 +2559,8 @@
     if (scan.active) $('#scannerTitle').textContent = t(scan.titleKey);
     if (!$('#codeSheet').classList.contains('hidden')) renderCodeSheet();
     if (!$('#answerSheet').classList.contains('hidden')) renderAnswerSheet();
+    renderInstallBtn();
+    if (!$('#installSheet').classList.contains('hidden')) openInstallGuide();
   }
 
   // ------------------------------------------------------------------ events / init
@@ -2495,6 +2644,12 @@
     $('#pairBackBtn').addEventListener('click', () => goHome());
     $('#disconnectBtn').addEventListener('click', () => { closePeer(); goHome(); });
     $('#lostHomeBtn').addEventListener('click', () => goHome());
+
+    // install as app
+    $('#installBtn').addEventListener('click', onInstallClick);
+    $('#installCloseBtn').addEventListener('click', () => closeInstallSheet());
+    $('#installGotBtn').addEventListener('click', () => closeInstallSheet());
+    $('#installSheet').addEventListener('click', (e) => { if (e.target === $('#installSheet')) closeInstallSheet(); });
 
     // scanner controls
     $('#scannerClose').addEventListener('click', () => closeScanner());
@@ -2587,6 +2742,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (!$('#lightbox').classList.contains('hidden')) closeLightbox();
+      else if (!$('#installSheet').classList.contains('hidden')) closeInstallSheet();
       else if (!$('#diagSheet').classList.contains('hidden')) closeDiagSheet();
       else if (!$('#codeSheet').classList.contains('hidden')) closeCodeSheet();
       else if (typeof closeAnswerSheet === 'function' && !$('#answerSheet').classList.contains('hidden')) closeAnswerSheet();
@@ -2632,6 +2788,7 @@
     }
     bind();
     applyLang();
+    initPwa();
     renderFeed();
     showView('home');
     try { window.history.replaceState({ fd: 'home' }, ''); } catch {}

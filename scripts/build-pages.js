@@ -21,8 +21,12 @@ function copy(from, to) {
 }
 
 copy(path.join(root, 'pages-src', 'home.html'), path.join(out, 'index.html'));
-for (const f of ['direct.html', 'direct.css', 'direct.js', 'jsQR.js', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png']) {
+for (const f of ['direct.html', 'direct.css', 'direct.js', 'jsQR.js', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png']) {
   copy(path.join(pub, f), path.join(out, f));
+}
+// PWA: manifest + service worker for the GitHub Pages site
+for (const f of ['manifest.webmanifest', 'sw.js']) {
+  copy(path.join(root, 'pages-src', f), path.join(out, f));
 }
 copy(path.join(src, 'qr.js'), path.join(out, 'qr.js'));
 copy(path.join(src, 'direct-codec.js'), path.join(out, 'direct-codec.js'));

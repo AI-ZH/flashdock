@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="闪渡">
 <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0f1e" media="(prefers-color-scheme: dark)">
 <meta name="description" content="闪渡 FlashDock — 扫码即传，不过云。手机对手机、电脑对手机都能打开网页：一台发起，另一台扫码或输入 6 位验证码就能点对点加密互传文件与文字。">
 <title>闪渡 FlashDock — 扫码即传，不过云</title>
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
@@ -52,6 +57,18 @@
   .card .en { display: block; margin-top: 6px; color: var(--text-3); font-size: 12px; }
   .note { margin-top: 26px; text-align: center; color: var(--text-3); font-size: 12.5px; }
   .note a { color: var(--text-2); }
+  .btn { cursor: pointer; font-family: inherit; }
+  .btn[hidden] { display: none; }
+  .install-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(8,12,24,.45); backdrop-filter: blur(4px); padding: 12px; }
+  .install-overlay[hidden] { display: none; }
+  .install-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+  .install-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .install-head h3 { margin: 0; font-size: 16px; font-weight: 750; }
+  .install-close { border: none; background: transparent; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; padding: 6px 8px; }
+  .install-hint { margin: 0 0 10px; color: var(--text-2); font-size: 12.5px; }
+  .install-steps { margin: 0 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  .install-steps li::marker { color: var(--accent); font-weight: 700; }
+  .install-note { margin: 0 0 12px; color: var(--text-3); font-size: 12px; }
 </style>
 </head>
 <body>
@@ -69,6 +86,7 @@
     <div class="cta">
       <a class="btn primary" href="direct.html">打开直传网页版 →</a>
       <a class="btn subtle" href="https://github.com/AI-ZH/flashdock/releases/latest" rel="noopener">下载电脑版（电脑 ⇄ 手机）</a>
+      <button class="btn subtle" id="installBtn" type="button" hidden>安装到设备</button>
     </div>
     <p class="en-line">Phone-to-phone or computer-to-phone — open this page on both devices, scan each other’s QR code or exchange a pairing code, and transfer files &amp; text peer-to-peer.</p>
   </section>
@@ -82,9 +100,9 @@
     </div>
     <div class="card">
       <span class="n">2</span>
-      <h2>回扫一次，即刻直连</h2>
-      <p>加入的设备会出现应答码（同样是一张可扫的链接），第一台用页面扫码、系统相机或拍照识别扫它一次（没有摄像头就互贴连接码），两台设备就点对点连上了。
-        <span class="en">The joining device shows a reply code — scan it once on the first device (or exchange codes) to connect directly.</span></p>
+      <h2>自动直连，无需互扫</h2>
+      <p>加入方扫到发起码或输入 6 位验证码后，应答会自动回传并直接连上，不需要发起方再扫第二张码；只有自动回传失败时才会出现应答码供互扫兜底。
+        <span class="en">The joining device replies automatically, so the starter doesn’t need to scan a second code — the reply code only appears as a fallback.</span></p>
     </div>
     <div class="card">
       <span class="n">3</span>
@@ -97,5 +115,77 @@
   <p class="note">数据通过 WebRTC 端到端加密直连，不经过我们的服务器；本网站只负责托管这一个页面。6 位验证码 / 扫发起码直连仅通过公共 MQTT 信令（broker.emqx.io）转发加密握手，文件与文字仍点对点直传。<br>
     FlashDock is MIT licensed · <a href="https://github.com/AI-ZH/flashdock" rel="noopener">GitHub 源码</a> · <a href="THIRD-PARTY.txt" rel="noopener">第三方许可</a></p>
 </main>
+
+<div class="install-overlay" id="installOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="install-card">
+    <div class="install-head">
+      <h3 id="installTitle">安装闪渡到设备</h3>
+      <button class="install-close" id="installClose" type="button">关闭</button>
+    </div>
+    <p class="install-hint" id="installHint"></p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <p class="install-note">安装后像 App 一样从桌面一键打开；首次打开仍需联网加载页面，文件与文字始终点对点直传。</p>
+    <button class="btn primary" id="installGot" type="button" style="width:100%">知道了</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  let deferred = null;
+  const standalone = () => {
+    try {
+      return (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches)) || navigator.standalone === true;
+    } catch { return false; }
+  };
+  const render = () => { $('#installBtn').hidden = standalone(); };
+  render();
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; render(); });
+  window.addEventListener('appinstalled', () => { deferred = null; render(); });
+  const steps = (plat) => {
+    if (plat === 'wechat') return ['点右上角「…」→「在浏览器打开」', '在系统浏览器里再点「安装到设备」', '按提示添加到主屏幕，之后从桌面图标直接打开'];
+    if (plat === 'ios') return ['点 Safari 底部工具栏的「分享」按钮（方框带向上箭头）', '向下滑，选择「添加到主屏幕」', '点右上角「添加」，桌面会出现「闪渡」图标'];
+    if (plat === 'android') return ['点浏览器右上角「⋮」菜单', '选「安装应用」或「添加到主屏幕」', '点「安装」确认，桌面会出现「闪渡」图标'];
+    return ['点地址栏右侧的「安装」图标（显示器加向下箭头）', '或在浏览器右上角菜单里选「安装闪渡…」/「将此站点作为应用安装」', '确认后闪渡会以独立窗口打开，可从开始菜单 / 程序坞 / 桌面启动'];
+  };
+  const openGuide = () => {
+    const ua = navigator.userAgent || '';
+    const iOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+    const plat = /MicroMessenger/i.test(ua) ? 'wechat' : iOS ? 'ios' : /Android/i.test(ua) ? 'android' : 'desktop';
+    const hints = {
+      wechat: '微信里不能直接安装，请先改用系统浏览器：',
+      ios: '用 Safari 打开本页，两步添加到主屏幕：',
+      android: '在浏览器里两步安装，之后从桌面图标直接打开：',
+      desktop: '在 Chrome / Edge 里两步安装，之后像桌面应用一样打开：',
+    };
+    $('#installHint').textContent = hints[plat];
+    const ol = $('#installSteps'); ol.textContent = '';
+    for (const text of steps(plat)) { const li = document.createElement('li'); li.textContent = text; ol.appendChild(li); }
+    $('#installOverlay').hidden = false;
+  };
+  $('#installBtn').addEventListener('click', async () => {
+    if (deferred) {
+      const ev = deferred; deferred = null;
+      try {
+        ev.prompt();
+        const res = await ev.userChoice;
+        if (res && res.outcome === 'accepted') { render(); return; }
+      } catch {}
+      render();
+      return;
+    }
+    openGuide();
+  });
+  $('#installClose').addEventListener('click', () => { $('#installOverlay').hidden = true; });
+  $('#installGot').addEventListener('click', () => { $('#installOverlay').hidden = true; });
+  $('#installOverlay').addEventListener('click', (e) => { if (e.target === $('#installOverlay')) $('#installOverlay').hidden = true; });
+  try {
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      const reg = () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); };
+      if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg);
+    }
+  } catch {}
+})();
+</script>
 </body>
 </html>
