@@ -9,25 +9,26 @@
   // ------------------------------------------------------------------ i18n
   const I18N = {
     zh: {
-      docTitle: '闪渡直传 · 互扫二维码，设备直连互传',
+      docTitle: '闪渡直传 · 扫码直连，设备直传',
       brandName: '闪渡', brandEn: '直传',
       badge: '点对点直传 · 端到端加密',
-      homeTitle: '两台手机，互扫就能传',
+      homeTitle: '两台手机，扫码直连就能传',
       homeTitlePc: '扫一扫，直连互传',
-      homeSub: '连接同一 Wi‑Fi 或一台开热点即可。手机、电脑都能打开本页，互扫二维码或互贴连接码即可直连；文件与文字端到端加密，不经过任何服务器中转。',
+      homeSub: '连接同一 Wi‑Fi 或一台开热点即可。一台点「我来发起」，另一台扫码或输入 6 位验证码就自动直连；文件与文字端到端加密，不经过任何服务器中转。',
       hostTitle: '我来发起', hostSub: '生成二维码，让对方扫我（手机、电脑均可）',
-      joinTitle: '扫码加入', joinSub: '扫描对方设备上的二维码或应答码',
+      joinTitle: '扫码 / 输码加入', joinSub: '扫发起方的二维码，或输入 6 位验证码直连',
       tip1: '两台设备连同一个 Wi‑Fi，或一台开热点给另一台连',
       tip2: '端到端加密直传（WebRTC），服务器只托管这个网页，看不到内容',
       tip3: '首次打开需要联网加载页面；连上后设备之间点对点直传，关掉网页即断开',
+      homeCode: '输入发起人的 6 位验证码',
       homePaste: '已有连接码？粘贴连接码',
       pasteFallbackHint: '没摄像头也能连：点「复制连接码」把链接发给对方，再点「粘贴连接码」粘上对方返回的应答码。',
       pasteFallbackHintAnswer: '没摄像头也能连：点「复制连接码」把应答码链接发给对方，对方打开链接或粘贴即可。',
       pairOfferTitle: '让对方扫这个二维码',
-      pairOfferSub: '用另一台设备扫它：本页「扫码加入」或系统相机都行，扫码打开链接会自动加入',
+      pairOfferSub: '用另一台设备扫它（「扫码 / 输码加入」或系统相机都行），扫完自动直连；也可以让对方输入下方 6 位验证码',
       pairOfferSubCode: '用另一台设备在本页点「扫码加入」扫它；连不上时互贴连接码',
       pairAnswerTitle: '让对方扫这个应答码',
-      pairAnswerSub: '回到发起方设备，用「扫描对方的应答码」或系统相机扫它；也可以点「复制连接码」发给对方打开或粘贴',
+      pairAnswerSub: '回到发起方设备扫它，或让发起方点「输入应答码」输入上方 6 位数字；也可复制连接码发给对方粘贴',
       pcHostTip: '电脑没有摄像头：可让手机点「我来发起」，把链接发到电脑打开，再用手机扫电脑上的应答码。',
       step2Host: '然后扫对方的应答码',
       waitingScan: '等待对方扫码…',
@@ -66,34 +67,49 @@
       scanFailImg: '没识别到二维码，换一张更清晰的图片试试',
       needOffer: '这是应答码 —— 请扫对方「我来发起」的那张二维码',
       needAnswer: '这是发起码 —— 请扫对方的第二张二维码（应答码）',
-      homeCode: '有 6 位验证码？输入验证码配对',
+      
       codeLabel: '验证码配对',
-      codeHint: '让对方打开本页，点「有 6 位验证码？输入验证码配对」输入这 6 位数字即可连上。',
+      answerCodeLabel: '应答码配对',
+      codeHint: '让对方打开本页，点「输入发起人的 6 位验证码」，输入这 6 位数字即可自动直连。',
+      answerCodeHint: '这是备用方式：让对方在发起页点「对方给了 6 位应答码？输入应答码」，输入这 6 位数字即可连上。',
+      answerRelayOffline: '当前网络连不上数字配对服务：请让对方扫下方应答码，或互贴连接码。',
       codeHintBusy: '正在准备验证码配对…',
       codeRelayOffline: '当前网络连不上验证码配对服务：请让对方扫码，或互贴连接码。',
       codeCopied: '验证码已复制',
-      codeSheetTitle: '输入验证码配对',
-      codeSheetHint: '在对方设备「让对方扫这个二维码」页面找到 6 位验证码，输入后会自动连上。验证码配对仅通过公共信令交换加密握手，文件与文字仍点对点直传。',
+      codeSheetTitle: '输入发起人的验证码',
+      codeSheetHint: '在发起方设备「让对方扫这个二维码」页面找到 6 位验证码，输入后会自动直连。仅通过公共信令交换加密握手，文件与文字仍点对点直传。',
       codeConnect: '连接',
       codeCancel: '取消',
       codePh: '6 位数字',
       codeInvalid: '请输入 6 位数字验证码',
       codeSearching: '正在查找验证码 {code} 的发起方…',
+      codeDirectSearching: '正在连接发起方，自动完成配对…',
+      directFallback: '自动回传没成功，已切换为应答码互扫：请让对方扫你屏幕上的应答码',
+      directRelayFail: '当前网络连不上自动配对服务，已切换为应答码互扫：请让对方扫你屏幕上的应答码',
       codeFound: '已找到对方，正在建立直连…',
       codeNotFound: '没找到验证码 {code} 的发起方。请确认对方仍停留在「让对方扫这个二维码」页面、两台设备都已联网，或改用扫码连接。',
       codeRelayFail: '连不上验证码配对服务（需要联网）。请改用扫码或粘贴连接码。',
-      codeTimeout: '找到对方了，但直连没有建立：请确认两台设备在同一个 Wi‑Fi，或改用扫码连接。',
+      codeTimeout: '已找到对方，但直连没有建立：请确认两台设备在同一个 Wi‑Fi，或改用扫码连接。',
+      enterAnswerCodeBtn: '对方给了 6 位应答码？输入应答码',
+      answerSheetTitle: '输入应答码',
+      answerSheetHint: '在对方设备「让对方扫这个应答码」页面找到 6 位应答码，输入后会自动完成连接。仅通过公共信令交换加密握手，文件与文字仍点对点直传。',
+      answerPh: '6 位数字',
+      answerConnect: '连接',
+      answerHintBusy: '正在准备应答码配对…',
+      answerSearching: '正在向应答码 {code} 的应答方获取连接信息…',
+      answerFound: '已收到应答信息，正在建立直连…',
+      answerNotFound: '没找到应答码 {code} 的应答方。请确认对方仍停留在「让对方扫这个应答码」页面、两台设备都已联网，或改用扫码连接。',
       guideOwnOfferTitle: '这是你当前页面上的发起码',
-      guideOwnOfferBody: '这是给另一台设备扫的发起码，不能用来连你自己。请让对方扫它（或打开链接）→ 对方会出现应答码 → 再回来扫对方屏幕上的应答码。',
+      guideOwnOfferBody: '这是给另一台设备扫的发起码，不能用来连你自己。让对方扫它（或打开链接）就会自动直连；只有自动连接没成功时，对方才会出现应答码，再回来扫它。',
       guideOtherOfferTitle: '这是发起码，不是应答码',
       guideOtherOfferBody: '两台设备都点了「我来发起」。只能有一台发起：可以让这台设备改为加入对方；也可以让对方改用你屏幕上的发起码加入。',
       guideOfferNotAnswerTitle: '这是发起码，不是应答码',
-      guideOfferNotAnswerBody: '请让对方先扫这个发起码；对方出现应答码后，再回来扫对方屏幕上的应答码。',
+      guideOfferNotAnswerBody: '请让对方先扫这个发起码，通常会直接连上；如果没连上、对方出现应答码，再回来扫对方屏幕上的应答码。',
       guideAnswerNotOfferTitle: '这是应答码，不是发起码',
-      guideAnswerNotOfferBody: '请用发起方的设备扫这个应答码；如果你现在想加入，请扫对方屏幕上带「让对方扫这个二维码」的那张发起码。',
+      guideAnswerNotOfferBody: '请用发起方的设备扫这个应答码（或输入应答码）；如果你现在想加入，请直接扫对方屏幕上「让对方扫这个二维码」的那张发起码，会自动直连。',
       guideSwitchJoin: '让这台设备加入对方',
       guideRescan: '继续扫码',
-      switchedToJoin: '已改为加入方：请让对方扫你屏幕上的应答码，或点「复制连接码」发给对方',
+      switchedToJoin: '已改为加入方，正在连接对方…',
       pasteTitle: '粘贴连接码', pasteHint: '把对方发来的链接或连接码粘贴到这里（以 FD1. 开头，或包含 #j= 的链接）。',
       pastePh: 'FD1.…', pasteInvalid: '连接码无效，请确认复制完整', confirm: '确定', close: '关闭',
       copySheetTitle: '长按全选并复制',
@@ -111,25 +127,26 @@
       devicePhone: '手机',
     },
     en: {
-      docTitle: 'FlashDock Direct — peer-to-peer file & text transfer for phones and computers',
+      docTitle: 'FlashDock Direct — scan, connect, transfer peer-to-peer',
       brandName: 'FlashDock', brandEn: 'Direct',
       badge: 'Peer-to-peer · End-to-end encrypted',
-      homeTitle: 'Two phones. Scan. Transfer.',
+      homeTitle: 'Two phones. Scan. Connect. Transfer.',
       homeTitlePc: 'Scan. Connect. Transfer.',
-      homeSub: 'Same Wi‑Fi or one phone as a hotspot. Phones and computers can both open this page — scan QR codes or exchange pairing codes to connect directly, end-to-end encrypted, never through a server.',
+      homeSub: 'Same Wi‑Fi or one phone as a hotspot. One device taps “Start here”, the other scans the QR or types the 6-digit code and connects directly — end-to-end encrypted, never through a server.',
       hostTitle: 'Start here', hostSub: 'Show a QR code for the other device to scan (phone or computer)',
-      joinTitle: 'Scan to join', joinSub: 'Scan the other device’s QR or reply code',
+      joinTitle: 'Scan or enter code', joinSub: 'Scan the starter’s QR or enter the 6-digit code',
       tip1: 'Both devices on the same Wi‑Fi, or one sharing a hotspot',
       tip2: 'End-to-end encrypted (WebRTC). The server only hosts this page and never sees your data',
       tip3: 'Internet is needed once to load the page; after pairing devices talk peer-to-peer. Close the page to disconnect',
+      homeCode: 'Enter the starter’s 6-digit code',
       homePaste: 'Have a pairing code? Paste it',
       pasteFallbackHint: 'No camera? Tap “Copy code” to send the link over, then paste the reply code back with “Paste code”.',
       pasteFallbackHintAnswer: 'No camera? Tap “Copy code” to send the reply link over — the other device can open it or paste it.',
       pairOfferTitle: 'Let the other device scan this',
-      pairOfferSub: 'Scan it with the other device: “Scan to join” or the system camera — the link joins automatically',
+      pairOfferSub: 'Scan it with the other device (“Scan or enter code” or the system camera) to connect automatically — or have them type the 6-digit code below',
       pairOfferSubCode: 'On the other device tap “Scan to join” and scan it; or exchange pairing codes',
       pairAnswerTitle: 'Let the first device scan this reply code',
-      pairAnswerSub: 'On the first device scan it with “Scan the reply code” or the system camera; or tap “Copy code” and send the link over to open or paste',
+      pairAnswerSub: 'On the first device scan it, or tap “Have a 6-digit reply code?” and enter the 6 digits above; you can also send the link over to paste',
       pcHostTip: 'No webcam on this computer? Let the phone tap “Start here”, send the link to the computer to open, then scan the reply code on the computer with the phone.',
       step2Host: 'Then scan the other phone’s reply code',
       waitingScan: 'Waiting for the other phone…',
@@ -168,34 +185,49 @@
       scanFailImg: 'No QR code found — try a sharper image',
       needOffer: 'That is the reply code — scan the “Start” QR code first',
       needAnswer: 'That is the start code — scan the second QR code (reply code) instead',
-      homeCode: 'Have a 6-digit code? Pair with a code',
+      
       codeLabel: 'Pair with a code',
-      codeHint: 'On the other device open this page, tap “Have a 6-digit code?” and enter these 6 digits to connect.',
+      answerCodeLabel: 'Reply-code pairing',
+      codeHint: 'On the other device open this page, tap “Enter the starter’s 6-digit code” and type these 6 digits to connect automatically.',
+      answerCodeHint: 'Fallback only: on the first device tap “Have a 6-digit reply code?” and enter these 6 digits to connect.',
+      answerRelayOffline: 'Cannot reach the numeric pairing service right now — scan the reply code below or exchange pairing codes instead.',
       codeHintBusy: 'Preparing code pairing…',
       codeRelayOffline: 'Cannot reach the code-pairing service right now — scan the QR or exchange pairing codes instead.',
       codeCopied: 'Code copied',
-      codeSheetTitle: 'Pair with a code',
-      codeSheetHint: 'Find the 6-digit code on the other device’s “Let the other device scan this” page and enter it here. Code pairing uses a public signaling relay only for the encrypted handshake; files and text still go peer-to-peer.',
+      codeSheetTitle: 'Enter the starter’s code',
+      codeSheetHint: 'Find the 6-digit code on the starter’s “Let the other device scan this” page and enter it here to connect automatically. Only the encrypted handshake goes through a public relay; files and text stay peer-to-peer.',
       codeConnect: 'Connect',
       codeCancel: 'Cancel',
       codePh: '6 digits',
       codeInvalid: 'Enter the 6-digit code',
       codeSearching: 'Looking for the device with code {code}…',
+      codeDirectSearching: 'Connecting to the starter automatically…',
+      directFallback: 'Auto reply failed — switched to reply-code scan: have the starter scan the reply code on your screen',
+      directRelayFail: 'Cannot reach the auto-pairing service — switched to reply-code scan: have the starter scan the reply code on your screen',
       codeFound: 'Found the other device — connecting directly…',
       codeNotFound: 'No device found for code {code}. Make sure the other device is still on its “Let the other device scan this” page and both are online, or scan the QR instead.',
       codeRelayFail: 'Cannot reach the code-pairing service (internet needed). Scan the QR or paste the pairing code instead.',
       codeTimeout: 'Found the other device but could not connect: check that both devices are on the same Wi‑Fi, or scan the QR instead.',
+      enterAnswerCodeBtn: 'Have a 6-digit reply code? Enter it',
+      answerSheetTitle: 'Enter reply code',
+      answerSheetHint: 'Find the 6-digit reply code on the other device’s “Let the first device scan this reply code” page and enter it here to finish connecting. Only the encrypted handshake goes through a public relay; files and text stay peer-to-peer.',
+      answerPh: '6 digits',
+      answerConnect: 'Connect',
+      answerHintBusy: 'Preparing reply-code pairing…',
+      answerSearching: 'Fetching connection info from the device with reply code {code}…',
+      answerFound: 'Reply received — connecting directly…',
+      answerNotFound: 'No device found for reply code {code}. Make sure the other device is still on its “Let the first device scan this reply code” page and both are online, or scan the code instead.',
       guideOwnOfferTitle: 'That is the start code on this screen',
-      guideOwnOfferBody: 'This start code is for the other device to scan — it cannot connect a device to itself. Let the other device scan it (or open the link) → a reply code appears there → come back and scan that reply code.',
+      guideOwnOfferBody: 'This start code is for the other device to scan — it cannot connect a device to itself. When the other device scans it (or opens the link) you connect automatically; only if that fails does a reply code appear for you to scan.',
       guideOtherOfferTitle: 'That is a start code, not a reply code',
       guideOtherOfferBody: 'Both devices tapped “Start here”. Only one should start: you can switch this device to join the other one, or let the other device join with the start code on your screen.',
       guideOfferNotAnswerTitle: 'That is a start code, not a reply code',
-      guideOfferNotAnswerBody: 'Let the other device scan this start code first; once a reply code appears there, come back and scan it.',
+      guideOfferNotAnswerBody: 'Let the other device scan this start code first — it usually connects automatically; if not, scan the reply code that appears on their screen.',
       guideAnswerNotOfferTitle: 'That is a reply code, not a start code',
-      guideAnswerNotOfferBody: 'Scan this reply code on the device that started. To join instead, scan the start code shown with “Let the other device scan this”.',
+      guideAnswerNotOfferBody: 'Scan this reply code (or enter the reply code) on the device that started. To join instead, scan the starter’s “Let the other device scan this” QR — it connects automatically.',
       guideSwitchJoin: 'Switch this device to join the other',
       guideRescan: 'Keep scanning',
-      switchedToJoin: 'Switched to joining: let the other device scan the reply code on this screen, or tap “Copy code” and send it over',
+      switchedToJoin: 'Switched to joining — connecting to the other device…',
       pasteTitle: 'Paste pairing code', pasteHint: 'Paste the link or pairing code you were sent (starts with FD1, or a link containing #j=).',
       pastePh: 'FD1.…', pasteInvalid: 'Invalid pairing code — make sure it was copied fully', confirm: 'OK', close: 'Close',
       copySheetTitle: 'Select all & copy',
@@ -235,8 +267,10 @@
     closingByMe: false,
     pasteCtx: null,
     pairCode: '', // host: 6-digit numeric pairing code shown on the pair page
+    answerCode: '', // join: 6-digit numeric reply code shown on the answer page
     diag: null, // connection diagnostics captured for the current pairing attempt
     relay: null, // host: numeric pairing relay session (public MQTT signaling, encrypted SDP)
+    answerRelay: null, // join: numeric reply-code relay session (public MQTT signaling, encrypted SDP)
   };
 
   function t(key, vars) {
@@ -365,8 +399,17 @@
     }
   }
 
-  function joinLinkFor(token) {
-    return location.origin + location.pathname + '#j=' + token;
+  function joinLinkFor(token, code) {
+    return location.origin + location.pathname + '#j=' + token + (code ? '&c=' + code : '');
+  }
+
+  // 6-digit starter code carried inside a scanned/copied join link ("…&c=123456") or raw text.
+  function extractPairCode(raw) {
+    if (typeof raw !== 'string') return '';
+    let s = raw.trim();
+    try { s = decodeURIComponent(s); } catch {}
+    const m = s.match(/[#&?]c=(\d{6})(?:&|$|\s)/);
+    return m ? m[1] : '';
   }
 
   // The answer (reply) code can also be a link: opening it on the device that started the session hands
@@ -376,8 +419,8 @@
   }
 
   // What the host QR encodes / copies: a real link when possible, otherwise the raw token.
-  function hostPayload(token) {
-    return canUseLinkQr() ? joinLinkFor(token) : token;
+  function hostPayload(token, code) {
+    return canUseLinkQr() ? joinLinkFor(token, code || state.pairCode) : token;
   }
   function answerPayload(token) {
     return canUseLinkQr() ? answerLinkFor(token) : token;
@@ -389,6 +432,7 @@
     if (!h) return null;
     let kind = '';
     let tok = '';
+    const code = extractPairCode(h);
     const m = h.match(/[#&?](j|join|a|answer)=([^&]+)/);
     if (m) {
       kind = (m[1] === 'a' || m[1] === 'answer') ? 'answer' : 'join';
@@ -400,7 +444,7 @@
       window.history.replaceState({ fd: 'home' }, '', location.pathname + location.search);
     } catch {}
     if (!/^FD1\./.test(tok)) return null;
-    return { kind, token: tok };
+    return { kind, token: tok, code };
   }
 
   const ANSWER_CHANNEL = 'flashdock-direct-answer-v1';
@@ -428,8 +472,11 @@
   function resetToHome() {
     closePeer();
     stopHostRelay();
+    stopAnswerRelay();
     state.pairCode = '';
+    state.answerCode = '';
     if (typeof closeCodeSheet === 'function') closeCodeSheet();
+    if (typeof closeAnswerSheet === 'function') closeAnswerSheet();
     for (const it of state.items) {
       if (it.blobUrl) {
         try { URL.revokeObjectURL(it.blobUrl); } catch {}
@@ -684,6 +731,7 @@
     state.sendQueue.length = 0;
     state.diag = null;
     stopHostRelay();
+    stopAnswerRelay();
   }
 
   function dcOpen() {
@@ -708,6 +756,8 @@
     state.pairPhase = 'preparing';
     state.token = '';
     state.offerToken = '';
+    state.answerCode = '';
+    stopAnswerJoin();
     state.inChat = false;
     state.lost = false;
     state.peerName = '';
@@ -759,6 +809,7 @@
     state.role = 'join';
     state.pairPhase = 'preparing';
     state.token = '';
+    state.answerCode = '';
     state.inChat = false;
     state.lost = false;
     state.peerName = '';
@@ -785,9 +836,11 @@
         state.diag.localToken = diagCands(outInfo.candidates);
       }
       state.token = FDDirect.encodeToken(outInfo);
+      state.answerCode = newPairCode();
       state.pairPhase = 'show';
       drawQr(answerPayload(state.token));
       renderPair();
+      if (!relayCtx || typeof relayCtx.publishAnswer !== 'function') startAnswerRelay();
       if (relayCtx && typeof relayCtx.publishAnswer === 'function') {
         try { await relayCtx.publishAnswer(state.token); } catch {}
       }
@@ -834,6 +887,7 @@
     if (state.pairPhase === 'failed') return;
     state.pairPhase = 'failed';
     diagEvent('markPairFailed');
+    if (typeof closeAnswerSheet === 'function' && !$('#answerSheet').classList.contains('hidden')) closeAnswerSheet();
     const pc = state.pc;
     const d = state.diag;
     if (state.view === 'pair') renderPair();
@@ -851,6 +905,8 @@
     state.inChat = true;
     state.pairPhase = 'show';
     stopHostRelay();
+    stopAnswerRelay();
+    stopAnswerJoin();
     closeCodeSheet();
     if (state.connectTimer) {
       clearTimeout(state.connectTimer);
@@ -968,6 +1024,11 @@
       diagBtn.classList.toggle('hidden', phase !== 'failed');
       diagBtn.textContent = t('diagBtn');
     }
+    const enterAnsBtn = $('#enterAnswerCodeBtn');
+    if (enterAnsBtn) {
+      enterAnsBtn.classList.toggle('hidden', !(isHost && phase === 'show'));
+      enterAnsBtn.textContent = t('enterAnswerCodeBtn');
+    }
     $('#regenLabel').textContent = isHost ? t('regen') : t('regenAnswer');
     $('#scanAnswerLabel').textContent = t('scanAnswer');
     $('#copyTokenBtn').textContent = t('copyToken');
@@ -976,12 +1037,16 @@
 
     const codeBox = $('#pairCodeBox');
     if (codeBox) {
-      const showCode = isHost && !!state.pairCode && phase === 'show';
+      const codeVal = isHost ? state.pairCode : state.answerCode;
+      const showCode = !!codeVal && phase === 'show';
       codeBox.classList.toggle('hidden', !showCode);
       if (showCode) {
-        $('#pairCodeDigits').textContent = formatPairCode(state.pairCode);
+        const label = $('#pairCodeLabel');
+        if (label) label.textContent = t(isHost ? 'codeLabel' : 'answerCodeLabel');
+        $('#pairCodeDigits').textContent = formatPairCode(codeVal);
         $('#copyPairCodeBtn').textContent = t('copy');
-        $('#pairCodeHint').textContent = t(state.relay && state.relay.failed ? 'codeRelayOffline' : 'codeHint');
+        const relayFailed = isHost ? !!(state.relay && state.relay.failed) : !!(state.answerRelay && state.answerRelay.failed);
+        $('#pairCodeHint').textContent = t(relayFailed ? (isHost ? 'codeRelayOffline' : 'answerRelayOffline') : (isHost ? 'codeHint' : 'answerCodeHint'));
       }
     }
   }
@@ -1369,9 +1434,14 @@
   const RELAY_WS = 'wss://broker.emqx.io:8084/mqtt';
   const RELAY_TOPIC_PREFIX = 'flashdock/pair/v1/';
   const codeJoin = {
-    active: false, phase: 'idle', code: '', error: '',
+    active: false, phase: 'idle', code: '', error: '', direct: false,
     client: null, key: null, topic: '', sid: '',
     hello: 0, notFoundTimer: 0, connectTimer: 0, relayCtx: null,
+  };
+  const answerJoin = {
+    active: false, phase: 'idle', code: '', error: '',
+    client: null, key: null, topic: '', sid: '',
+    requestTimer: 0, timeoutTimer: 0,
   };
 
   function newPairCode() {
@@ -1431,6 +1501,11 @@
       return null;
     }
   }
+
+  // Reply-code ("answer") pairing uses its own namespace so a reply code never collides with a start code.
+  const ANSWER_RELAY_SCOPE = 'answer:';
+  function answerRoute(code) { return pairRoute(ANSWER_RELAY_SCOPE + code); }
+  function answerCryptoKey(code) { return pairCryptoKey(ANSWER_RELAY_SCOPE + code); }
 
   async function pairPack(obj, key) {
     const plain = new TextEncoder().encode(JSON.stringify(obj));
@@ -1622,6 +1697,168 @@
     }
   }
 
+  // ---- join side: listen on the room of its 6-digit reply code, reply to a host "request" with the answer token
+  function stopAnswerRelay() {
+    const rel = state.answerRelay;
+    if (!rel) return;
+    state.answerRelay = null;
+    if (rel.client) { try { rel.client.close(); } catch {} }
+  }
+
+  async function startAnswerRelay() {
+    stopAnswerRelay();
+    const code = state.answerCode;
+    if (!code || !state.token || state.role !== 'join') return;
+    const rel = { role: 'answer', code, client: null, key: null, topic: '', failed: false };
+    state.answerRelay = rel;
+    renderPair();
+    try {
+      rel.key = await answerCryptoKey(code);
+      rel.topic = await answerRoute(code);
+      if (state.answerRelay !== rel || state.inChat) return;
+      const client = await mqttConnect();
+      if (state.answerRelay !== rel || state.inChat || state.role !== 'join') { try { client.close(); } catch {} return; }
+      rel.client = client;
+      client.onmessage = async (topic, payload) => {
+        if (state.answerRelay !== rel || state.inChat) return;
+        const msg = await pairUnpack(payload, rel.key);
+        if (!msg || msg.from !== 'host' || msg.t !== 'request' || !msg.sid || !state.token) return;
+        try {
+          client.publish(rel.topic, await pairPack({ t: 'reply', from: 'answer', sid: String(msg.sid), token: state.token }, rel.key));
+        } catch {}
+      };
+      client.subscribe(rel.topic);
+    } catch {
+      if (state.answerRelay === rel) {
+        rel.failed = true;
+        renderPair();
+      }
+    }
+  }
+
+  // ---- host side: type the 6-digit reply code shown on the answer page, request + apply its answer token
+  function stopAnswerJoin() {
+    if (answerJoin.requestTimer) { clearInterval(answerJoin.requestTimer); answerJoin.requestTimer = 0; }
+    if (answerJoin.timeoutTimer) { clearTimeout(answerJoin.timeoutTimer); answerJoin.timeoutTimer = 0; }
+    if (answerJoin.client) { try { answerJoin.client.close(); } catch {} }
+    answerJoin.client = null;
+    answerJoin.active = false;
+    answerJoin.phase = 'idle';
+    answerJoin.error = '';
+    answerJoin.code = '';
+    answerJoin.topic = '';
+    answerJoin.key = null;
+    answerJoin.sid = '';
+  }
+
+  function renderAnswerSheet() {
+    const phase = answerJoin.phase;
+    $('#answerTitle').textContent = t('answerSheetTitle');
+    $('#answerCloseBtn').textContent = t(phase === 'connecting' || phase === 'searching' || phase === 'applying' ? 'codeCancel' : 'close');
+    $('#answerSheetHint').textContent = t('answerSheetHint');
+    const input = $('#answerInput');
+    input.placeholder = t('answerPh');
+    $('#answerOkBtn').textContent = t('answerConnect');
+    const showInput = phase === 'input' || phase === 'error';
+    input.classList.toggle('hidden', !showInput);
+    $('#answerOkBtn').classList.toggle('hidden', !showInput);
+    $('#answerWait').classList.toggle('hidden', !(phase === 'connecting' || phase === 'searching' || phase === 'applying'));
+    if (phase === 'connecting') $('#answerWaitText').textContent = t('answerHintBusy');
+    else if (phase === 'searching') $('#answerWaitText').textContent = t('answerSearching', { code: formatPairCode(answerJoin.code) });
+    else if (phase === 'applying') $('#answerWaitText').textContent = t('answerFound');
+    const err = $('#answerError');
+    if (phase === 'error' && answerJoin.error) { err.textContent = answerJoin.error; err.classList.remove('hidden'); }
+    else { err.textContent = ''; err.classList.add('hidden'); }
+  }
+
+  function openAnswerSheet() {
+    if (state.role !== 'host' || !state.pc || state.pc.signalingState !== 'have-local-offer' || state.pairPhase !== 'show') return;
+    stopAnswerJoin();
+    answerJoin.active = true;
+    answerJoin.phase = 'input';
+    $('#answerInput').value = '';
+    $('#answerSheet').classList.remove('hidden');
+    renderAnswerSheet();
+    setTimeout(() => { try { $('#answerInput').focus(); } catch {} }, 60);
+  }
+
+  function closeAnswerSheet() {
+    stopAnswerJoin();
+    const sheet = $('#answerSheet');
+    if (sheet) sheet.classList.add('hidden');
+  }
+
+  async function startAnswerJoin(rawCode) {
+    const code = String(rawCode || '').replace(/\D/g, '').slice(0, 6);
+    if (!/^\d{6}$/.test(code)) {
+      answerJoin.active = true;
+      answerJoin.phase = 'error';
+      answerJoin.error = t('codeInvalid');
+      renderAnswerSheet();
+      return;
+    }
+    if (state.role !== 'host' || !state.pc || state.pc.signalingState !== 'have-local-offer' || !state.token) {
+      answerJoin.active = true;
+      answerJoin.phase = 'error';
+      answerJoin.error = t('codeTimeout');
+      renderAnswerSheet();
+      return;
+    }
+    stopAnswerJoin();
+    answerJoin.active = true;
+    answerJoin.code = code;
+    answerJoin.sid = newId();
+    answerJoin.phase = 'connecting';
+    answerJoin.error = '';
+    renderAnswerSheet();
+    const pcRef = state.pc;
+    const sid = answerJoin.sid;
+    try {
+      answerJoin.key = await answerCryptoKey(code);
+      answerJoin.topic = await answerRoute(code);
+      const client = await mqttConnect();
+      if (!answerJoin.active || answerJoin.code !== code) { try { client.close(); } catch {} return; }
+      answerJoin.client = client;
+      answerJoin.phase = 'searching';
+      renderAnswerSheet();
+      diagEvent('answerCode');
+      client.onmessage = async (topic, payload) => {
+        if (!answerJoin.active || answerJoin.phase !== 'searching') return;
+        const msg = await pairUnpack(payload, answerJoin.key);
+        if (!msg || msg.from !== 'answer' || msg.t !== 'reply' || !msg.token || String(msg.sid || '') !== sid) return;
+        if (state.pc !== pcRef || state.pc.signalingState !== 'have-local-offer') return;
+        answerJoin.phase = 'applying';
+        if (answerJoin.requestTimer) { clearInterval(answerJoin.requestTimer); answerJoin.requestTimer = 0; }
+        if (answerJoin.timeoutTimer) { clearTimeout(answerJoin.timeoutTimer); answerJoin.timeoutTimer = 0; }
+        renderAnswerSheet();
+        const tok = String(msg.token);
+        closeAnswerSheet();
+        await applyAnswerToken(tok);
+      };
+      client.subscribe(answerJoin.topic);
+      const sendRequest = async () => {
+        if (!answerJoin.active || answerJoin.phase !== 'searching' || answerJoin.client !== client) return;
+        try { client.publish(answerJoin.topic, await pairPack({ t: 'request', from: 'host', sid }, answerJoin.key)); } catch {}
+      };
+      await sendRequest();
+      answerJoin.requestTimer = setInterval(sendRequest, 1200);
+      answerJoin.timeoutTimer = setTimeout(() => {
+        if (answerJoin.active && answerJoin.phase === 'searching') {
+          if (answerJoin.requestTimer) { clearInterval(answerJoin.requestTimer); answerJoin.requestTimer = 0; }
+          answerJoin.phase = 'error';
+          answerJoin.error = t('answerNotFound', { code: formatPairCode(code) });
+          renderAnswerSheet();
+        }
+      }, 12000);
+    } catch {
+      if (answerJoin.active) {
+        answerJoin.phase = 'error';
+        answerJoin.error = t('codeRelayFail');
+        renderAnswerSheet();
+      }
+    }
+  }
+
   // ---- join side: enter the code, look for the host, auto-exchange offer/answer
   function clearCodeTimers() {
     if (codeJoin.hello) { clearInterval(codeJoin.hello); codeJoin.hello = 0; }
@@ -1638,6 +1875,7 @@
     codeJoin.error = '';
     codeJoin.relayCtx = null;
     codeJoin.code = '';
+    codeJoin.direct = false;
   }
 
   function renderCodeSheet() {
@@ -1654,7 +1892,7 @@
     const busy = phase === 'connecting' || phase === 'waiting' || phase === 'found';
     $('#codeWait').classList.toggle('hidden', !busy);
     if (phase === 'connecting') $('#codeWaitText').textContent = t('codeHintBusy');
-    else if (phase === 'waiting') $('#codeWaitText').textContent = t('codeSearching', { code: formatPairCode(codeJoin.code) });
+    else if (phase === 'waiting') $('#codeWaitText').textContent = codeJoin.direct ? t('codeDirectSearching') : t('codeSearching', { code: formatPairCode(codeJoin.code) });
     else if (phase === 'found') $('#codeWaitText').textContent = t('codeFound');
     const err = $('#codeError');
     if (phase === 'error' && codeJoin.error) { err.textContent = codeJoin.error; err.classList.remove('hidden'); }
@@ -1677,7 +1915,10 @@
     if (sheet) sheet.classList.add('hidden');
   }
 
-  async function startCodeJoin(rawCode) {
+  // Starts the join handshake on the starter's 6-digit code channel.
+  // If preOfferToken is given (scanned/copied starter link with "&c=" code), the answer is built from that
+  // offer right away and pushed back on the code channel, so the joiner connects directly without a reverse scan.
+  async function startCodeJoin(rawCode, preOfferToken) {
     const code = String(rawCode || '').replace(/\D/g, '').slice(0, 6);
     if (!/^\d{6}$/.test(code)) {
       codeJoin.active = true;
@@ -1686,10 +1927,16 @@
       renderCodeSheet();
       return;
     }
+    if (preOfferToken) {
+      let info = null;
+      try { info = FDDirect.decodeToken(normalizeToken(preOfferToken)); } catch {}
+      if (!info || info.type !== 'offer') preOfferToken = '';
+    }
     stopCodeJoin();
     codeJoin.active = true;
     codeJoin.code = code;
     codeJoin.sid = newId();
+    codeJoin.direct = !!preOfferToken;
     codeJoin.phase = 'connecting';
     codeJoin.error = '';
     renderCodeSheet();
@@ -1701,6 +1948,37 @@
       codeJoin.client = client;
       codeJoin.phase = 'waiting';
       renderCodeSheet();
+      const sid = codeJoin.sid;
+      const clientRef = client;
+      const makeRelayCtx = (sidVal, cRef) => ({
+        publishAnswer: async (tok) => {
+          const sendAnswer = async () => {
+            if (!codeJoin.active || codeJoin.client !== cRef) return;
+            try {
+              cRef.publish(codeJoin.topic, await pairPack({ t: 'answer', from: 'join', sid: sidVal, token: tok }, codeJoin.key));
+            } catch {}
+          };
+          await sendAnswer();
+          for (const d of [1300, 2600, 4000]) {
+            setTimeout(() => { if (codeJoin.active && !state.inChat && codeJoin.client === cRef) sendAnswer(); }, d);
+          }
+        },
+      });
+      if (preOfferToken) {
+        diagEvent('directJoin');
+        const offer = preOfferToken;
+        codeJoin.connectTimer = setTimeout(() => {
+          if (codeJoin.active && !state.inChat) {
+            codeJoin.active = false;
+            closeCodeSheet();
+            toast(t('directFallback'));
+            applyOfferToken(offer);
+          }
+        }, 11000);
+        codeJoin.relayCtx = makeRelayCtx(sid, clientRef);
+        await applyOfferToken(offer, codeJoin.relayCtx);
+        return;
+      }
       client.onmessage = async (topic, payload) => {
         if (!codeJoin.active || codeJoin.phase !== 'waiting') return;
         const msg = await pairUnpack(payload, codeJoin.key);
@@ -1710,20 +1988,7 @@
         if (codeJoin.hello) { clearInterval(codeJoin.hello); codeJoin.hello = 0; }
         if (codeJoin.notFoundTimer) { clearTimeout(codeJoin.notFoundTimer); codeJoin.notFoundTimer = 0; }
         renderCodeSheet();
-        const sid = codeJoin.sid;
-        const clientRef = client;
-        codeJoin.relayCtx = {
-          publishAnswer: async (tok) => {
-            const sendAnswer = async () => {
-              if (!codeJoin.active || codeJoin.client !== clientRef) return;
-              try {
-                clientRef.publish(codeJoin.topic, await pairPack({ t: 'answer', from: 'join', sid, token: tok }, codeJoin.key));
-              } catch {}
-            };
-            await sendAnswer();
-            setTimeout(() => { if (codeJoin.active && !state.inChat && codeJoin.phase === 'found') sendAnswer(); }, 1400);
-          },
-        };
+        codeJoin.relayCtx = makeRelayCtx(sid, clientRef);
         codeJoin.connectTimer = setTimeout(() => {
           if (codeJoin.active && codeJoin.phase === 'found' && !state.inChat) {
             codeJoin.phase = 'error';
@@ -1750,15 +2015,23 @@
       }, 12000);
     } catch {
       if (codeJoin.active) {
-        codeJoin.phase = 'error';
-        codeJoin.error = t('codeRelayFail');
-        renderCodeSheet();
+        if (preOfferToken) {
+          codeJoin.active = false;
+          if (codeJoin.connectTimer) { clearTimeout(codeJoin.connectTimer); codeJoin.connectTimer = 0; }
+          closeCodeSheet();
+          toast(t('directRelayFail'));
+          applyOfferToken(preOfferToken);
+        } else {
+          codeJoin.phase = 'error';
+          codeJoin.error = t('codeRelayFail');
+          renderCodeSheet();
+        }
       }
     }
   }
 
   // ------------------------------------------------------------------ scanner
-  const scan = { active: false, stream: null, timer: 0, cb: null, expected: null, titleKey: 'scanTitle', canvas: null, ctx: null, detecting: false, detector: undefined, paused: false };
+  const scan = { active: false, stream: null, timer: 0, cb: null, expected: null, titleKey: 'scanTitle', canvas: null, ctx: null, detecting: false, detector: undefined, paused: false, lastCode: '' };
 
   function setScanMsg(msg) {
     const node = $('#scanMsg');
@@ -1774,6 +2047,7 @@
     scan.expected = expectedType;
     scan.titleKey = titleKey || 'scanTitle';
     scan.paused = false;
+    scan.lastCode = '';
     hideScanGuide();
     $('#scannerTitle').textContent = t(scan.titleKey);
     setScanMsg(t('scanHint'));
@@ -1891,12 +2165,19 @@
       if (fromImage) toast(t('scanInvalid'));
       return;
     }
+    const code = info.type === 'offer' ? extractPairCode(raw) : '';
+    scan.lastCode = code;
     if (scan.expected && info.type !== scan.expected) {
       showScanGuide(info, FDDirect.encodeToken(info));
       return;
     }
     const cb = scan.cb;
     closeScanner();
+    if (info.type === 'offer' && code) {
+      openCodeSheet();
+      startCodeJoin(code, FDDirect.encodeToken(info));
+      return;
+    }
     if (cb) cb(FDDirect.encodeToken(info), info);
   }
 
@@ -1927,9 +2208,15 @@
         bodyKey = 'guideOtherOfferBody';
         primaryKey = 'guideSwitchJoin';
         primaryFn = () => {
+          const code = scan.lastCode || '';
           closeScanner();
           toast(t('switchedToJoin'));
-          applyOfferToken(token);
+          if (code) {
+            openCodeSheet();
+            startCodeJoin(code, token);
+          } else {
+            applyOfferToken(token);
+          }
         };
         secondaryKey = 'guideRescan';
         secondaryFn = resumeScan;
@@ -2124,6 +2411,7 @@
     }
     if (scan.active) $('#scannerTitle').textContent = t(scan.titleKey);
     if (!$('#codeSheet').classList.contains('hidden')) renderCodeSheet();
+    if (!$('#answerSheet').classList.contains('hidden')) renderAnswerSheet();
   }
 
   // ------------------------------------------------------------------ events / init
@@ -2135,9 +2423,11 @@
       if (state.view === 'home') return;
     });
     $('#homePasteBtn').addEventListener('click', () => {
-      openPaste(null, (tok, info) => {
-        if (info && info.type === 'offer') applyOfferToken(tok);
-        else toast(t('answerNeedsHost'));
+      openPaste(null, (tok, info, code) => {
+        if (info && info.type === 'offer') {
+          if (code) { openCodeSheet(); startCodeJoin(code, tok); }
+          else applyOfferToken(tok);
+        } else toast(t('answerNeedsHost'));
       });
     });
     $('#startHostBtn').addEventListener('click', () => startHost());
@@ -2154,7 +2444,8 @@
       else if (state.role === 'join' && state.offerToken) applyOfferToken(state.offerToken, codeJoin.active ? codeJoin.relayCtx : null);
     });
     $('#copyPairCodeBtn').addEventListener('click', () => {
-      if (state.pairCode) copyWithFallback(state.pairCode, 'codeCopied');
+      const code = state.role === 'host' ? state.pairCode : state.answerCode;
+      if (code) copyWithFallback(code, 'codeCopied');
     });
     $('#diagBtn').addEventListener('click', () => openDiagSheet());
     $('#diagCloseBtn').addEventListener('click', () => closeDiagSheet());
@@ -2176,6 +2467,20 @@
     });
     $('#codeInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); startCodeJoin($('#codeInput').value); }
+    });
+
+    // reply-code sheet (host types the 6-digit code shown on the answer page)
+    $('#enterAnswerCodeBtn').addEventListener('click', () => openAnswerSheet());
+    $('#answerCloseBtn').addEventListener('click', () => closeAnswerSheet());
+    $('#answerSheet').addEventListener('click', (e) => { if (e.target === $('#answerSheet')) closeAnswerSheet(); });
+    $('#answerOkBtn').addEventListener('click', () => startAnswerJoin($('#answerInput').value));
+    $('#answerInput').addEventListener('input', (e) => {
+      const v = String(e.target.value || '').replace(/\D/g, '').slice(0, 6);
+      if (v !== e.target.value) e.target.value = v;
+      if (answerJoin.phase === 'error') { answerJoin.phase = 'input'; answerJoin.error = ''; renderAnswerSheet(); }
+    });
+    $('#answerInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); startAnswerJoin($('#answerInput').value); }
     });
     $('#copyTokenBtn').addEventListener('click', () => {
       if (!state.token) return;
@@ -2220,7 +2525,9 @@
     $('#pasteCloseBtn').addEventListener('click', () => closePaste());
     $('#pasteSheet').addEventListener('click', (e) => { if (e.target === $('#pasteSheet')) closePaste(); });
     $('#pasteOkBtn').addEventListener('click', () => {
-      const raw = normalizeToken($('#pasteInput').value);
+      const pastedText = $('#pasteInput').value;
+      const raw = normalizeToken(pastedText);
+      const pastedCode = extractPairCode(pastedText);
       let info;
       try {
         info = FDDirect.decodeToken(raw);
@@ -2236,7 +2543,7 @@
       }
       const canonical = FDDirect.encodeToken(info);
       closePaste();
-      ctx.onToken(canonical, info);
+      ctx.onToken(canonical, info, pastedCode);
     });
 
     // chat controls
@@ -2282,13 +2589,16 @@
       if (!$('#lightbox').classList.contains('hidden')) closeLightbox();
       else if (!$('#diagSheet').classList.contains('hidden')) closeDiagSheet();
       else if (!$('#codeSheet').classList.contains('hidden')) closeCodeSheet();
+      else if (typeof closeAnswerSheet === 'function' && !$('#answerSheet').classList.contains('hidden')) closeAnswerSheet();
       else if (!$('#pasteSheet').classList.contains('hidden')) closePaste();
       else if (scan.active) closeScanner();
     });
     window.addEventListener('pagehide', () => {
       try { closePeer(); } catch {}
       try { stopHostRelay(); } catch {}
+      try { stopAnswerRelay(); } catch {}
       try { stopCodeJoin(); } catch {}
+      try { stopAnswerJoin(); } catch {}
     });
 
     // Another tab in this browser (e.g. opened by scanning the reply QR with the system camera) can hand
@@ -2331,8 +2641,10 @@
     if (hp) {
       let hashInfo = null;
       try { hashInfo = FDDirect.decodeToken(hp.token); } catch {}
-      if (hashInfo && hashInfo.type === 'offer') applyOfferToken(hp.token);
-      else if (hashInfo && hashInfo.type === 'answer') deliverAnswerToken(hp.token);
+      if (hashInfo && hashInfo.type === 'offer') {
+        if (hp.code) { openCodeSheet(); startCodeJoin(hp.code, hp.token); }
+        else applyOfferToken(hp.token);
+      } else if (hashInfo && hashInfo.type === 'answer') deliverAnswerToken(hp.token);
       else if (hp.kind === 'answer') toast(t('answerNeedsHost'));
       else toast(t('scanInvalid'));
     }

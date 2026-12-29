@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0f1e" media="(prefers-color-scheme: dark)">
-<meta name="description" content="闪渡 FlashDock 直传 — 手机、电脑打开网页，互扫二维码或粘贴连接码即可点对点加密互传文件与文字。">
+<meta name="description" content="闪渡 FlashDock 直传 — 手机、电脑打开网页，一台发起，另一台扫码或输入 6 位验证码即可点对点加密互传文件与文字。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="闪渡">
 <meta name="format-detection" content="telephone=no">
-<title>闪渡直传 · 互扫二维码，设备直连互传</title>
+<title>闪渡直传 · 扫码直连，设备直传</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="direct.css">
@@ -38,8 +38,8 @@
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg>
         <span data-i18n="badge">点对点直传 · 端到端加密</span>
       </div>
-      <h1 id="homeTitle" data-i18n="homeTitle">两台手机，互扫就能传</h1>
-      <p class="hero-sub" data-i18n="homeSub">连接同一 Wi‑Fi 或一台开热点即可。手机、电脑都能打开本页，互扫二维码或互贴连接码即可直连；文件与文字端到端加密，不经过任何服务器中转。</p>
+      <h1 id="homeTitle" data-i18n="homeTitle">两台手机，扫码直连就能传</h1>
+      <p class="hero-sub" data-i18n="homeSub">连接同一 Wi‑Fi 或一台开热点即可。一台点「我来发起」，另一台扫码或输入 6 位验证码就自动直连；文件与文字端到端加密，不经过任何服务器中转。</p>
     </div>
     <div class="role-cards">
       <button class="role-card primary" id="startHostBtn" type="button">
@@ -57,14 +57,14 @@
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
         </span>
         <span class="role-text">
-          <b data-i18n="joinTitle">扫码加入</b>
-          <i data-i18n="joinSub">扫描对方手机上的二维码或应答码</i>
+          <b data-i18n="joinTitle">扫码 / 输码加入</b>
+          <i data-i18n="joinSub">扫发起方的二维码，或输入 6 位验证码直连</i>
         </span>
         <svg class="role-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
       </button>
     </div>
     <div class="home-alt">
-      <button class="btn text sm" id="homeCodeBtn" type="button" data-i18n="homeCode">有 6 位验证码？输入验证码配对</button>
+      <button class="btn text sm" id="homeCodeBtn" type="button" data-i18n="homeCode">输入发起人的 6 位验证码</button>
       <span class="home-alt-sep" aria-hidden="true">·</span>
       <button class="btn text sm" id="homePasteBtn" type="button" data-i18n="homePaste">已有连接码？粘贴连接码</button>
     </div>
@@ -96,7 +96,7 @@
       <p class="pair-sub" id="pairSub">—</p>
       <div class="pair-code hidden" id="pairCodeBox">
         <div class="pair-code-head">
-          <span class="pair-code-label" data-i18n="codeLabel">验证码配对</span>
+          <span class="pair-code-label" id="pairCodeLabel" data-i18n="codeLabel">验证码配对</span>
           <button class="btn subtle sm" id="copyPairCodeBtn" type="button" data-i18n="copy">复制</button>
         </div>
         <div class="pair-code-digits" id="pairCodeDigits" aria-live="polite">000 000</div>
@@ -112,6 +112,7 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
           <span id="scanAnswerLabel">扫描对方的应答码</span>
         </button>
+        <button class="btn subtle full hidden" id="enterAnswerCodeBtn" type="button">对方给了 6 位应答码？输入应答码</button>
         <button class="btn primary hidden" id="regenBtn" type="button"><span id="regenLabel">重新生成</span></button>
         <button class="btn subtle full hidden" id="diagBtn" type="button">查看连接诊断</button>
         <div class="pair-links">
@@ -248,6 +249,21 @@
     <p class="code-error hidden" id="codeError"></p>
     <div class="code-wait hidden" id="codeWait"><span class="spinner"></span><span id="codeWaitText">正在连接…</span></div>
     <button class="btn primary full" id="codeOkBtn" type="button" data-i18n="connect">连接</button>
+  </div>
+</div>
+
+<!-- ============ Enter reply code sheet (host types the 6 digits shown on the answer page) ============ -->
+<div class="sheet hidden" id="answerSheet" role="dialog" aria-modal="true">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3 id="answerTitle">输入应答码</h3>
+      <button class="btn text sm" id="answerCloseBtn" type="button" data-i18n="close">关闭</button>
+    </div>
+    <p class="sheet-hint" id="answerSheetHint">在对方设备「让对方扫这个应答码」页面找到 6 位应答码，输入后会自动完成连接。仅通过公共信令交换加密握手，文件与文字仍点对点直传。</p>
+    <input id="answerInput" class="code-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="6 位数字" aria-label="6 位应答码">
+    <p class="code-error hidden" id="answerError"></p>
+    <div class="code-wait hidden" id="answerWait"><span class="spinner"></span><span id="answerWaitText">正在连接…</span></div>
+    <button class="btn primary full" id="answerOkBtn" type="button" data-i18n="connect">连接</button>
   </div>
 </div>
 
